@@ -1,0 +1,800 @@
+PrismGuard's own programs can't be always protected.	PrismGuard 自身のプログラムは常時保護にできません。
+Click Yes in the window Windows shows.	Windows が表示するウィンドウで「はい」をクリックしてください。
+not confirmed	未確認
+the entry isn't in Windows	この項目は Windows にありません
+It's always protected, so it always runs in a container.	常時保護に設定されているため、常にコンテナー内で動きます。
+Stopping records for this folder needs an administrator: confirm in the UAC window.	このフォルダーの記録を停止するには管理者が必要です: UAC ウィンドウで確認してください。
+The Flare service no longer records this folder.	照明弾サービスはこのフォルダーを記録しなくなりました。
+Nothing changed; still recording.	変更はありません。記録を続けています。
+{name} is now always protected: it runs under protection however it is started.	{name} を常時保護にしました: どこから起動しても保護下で実行されます。
+{name} is no longer always protected.	{name} の常時保護を解除しました。
+{name} was not made always protected: {why}	{name} を常時保護にできませんでした: {why}
+{name} is still always protected: {why}	{name} は常時保護のままです: {why}
+{not_done} (not confirmed)	{not_done}（未確認）
+{not_done} ({w})	{not_done}（{w}）
+{name} is cut off: it can't reach the network however it is started.	{name} のネットワークを遮断しました: どこから起動してもネットワークに接続できません。
+Not cut off: {e}	遮断されませんでした: {e}
+{name} is in a container and can use only the folders you allow.	{name} をコンテナーに入れました。許可したフォルダーだけを使えます。
+{name} is in a container; it can go online and use Downloads and its chats.	{name} をコンテナーに入れました。インターネット、「ダウンロード」、自分のチャット履歴を使えます。
+{name} is in a container; it can go online and use its chats.	{name} をコンテナーに入れました。インターネットと自分のチャット履歴を使えます。
+{name} is now in a container. It may use the network, its chat history ({en_list}) and Downloads. To paste into it, turn on "May read the clipboard".	{name} をコンテナーに入れました。ネットワーク、チャット履歴（{en_list}）、「ダウンロード」を使用できます。貼り付けるには「クリップボードの読み取りを許可」をオンにしてください。
+{name} is now in a container. It may use the network and its chat history ({en_list}). To paste into it, turn on "May read the clipboard".	{name} をコンテナーに入れました。ネットワークとチャット履歴（{en_list}）を使用できます。貼り付けるには「クリップボードの読み取りを許可」をオンにしてください。
+{name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	{name} のチャット履歴が「ドキュメント\\{first}」にありません。移動した場合は、そのフォルダーを許可するフォルダーに追加してください。
+{name} may now use {0}, from its next protected start (close it first if it is open).	{name} に {0} の使用を許可しました。次に保護して起動したときから有効です（開いている場合は先に閉じてください）。
+IMG_2042.jpg	IMG_2042.jpg
+desktop.ini	desktop.ini
+IMG_2041.jpg	IMG_2041.jpg
+Rules	ルール
+Every decision you made; each can be undone	これまでに行ったすべての設定。どれも元に戻せます
+Settings	設定
+Language, recording, notifications and data	言語、記録、通知、データ
+Search this page: programs, records, start-up…	このページを検索: プログラム、記録、スタートアップ…
+Search by name or path	名前またはパスで検索
+Overview	概要
+Flare	照明弾
+Net	遮断網
+Mask	仮面
+Programs	プログラム
+Windows components and unidentified programs	Windows コンポーネントと識別できないプログラム
+Programs that start by themselves	自動起動するプログラム
+Camera, microphone, location	カメラ、マイク、位置情報
+Network	ネットワーク
+Clipboard	クリップボード
+Protected folders	保護フォルダー
+Server names and servers	サーバー名とサーバー
+What was stopped	ブロックしたもの
+Folders it may use	使用を許可するフォルダー
+All records	すべての記録
+Programs not watched	監視対象外のプログラム
+File records	ファイルの記録
+Clipboard records	クリップボードの記録
+Records	記録
+First times	初めての動作
+Today	今日
+How the protections differ	保護の種類による違い
+Programs you set up	設定したプログラム
+Programs cut off the network	ネットワークを遮断したプログラム
+Every stop	すべてのブロック
+PrismGuard in the tray	通知領域の PrismGuard
+Flare service	照明弾サービス
+What PrismGuard keeps elsewhere	PrismGuard がほかの場所に置くもの
+Keeping the records	記録の保存
+Back	戻る
+Files in {place}	「{place}」内のファイル
+Camera	カメラ
+Microphone	マイク
+Location	位置情報
+in use	使用中
+Last 30 days; red means in use now.	過去 30 日間。赤は使用中です。
+No program used them in the last 30 days.	過去 30 日間に使用したプログラムはありません。
+none	なし
+Device use, last 7 days	過去 7 日間のデバイス使用
+Each dot is one use (one program within a few minutes counts once). Point at a dot for the program; click to open it.	点 1 つが 1 回の使用です（同じプログラムによる数分以内の使用は 1 回と数えます）。点にポインターを合わせるとプログラムを表示し、クリックで開きます。
+in use since {0}	{0} から使用中
+started {0}	{0} に使用開始
+{0}× · {1} programs	{0} 回 · {1} 個のプログラム
+Flare is off; nothing is recorded.	照明弾はオフです。何も記録しません。
+Flare is off; the service paused recording.	照明弾はオフです。サービスは記録を一時停止しました。
+Flare is off, but the service still records (not confirmed).	照明弾はオフですが、サービスは記録を続けています（未確認）。
+Flare is off: PrismGuard stays in the tray and records nothing.	照明弾はオフです: PrismGuard は通知領域に残り、何も記録しません。
+now starts with Windows	スタートアップに追加
+watches the keyboard	キーボードを監視
+no records	記録なし
+container	コンテナー
+always	常時保護
+mask	仮面
+Records programs' use of the clipboard, network, camera, microphone, location and protected folders, and what starts with Windows	プログラムによるクリップボード、ネットワーク、カメラ、マイク、位置情報、保護フォルダーの使用と、スタートアップを記録します
+Recording	記録中
+Off	オフ
+Nothing recorded in the last 7 days	過去 7 日間の記録なし
+None (or not read yet)	なし（またはまだ読み取っていません）
+No program used them in the last 30 days	過去 30 日間に使用したプログラムはありません
+None yet. Flare records files only in these folders; Net keeps them closed	まだありません。照明弾はこれらのフォルダー内のファイルだけを記録し、遮断網はこれらへのアクセスを禁止します
+service off: files not recorded	サービス停止中: ファイルは記録されません
+Flare's records	照明弾の記録
+Add a program	プログラムを追加
+Windows' own programs, and programs that ended before being identified (only a process number).	Windows 標準のプログラムと、識別される前に終了したプログラム（プロセス番号のみ）。
+Programs recorded in the last 7 days, latest first. Open one to see what it did or to protect it.	過去 7 日間に記録されたプログラム（新しい順）。開くと動作の確認や保護の設定ができます。
+Nothing recorded in the last 7 days.	過去 7 日間の記録はありません。
+Windows' own, and those that ended before being identified	Windows 標準のものと、識別される前に終了したもの
+Click a tile for all records of its kind	タイルをクリックすると、その種類の記録をすべて表示します
+Nothing recorded in the last 7 days. While Flare is on, this page shows what programs do.	過去 7 日間の記録はありません。照明弾がオンの間、このページにプログラムの動作が表示されます。
+Where programs went online	プログラムの接続先
+Whose files programs used	プログラムが使用したファイル
+Most active programs	最も活発なプログラム
+sites	サイト
+No program went online today	今日ネットに接続したプログラムはありません
+times	回
+Flare service not running: files aren't recorded	照明弾サービスが停止中: ファイルは記録されません
+No program touched files in your protected folders today	今日、保護フォルダーのファイルに触れたプログラムはありません
+No program read the clipboard today	今日クリップボードを読み取ったプログラムはありません
+No camera, microphone or location today	今日はカメラ、マイク、位置情報の使用はありません
+programs	個
+Start with Windows; none new today	スタートアップのプログラム。今日の追加なし
+7 days ago	7 日前
+today	今日
+nothing	なし
+Live	ライブ
+Last hour	過去 1 時間
+No records	記録なし
+60 min ago	60 分前
+now	現在
+Wider waves and bigger dots mean more.	波が太く点が大きいほど、回数が多いことを示します。
+All	すべて
+7 days	7 日間
+Nothing recorded today.	今日の記録はありません。
+Click a row for its records. Numbers are record counts.	行をクリックすると記録を表示します。数字は記録の件数です。
+records · 7 days	件 · 7 日間
+records · today	件 · 今日
+Each program's share	プログラム別の割合
+No program went online yet.	まだネットに接続したプログラムはありません。
+Last 7 days: the 5 programs online most and their top sites. One domain counts as one site.	過去 7 日間でネット接続が最も多い 5 つのプログラムと、よく接続するサイト。同じドメインは 1 サイトとして数えます。
+Today: the 5 programs online most and their top sites. One domain counts as one site.	今日ネット接続が最も多い 5 つのプログラムと、よく接続するサイト。同じドメインは 1 サイトとして数えます。
+No program used files in the protected folders in the last 7 days.	過去 7 日間、保護フォルダーのファイルを使用したプログラムはありません。
+Last 7 days: which programs opened, changed or deleted files in the protected folders.	過去 7 日間: 保護フォルダー内のファイルを開いた、変更した、または削除したプログラム。
+Today: which programs opened, changed or deleted files in the protected folders.	今日: 保護フォルダー内のファイルを開いた、変更した、または削除したプログラム。
+Which sites each program reached. Addresses of one site count as one.	各プログラムがアクセスしたサイト。同じサイトのアドレスは 1 つと数えます。
+Times online each hour, last 7 days	過去 7 日間の時間帯別の接続回数
+None yet.	まだありません。
+Programs online most	接続回数の多いプログラム
+Which program read the clipboard, and where the content came from.	クリップボードを読んだプログラムと、内容のコピー元。
+Clipboard reads each day	日別のクリップボード読み取り回数
+Copied from → read by (7 days)	コピー元 → 読み取ったプログラム（7 日間）
+No program read the clipboard in the last 7 days.	過去 7 日間にクリップボードを読み取ったプログラムはありません。
+copied from itself	自身からコピー
+Files	ファイル
+Devices	デバイス
+Start-up	スタートアップ
+clipboard {0}×	クリップボード {0} 回
+{0} server names	サーバー名 {0} 件
+devices {dev}×	デバイス {dev} 回
+{places} protected folders, more than {n} files	保護フォルダー {places} 個、ファイル {n} 個超
+{places} protected folders, {n} files	保護フォルダー {places} 個、ファイル {n} 個
+{places} protected folders, {n} files, {older}× (older records)	保護フォルダー {places} 個、ファイル {n} 個、{older} 回（以前の記録）
+{0} servers	サーバー {0} 台
+stopped {blocked}×	ブロック {blocked} 回
+{0} programs in the last 7 days, latest: {1}	過去 7 日間に {0} 個のプログラム、最新: {1}
+{0}, {off} switched off	{0} 個（うち {off} 個はオフ）
+{0} programs	{0} 個
+{n} is using the camera	{n} がカメラを使用中
+{n} is using the microphone	{n} がマイクを使用中
+{n} is using location	{n} が位置情報を使用中
+{0} in the last 30 days, latest: {1}	過去 30 日間で {0} 回、最新: {1}
+{n}: {en_names} · Flare records files only in these folders	{n} 個: {en_names} · 照明弾はこれらのフォルダー内のファイルだけを記録します
+Programs ({0})	プログラム（{0} 個）
+Programs that start by themselves ({0})	自動起動するプログラム（{0} 個）
+{0} programs, {1} times online	{0} 個のプログラムが {1} 回接続
+{0} programs touched files in your protected folders	{0} 個のプログラムが保護フォルダーのファイルに触れました
+{base} (not counted: {who} using own chat records, {0}×)	{base}（{who} による自身のチャット履歴の使用 {0} 回は含みません）
+{0} programs read the clipboard	{0} 個のプログラムがクリップボードを読み取り
+{0} programs used the camera, microphone, location or keyboard	{0} 個のプログラムがカメラ、マイク、位置情報、キーボード監視を使用
+Start with Windows; {0} new today	スタートアップのプログラム。今日 {0} 個追加
+{dn}: {n} times	{dn}: {n} 回
+{kind}: {n} {unit}, {line}	{kind}: {n} {unit}、{line}
+{0} records · point at the chart for each minute	{0} 件の記録 · グラフにポインターを合わせると 1 分ごとの記録を表示
+{what}: nothing recorded today.	{what}: 今日の記録はありません。
+{what}: nothing recorded in the last 7 days.	{what}: 過去 7 日間の記録はありません。
+{list}; {0} sites	{list}、計 {0} サイト
+{n} other programs	その他 {n} 個のプログラム
+{n} other sites	その他 {n} サイト
+{n} other places	その他 {n} か所
+Sites reached most (7 days, {0} in all)	よく接続するサイト（7 日間、計 {0} サイト）
+{0} sites, {1} times online	{0} サイト、{1} 回接続
+{0} times · last {1}	{0} 回 · 最終 {1}
+Allow	許可
+If Windows says you have no access while you choose a file, click Cancel, not Continue.	ファイルを選ぶときに Windows が「アクセス許可がありません」と表示したら、「続行」ではなく「キャンセル」をクリックしてください。
+Allowed without asking	自動的に許可
+read and write	読み取りと書き込み
+read only	読み取りのみ
+closed	アクセス不可
+No records of this program.	このプログラムの記録はありません。
+Container	コンテナー
+In its container it can use only these folders.	コンテナー内では、ここにあるフォルダーだけを使えます。
+Add a folder	フォルダーを追加
+Remove	削除
+Refused folders	アクセス不可のフォルダー
+Closed to programs in a container unless one of them, or a folder inside, is allowed here on its own	コンテナー内のプログラムはアクセスできません。ただし、そのフォルダー自体またはその中のフォルダーをここで個別に許可した場合は除きます
+Shared folders only an administrator can open	管理者だけが許可できる共有フォルダー
+Folders all users of this computer share. Once opened, protected programs can read them, not change them.	このコンピューターのすべてのユーザーが共有するフォルダーです。許可すると、保護対象のプログラムは読み取れますが、変更はできません。
+Open (read only) 🛡	許可（読み取りのみ）🛡
+Opened: protected programs can read these folders from their next start.	許可しました: 保護対象のプログラムは次回の起動からこれらのフォルダーを読み取れます。
+Not opened	未許可
+Opened by PrismGuard itself	PrismGuard が自動で許可したもの
+Its own data, opened by PrismGuard automatically.	このプログラム自身のデータで、PrismGuard が自動で許可しました。
+Take back	取り消す
+{name} keeps its chats in its own settings folder {0}, allowed automatically.	{name} のチャット履歴は自身の設定フォルダー {0} にあり、自動的に許可されます。
+{name} may use its chat history folder {0}.	{name} はチャット履歴フォルダー {0} を使用できます。
+{name}'s chat history is in {0}, not allowed yet: in its container it sees no chats.	{name} のチャット履歴は {0} にありますが、まだ許可されていません: コンテナー内ではチャット履歴が表示されません。
+Picking or saving a file in {name}	{name} でファイルを選択・保存するとき
+In {name}'s Open and Save windows, too, only the folders above can be used.	{name} の「開く」「名前を付けて保存」ウィンドウでも、上のフォルダーしか使えません。
+The closed one holds {name}'s downloaded updates. To update, install it from its website.	閉じているフォルダーには {name} がダウンロードした更新が入っています。更新するには、公式サイトからインストールしてください。
+{name} finds its settings and sign-in in its container.	{name} はコンテナー内でも自分の設定とサインイン情報を使えます。
+{name} is set up for its container.	{name} はコンテナー用に調整済みです。
+{name} isn't in a container: these folders apply only once it is.	{name} はコンテナーに入っていません: これらのフォルダーはコンテナーに入れたときに有効になります。
+Allowed folders ({0})	許可したフォルダー（{0} 個）
+refused {n}×	拒否 {n} 回
+{0} wanted to read it	{0} が読み取りを求めました
+No protected folders yet	保護フォルダーはまだありません
+Manage	管理
+No records in the last 7 days.	過去 7 日間の記録はありません。
+No records in the chosen time.	選択した期間の記録はありません。
+Nothing found.	見つかりません。
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	今日 {today} 回、過去 7 日間で {total_n} 回：{progs} 個のプログラムが保護フォルダーのファイルを開く・変更・削除しました。
+{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	今日 {today} 回、過去 7 日間で {total_n} 回：{progs} 個のプログラムがクリップボードを読みました。
+Your protected folders: {places}	保護フォルダー：{places}
+first time	初回
+What programs did for the first time today, such as reading the clipboard, using the camera or touching a folder.	今日プログラムが初めて行ったこと（クリップボードの読み取り、カメラの使用、フォルダーへのアクセスなど）。
+Today's records, newest first.	今日の記録（新しい順）。
+Windows' own programs, and programs that ended before being identified.	Windows 標準のプログラムと、識別される前に終了したプログラム。
+Nothing.	ありません。
+{0} earlier lines not shown; use the search box.	以前の {0} 件は表示されていません。検索ボックスを使ってください。
+Stand-in user folders: its Documents, Desktop, Downloads, Pictures and settings location are stand-ins	身代わりのユーザー フォルダー: プログラムから見えるドキュメント、デスクトップ、ダウンロード、ピクチャ、設定の保存場所はすべて身代わりです
+Replace inside the program (more thorough, risky): made-up device ids; stand-ins even for full paths	プログラム内部で置き換え（より徹底的、リスクあり）: 偽のデバイス ID。フルパスで指定しても身代わりが見えます
+It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	偽のコンピューター ID を見せます。一部のプログラムは起動しなくなったり、再サインインを求めたりします。ウイルス対策ソフトが警告することがあります。
+It sees only its own windows (may break drag and drop and tray icons)	他のプログラムのウィンドウを見せない（ドラッグ アンド ドロップや通知領域のアイコンが動作しなくなる場合があります）
+Open the stand-in folder (it sees what you put there)	身代わりフォルダーを開く（入れたファイルはプログラムから見えます）
+Off unless turned on; works when started from PrismGuard.	既定ではオフ。PrismGuard から起動したときに有効です。
+Shows programs stand-in folders and made-up computer IDs	プログラムに偽のフォルダーとコンピューター ID を見せます
+On	オン
+Mask is off: programs start without it.	仮面はオフです: プログラムは仮面なしで起動します。
+None yet. Click "Add a program".	まだありません。「プログラムを追加」をクリックしてください。
+stand-in folders	身代わりフォルダー
+replaced inside	内部で置き換え
+no other windows	他のウィンドウを隠す
+The mask works only when started from PrismGuard. To really keep folders closed, use the container.	仮面は PrismGuard から起動したときだけ有効です。フォルダーを確実に守るには「コンテナー」を使ってください。
+Mask is off: these settings apply only once it is on.	仮面はオフです: これらの設定はオンにしたときに有効になります。
+{ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	このプログラムと同じ場所に {ac} があります: チート対策ソフトはプログラム内部の置き換えを不正行為とみなし、アカウントを停止する可能性があります。
+Programs wearing the mask ({0})	仮面をつけたプログラム（{0} 個）
+Net is off: cut-offs are paused; the list is kept. Always-protected programs stay protected.	遮断網はオフです: ネットワーク遮断は一時停止中で、リストは保持されます。常時保護のプログラムは引き続き保護されます。
+Net is off, but cut-offs still apply	遮断網はオフですが、ネットワーク遮断は有効なままです
+Net is on.	遮断網はオンです。
+Net is on, but the service didn't answer.	遮断網はオンですが、サービスから応答がありません。
+Puts programs in a container with only the folders you allow; can also keep them always protected or offline	プログラムをコンテナーに入れ、許可したフォルダーだけを使わせます。常時保護やネットワーク遮断も設定できます
+Net is off: protected programs start as usual, not in a container.	遮断網はオフです: 保護対象のプログラムはコンテナーに入らず、通常どおり起動します。
+Net is off: cut-offs and always-protected are paused.	遮断網はオフです: ネットワーク遮断と常時保護は一時停止中です。
+Protected programs	保護対象のプログラム
+chats not allowed	チャット履歴は未許可
+Always	常時保護
+Update 🛡	更新 🛡
+Updated: always-protected programs now start with the new version.	更新しました: 常時保護のプログラムは新しいバージョンで起動します。
+Not updated	更新されませんでした
+The PrismGuardRun that always-protected programs start through doesn't match this version.	常時保護のプログラムの起動に使う PrismGuardRun が、このバージョンと一致しません。
+"Always protected" works however it is started	「常時保護」はどこから起動しても有効
+allowed online for this run	今回の実行のみ接続を許可
+refused by Windows	Windows が拒否しました
+Allow online 🛡	接続を許可 🛡
+It may use the network again.	ネットワークへの接続を許可しました。
+Nothing changed: not confirmed, or the service didn't take it.	変更されていません: 確認されなかったか、サービスが受け付けませんでした。
+Cut off the network everywhere	ネットワークを完全に遮断
+However it is started, it can't reach the network. Needs the Flare service.	どこから起動してもネットワークに接続できません。照明弾サービスが必要です。
+In a container	コンテナーに入れる
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	PrismGuard から起動すると、許可したフォルダーだけを使えます。ネットワークとクリップボードの使用も止められます。
+Always protected	常時保護
+However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	どこから起動しても、まず PrismGuard を通ります。PrismGuard を閉じていても有効です。
+What it can't cover	対応できないこと
+A copied or renamed program isn't recognised.	コピーしたり名前を変えたりしたプログラムは認識されません。
+Before deleting PrismGuard	PrismGuard を削除する前に
+Uninstall PrismGuard in Windows Settings to remove all of it	Windows の設定で PrismGuard をアンインストールすると、すべて削除されます
+First click "Remove all" here	先にここで「すべて削除」をクリック
+Offline however they are started. Letting one back online needs an administrator.	どこから起動してもネットワークに接続できません。接続を戻すには管理者が必要です。
+None. Turn on "Cut off the network everywhere" on a program's page.	ありません。プログラムのページで「ネットワークを完全に遮断」をオンにしてください。
+Allow all online 🛡	すべて接続を許可 🛡
+All may use the network again.	すべてのネットワーク接続を許可しました。
+Other folders	その他のフォルダー
+Going online	ネット接続
+Starts without protection	保護なしの起動
+Picture: the chosen time	グラフ: 選択した期間
+Picture: last 7 days	グラフ: 過去 7 日間
+In the chosen time	選択した期間
+In the last 24 hours	過去 24 時間
+Nothing was stopped in the chosen time.	選択した期間にブロックしたものはありません。
+Nothing stopped in the last 7 days.	過去 7 日間にブロックしたものはありません。
+Stops show here once a program is in a container or always protected.	プログラムをコンテナーに入れるか常時保護にすると、ブロックした内容がここに表示されます。
+Each program's share of the stops	プログラム別のブロックの割合
+Left: programs stopped. Right: what they wanted. Thicker means more often.	左: ブロックされたプログラム。右: プログラムが求めたもの。帯が太いほど回数が多いことを示します。
+Stopped	ブロックされたもの
+Every stop. If a program doesn't work because of one, allow it that folder on its page.	すべてのブロック。これが原因でプログラムが正常に動作しない場合は、そのプログラムのページでそのフォルダーを許可してください。
+Nothing was stopped in the last 7 days.	過去 7 日間にブロックしたものはありません。
+None in the last 7 days	過去 7 日間はなし
+{said} To protect it however it starts, turn on "Always protected".	{said} どこから起動しても保護するには、「常時保護」をオンにしてください。
+Protected programs ({0})	保護対象のプログラム（{0} 個）
+{0} · its always-protected entry is gone from Windows; turn the switch on to set it again	{0} · Windows から常時保護の設定が消えています。スイッチをオンにすると再設定します
+Other accounts on this computer cut off {0} more program(s) (not shown which).	この PC のほかのアカウントが、さらに {0} 個のプログラムのネットワークを遮断しています（どれかは表示されません）。
+{0} in 7 days	7 日間で {0} 回
+{lrest} other programs	その他 {lrest} 個のプログラム
+{rrest} other things	その他 {rrest} 件
+{n}×	{n} 回
+Allow {0}	「{0}」を許可
+{0}× in 7 days	7 日間で {0} 回
+All {0}	すべて（{0}）
+{n} in the last 7 days	過去 7 日間で {n} 件
+things	件
+seen in the last 24 hours	過去 24 時間に検出
+stopped in the last 24 hours	過去 24 時間にブロック
+started masked in the last 24 hours	過去 24 時間に仮面をつけて起動
+Each program's details	各プログラムの詳細
+Nothing recorded today yet.	今日はまだ記録がありません。
+Today's timeline	今日のタイムライン
+Stop	停止
+Start protected	保護して起動
+Protected only when started here or from a protected shortcut	ここまたは保護されたショートカットから起動したときのみ保護されます
+Update	更新
+Installing the new version; PrismGuard opens again by itself.	新しいバージョンをインストールしています。PrismGuard は自動でもう一度開きます。
+Try again	もう一度
+The Flare service and always-protected need updating once.	照明弾サービスと常時保護を一度更新する必要があります。
+PrismGuard was updated, but the Flare service is still old; update it once.	PrismGuard は更新されましたが、照明弾サービスは古いままです。一度更新してください。
+Always-protected needs updating once.	常時保護を一度更新する必要があります。
+Update the service 🛡	サービスを更新 🛡
+Updating the service…	サービスを更新しています…
+The Flare service was updated and restarted.	照明弾サービスを更新し、再起動しました。
+The service wasn't updated	サービスは更新されませんでした
+Update the starter 🛡	ランチャーを更新 🛡
+The starter was updated.	ランチャーを更新しました。
+Today {apps} programs looked up {names} server names.	今日、{apps} 個のプログラムが {names} 件のサーバー名を照会しました。
+Today {apps} programs connected to {servers} servers.	今日、{apps} 個のプログラムが {servers} 台のサーバーに接続しました。
+All {0} first times	初めての動作をすべて表示（{0} 件）
+{0} lines	{0} 件
+All {0} lines today	今日の {0} 件をすべて表示
+{0} lines today	今日 {0} 件
+PrismGuard {0} is out.	PrismGuard {0} が出ています。
+Downloading the new version… {p}%	新しいバージョンをダウンロード中… {p}%
+The update didn't work: {w}	更新できませんでした：{w}
+recorded by the Flare service	照明弾サービスが記録中
+This folder couldn't be added	このフォルダーを追加できませんでした
+untouched in the last 7 days	過去 7 日間アクセスなし
+The Flare service is recording files opened, changed or deleted in these folders.	照明弾サービスは、これらのフォルダー内でファイルが開かれた・変更された・削除されたことを記録しています。
+The Flare service isn't installed: files in these folders aren't recorded (Net still keeps them closed).	照明弾サービスがインストールされていません: これらのフォルダー内のファイルは記録されません（遮断網によるアクセス禁止は引き続き有効です）。
+The Flare service is installed but not running: files in these folders aren't recorded now.	照明弾サービスはインストール済みですが停止中です: 現在、これらのフォルダー内のファイルは記録されません。
+What these folders do	これらのフォルダーの役割
+Flare: records who touched files in these folders.	照明弾: これらのフォルダー内のファイルにだれが触れたかを記録します。
+Net: programs in a container can't touch these folders.	遮断網: コンテナー内のプログラムはこれらのフォルダーにアクセスできません。
+Add the usual folders	よく使うフォルダーを追加
+None yet. Click "Add a folder" or "Add the usual folders".	まだありません。「フォルダーを追加」か「よく使うフォルダーを追加」をクリックしてください。
+Stop recording 🛡	記録を停止 🛡
+A folder inside can be allowed to one program on its own.	中のフォルダーは、特定のプログラムにだけ許可できます。
+This folder is no longer protected.	このフォルダーの保護を解除しました。
+Stop protecting	保護を解除
+No program touched files here in the last 7 days.	過去 7 日間に、ここのファイルにアクセスしたプログラムはありません。
+Files here aren't recorded while the service isn't running.	サービスが停止している間、ここのファイルは記録されません。
+Stopped (programs in a container)	ブロックされたもの（コンテナー内のプログラム）
+None yet. Programs in a container can't touch these; Flare records files only in these	まだありません。コンテナー内のプログラムはこれらにアクセスできません。照明弾はこれらの中のファイルだけを記録します
+opened	開いた
+changed	変更した
+deleted	削除した
+Programs using it most	使用回数の多いプログラム
+{apps} programs touched {files} files	{apps} 個のプログラムが {files} 個のファイルにアクセス
+{refused} stopped	ブロック {refused} 回
+Protected folders ({0})	保護フォルダー（{0} 個）
+{0} · no longer protected, but the Flare service still records it	{0} · 保護は解除済みですが、照明弾サービスはまだ記録しています
+Programs that touched files here in the last 7 days ({0})	過去 7 日間に、ここのファイルにアクセスしたプログラム（{0} 個）
+stopped {n}×	ブロック {n} 回
+{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · コンテナー内のプログラムはアクセス不可。照明弾はこれらの中のファイルだけを記録します
+Not counted: chat programs using their own chat records ({0}×); see each program's page.	チャット プログラムによる自身のチャット履歴の使用（{0} 回）は含みません。各プログラムのページを参照してください。
+Files here were used {0} times in the last 7 days	過去 7 日間に、ここのファイルが {0} 回使用されました
+read	読み取った
+More files, not all kept by name.	ほかにもファイルがありますが、すべての名前は記録されていません。
+Last 7 days, most often first. Looked up doesn't mean connected.	過去 7 日間、回数の多い順。照会しただけで接続したとは限りません。
+None (or not recorded).	なし（または記録されていません）。
+Recorded by the Flare service, last 7 days.	照明弾サービスによる記録、過去 7 日間。
+What was refused in the last 7 days. Allow it here if the program needs it.	過去 7 日間に拒否されたもの。プログラムに必要なら、ここで許可してください。
+Start with the mask	仮面をつけて起動
+Show its window	ウィンドウを表示
+End it? Click again	終了しますか？もう一度クリック
+End it	終了
+Closes it at once; unsaved work is lost.	すぐに閉じます。保存していない作業は失われます。
+Closing its window may leave it running (e.g. in the notification area): "Show its window" brings it back.	ウィンドウを閉じても実行が続いている場合があります（通知領域など）: 「ウィンドウを表示」で再表示できます。
+Desktop shortcut	デスクトップのショートカット
+Made-up data: no shortcut was made.	サンプル データ: ショートカットは作成されていません。
+What it did (last 7 days)	動作（過去 7 日間）
+Clipboard: not read	クリップボード: 読み取りなし
+Network: no server names looked up (or not recorded)	ネットワーク: サーバー名の照会なし（または記録されていません）
+Devices: no camera, microphone or location use	デバイス: カメラ、マイク、位置情報の使用なし
+Its program file is unknown (it had ended), so it can't be protected.	プログラム ファイルが不明なため（すでに終了しています）、保護を設定できません。
+Protection	保護
+Cut off the network everywhere: offline however it is started	ネットワークを完全に遮断: どこから起動してもネットワークに接続できません
+Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	変更されていません: 確認されなかったか、サービスが受け付けませんでした。ネットワークは遮断されたままです。
+Needs the Flare service installed:	照明弾サービスのインストールが必要です:
+Allowed online for this run: cut off again once its last copy ends.	今回の実行のみ接続を許可しました。すべて終了すると、再びネットワークが遮断されます。
+Allow online this time 🛡	今回だけ接続を許可 🛡
+In a container: started from PrismGuard, it may only use the folders you allow	コンテナーに入れる: PrismGuard から起動したとき、許可したフォルダーだけを使用できます
+Net is off: it starts as usual now, not in a container.	遮断網はオフです: 現在はコンテナーに入らず、通常どおり起動します。
+Always protected 🛡: however it is started, it goes through PrismGuard	常時保護 🛡: どこから起動しても PrismGuard を経由します
+In its container:	コンテナー内で:
+May use the network	ネットワークの使用を許可
+May read the clipboard (needed to paste into it; copying out always works)	クリップボードの読み取りを許可（貼り付けに必要。外へのコピーは常にできます）
+May use the microphone (for calls; while off, you're asked first)	マイクの使用を許可（通話に必要。オフのときは使う前に確認します）
+Show its tray icon (turn off if it won't start)	通知領域のアイコンを表示（起動しないときはオフに）
+None: only its own folders	なし: 自身のフォルダーのみ
+None (applies only in a container)	なし（コンテナーに入れたときのみ有効）
+Off: it can be shown stand-in folders and made-up device ids	オフ: 身代わりフォルダーや偽のデバイス ID を見せることができます
+How these protections differ	これらの保護の違い
+What cut-off, container and always-protected each do, and don't	ネットワーク遮断、コンテナー、常時保護でできること、できないこと
+times · 7 days	回 · 7 日間
+Each day	日別
+Activity, last 7 days	過去 7 日間のアクティビティ
+Hours of activity	アクティブな時間帯
+Sites reached	接続したサイト
+Protected folders it touched	アクセスした保護フォルダー
+Sites and folders	サイトとフォルダー
+{w} {0}×	{0} 回{w}
+{w} more than {n} files	{n} 個を超えるファイルを{w}
+{w} {n} files	{n} 個のファイルを{w}
+{0}, last 7 days; paths start inside {place}.	{0}、過去 7 日間。パスは「{place}」から始まります。
+Files {w} ({0})	{w}ファイル（{0} 個）
+Older records have no file names: {0} times.	以前の記録にはファイル名がありません: {0} 回。
+Server names looked up ({0})	照会したサーバー名（{0} 件）
+Servers connected to ({0})	接続したサーバー（{0} 台）
+Made-up data: {name} is made up and wasn't started.	サンプル データ: {name} は架空のため、起動していません。
+{name} is already running protected; its window is in front now.	{name} はすでに保護下で実行中です。ウィンドウを前面に表示しました。
+{name} is already running protected. Its window may be in the notification area at the bottom right: click its icon there.	{name} はすでに保護下で実行中です。ウィンドウは右下の通知領域にある可能性があります: そこにあるアイコンをクリックしてください。
+{name} is already running unprotected (maybe in the notification area at the bottom right). Quit it first, then start it protected.	{name} はすでに保護なしで実行中です（右下の通知領域にある可能性があります）。先に終了してから、保護して起動してください。
+Starting {name} protected; its window may take a few seconds.	{name} を保護して起動しています。ウィンドウが表示されるまで数秒かかることがあります。
+{name} couldn't be started: {e}	{name} を起動できませんでした: {e}
+Running protected ({n} parts, about {mb} MB)	保護下で実行中（{n} 個の部分、約 {mb} MB）
+Made-up data: {name} is made up and has no window.	サンプル データ: {name} は架空のため、ウィンドウはありません。
+{name}'s window is in front now.	{name} のウィンドウを前面に表示しました。
+No window of {name} was found: it may still be starting, or have none.	{name} のウィンドウが見つかりません: まだ起動中か、ウィンドウがない可能性があります。
+Made-up data: {name} isn't real; nothing was closed.	サンプル データ: {name} は架空のもので、何も閉じていません。
+Closed {name} ({n} parts).	{name} を閉じました（{n} 個の部分）。
+Ended {n} of {name}'s processes; {0} couldn't be (they may have ended by themselves).	{name} のプロセスを {n} 個終了しました。{0} 個は終了できませんでした（すでに終了している可能性があります）。
+{0} of {name}'s processes couldn't be stopped.	{name} のプロセスのうち {0} 個を停止できませんでした。
+Put "{f}" on the desktop: double-click it to start {n7} protected.	デスクトップに「{f}」を作成しました: ダブルクリックすると {n7} を保護して起動します。
+{n} has a new version {got} (now {have}) that can't install while protected: install it from its website.	{n} に新しいバージョン {got} があります（現在 {have}）。保護中はインストールできないため、公式サイトからインストールしてください。
+Clipboard: read {0} times, content from {1}	クリップボード: {0} 回読み取り、内容のコピー元: {1}
+Network: looked up {d} server names	ネットワーク: {d} 件のサーバー名を照会
+Network: looked up {d} server names, connected to {s} servers	ネットワーク: {d} 件のサーバー名を照会、{s} 台のサーバーに接続
+Devices: {0}	デバイス: {0}
+Starts with Windows: {0}	スタートアップ: {0}
+Its own chats: used {0} times (Documents\\{folders}, counted separately)	自身のチャット履歴: {0} 回使用（ドキュメント\\{folders}、別に集計）
+Keyboard: watched every key pressed (started {0} times; Windows doesn't show what it kept)	キーボード: すべてのキー入力を監視（開始 {0} 回。何を記録したかは Windows には表示されません）
+Most: {0}	最多: {0}
+Files in {p}	「{p}」内のファイル
+{nc} may use the network again.	{nc} のネットワーク接続を許可しました。
+Windows refused it (error {code}; the program file may be gone).	Windows が拒否しました（エラー {code}。プログラム ファイルが存在しない可能性があります）。
+{no} may go online this time; cut off again once all its copies end.	今回だけ {no} の接続を許可しました。すべて終了すると、再びネットワークが遮断されます。
+{ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	このプログラムと同じ場所に {ac} があります: チート対策ソフトがコンテナー内での実行を不正行為とみなし、アカウントを停止する可能性があります。
+{list} (applies only in a container)	{list}（コンテナーに入れたときのみ有効）
+{n} times (7 days)	{n} 回（7 日間）
+Active only at a few hours, most around {peak}:00.	活動は一部の時間帯のみで、{peak}:00 ごろが最多です。
+Most active around {peak}:00; idle in {quiet} hours.	{peak}:00 ごろが最も活発で、活動のない時間帯は {quiet} 時間です。
+Sites reached most ({0} in all)	よく接続するサイト（計 {0} サイト）
+Its own chats	自身のチャット履歴
+Every key	すべてのキー入力
+Starts with Windows	スタートアップ
+Where its records went (last 7 days)	記録の内訳（過去 7 日間）
+Click an item on the right for those records.	右側の項目をクリックすると、その記録を表示します。
+No records in the last 7 days	過去 7 日間の記録なし
+Listed by time; drag on the time line to choose a stretch	時間順に表示。タイムラインをドラッグして期間を選択できます
+{more} other sites	その他 {more} サイト
+{more} other places	その他 {more} か所
+Every record of {name} in the last 7 days, latest first.	過去 7 日間の {name} のすべての記録（新しい順）。
+Stopped {0}	ブロック（{0}）
+None yet	まだありません
+always protected	常時保護
+in a container	コンテナー内
+not in a container (allowed folders kept)	コンテナー外（許可したフォルダーは保持）
+wears the mask	仮面あり
+Undo 🛡	元に戻す 🛡
+Undo	元に戻す
+Undo returns a program to the default: no container, no mask, not always protected.	元に戻すと既定の状態に戻ります: コンテナーなし、仮面なし、常時保護なし。
+Made-up data: the programs and records below are invented.	サンプル データ: 以下のプログラムと記録は架空のものです。
+Start	起動
+PrismGuard isn't running in the tray: nothing is recorded.	通知領域の PrismGuard が実行されていないため、何も記録されません。
+Flare is off: nothing is recorded.	照明弾はオフです: 何も記録されません。
+Sites aren't recorded: install the Flare service below.	サイトは記録されていません: 下で照明弾サービスをインストールしてください。
+No protected folders yet: the service records no files.	保護フォルダーがまだないため、サービスはファイルを記録しません。
+Add protected folders	保護フォルダーを追加
+Can't reach the service	サービスに接続できません
+Installed · paused	インストール済み · 一時停止中
+Installed · running	インストール済み · 実行中
+Not installed	未インストール
+Starting or stopping…	開始または停止しています…
+Installed · waiting for a reply…	インストール済み · 応答を待っています…
+Installed · not running	インストール済み · 停止中
+Installed · state unknown	インストール済み · 状態不明
+Made-up data: the buttons don't change the service.	サンプル データ: ボタンを押してもサービスは変更されません。
+Install the service	サービスをインストール
+Installing the service…	サービスをインストールしています…
+The Flare service is installed and running.	照明弾サービスがインストールされ、実行中です。
+The service wasn't installed	サービスはインストールされませんでした
+Windows is starting or stopping the service…	Windows がサービスを開始または停止しています…
+Resume recording	記録を再開
+Recording resumed.	記録を再開しました。
+The service refused.	サービスが拒否しました。
+Pause recording	記録を一時停止
+Pausing…	一時停止しています…
+The Flare service paused recording.	照明弾サービスは記録を一時停止しました。
+Not paused	一時停止されませんでした
+Stop the service	サービスを停止
+Stopping the service…	サービスを停止しています…
+The Flare service has stopped; click "Start the service" to resume.	照明弾サービスは停止しています。再開するには「サービスを開始」をクリックしてください。
+The service didn't stop	サービスは停止しませんでした
+Start the service	サービスを開始
+Starting the service…	サービスを開始しています…
+The Flare service is running.	照明弾サービスは実行中です。
+The service didn't start	サービスは開始しませんでした
+Update the service	サービスを更新
+Updating the service: confirm in the UAC window…	サービスを更新しています。UAC ウィンドウで確認してください…
+Remove the service	サービスを削除
+Uninstalling the service…	サービスをアンインストールしています…
+The Flare service was removed, along with its cut-offs.	照明弾サービスを削除し、設定されていたネットワーク遮断も解除しました。
+The service wasn't removed	サービスは削除されませんでした
+Records who opens, changes or deletes files in protected folders, and which servers programs connect to.	保護フォルダー内のファイルを誰が開き、変更し、削除したか、およびプログラムがどのサーバーに接続したかを記録します。
+Optional. Records which files in protected folders programs touch and which servers they reach; can also cut programs off the network.	オプション。保護フォルダー内でプログラムが触れたファイルと、接続したサーバーを記録します。プログラムのネットワークを遮断することもできます。
+Installed but not running: files and network aren't recorded.	インストール済みですが停止中です: ファイルとネットワークは記録されません。
+Details	詳細
+update available	更新あり
+The Flare service	照明弾サービス
+Status	状態
+The service in Program Files doesn't match this version: click "Update the service".	Program Files 内のサービスがこのバージョンと一致しません: 「サービスを更新」をクリックしてください。
+Optional. Records which files in protected folders programs touch, which servers they reach, whether one listens to the keyboard; can also cut programs off the network.	オプション。保護フォルダー内でプログラムが触れたファイル、接続したサーバー、キーボードを監視していないかを記録します。プログラムのネットワークを遮断することもできます。
+Runs in the background from start-up, before you sign in.	PC の起動時からバックグラウンドで動きます。サインインは不要です。
+What PrismGuard keeps outside its folder	PrismGuard がフォルダー外に置くもの
+PrismGuard was installed with its installer: uninstalling it in Windows Settings → Apps → Installed apps also removes what is listed below (UAC confirmation needed).	PrismGuard はインストーラーでインストールされています: Windows の「設定 → アプリ → インストールされているアプリ」からアンインストールすると、以下の内容も削除されます（UAC での確認が必要です）。
+What the features you turned on left in Windows. Remove it all in one go.	オンにした機能が Windows に残したもの。まとめて削除できます。
+1 always-protected program	常時保護のプログラム 1 個
+the Flare service	照明弾サービス
+Now: nothing that needs an administrator to remove.	現在: 削除に管理者が必要なものはありません。
+Remove all of it 🛡	すべて削除 🛡
+All removed.	すべて削除しました。
+All removed; PrismGuard's folder can now be deleted.	すべて削除しました。PrismGuard のフォルダーを削除できます。
+Not everything was removed	一部を削除できませんでした
+Language	言語
+In the tray · Flare is on, recording	通知領域で実行中 · 照明弾オン、記録中
+In the tray · Flare is off, not recording	通知領域で実行中 · 照明弾オフ、記録停止中
+Not running	実行されていません
+None: only its own folder and its records folder	なし: 自身のフォルダーと記録フォルダーのみ
+Encrypted on this computer; server names 7 days, the rest 30; can all be deleted	この PC に暗号化して保存。サーバー名は 7 日間、その他は 30 日間。すべて削除できます
+Checking…	確認中…
+Installing the new version; PrismGuard opens again by itself	新しいバージョンをインストールしています。PrismGuard は自動でもう一度開きます
+Updates	更新
+Check for updates	更新を確認
+Check once a day by itself	1 日 1 回自動で確認する
+Closing the window leaves PrismGuard recording in the tray.	ウィンドウを閉じても、PrismGuard は通知領域で記録を続けます。
+PrismGuard isn't running in the tray	通知領域の PrismGuard は実行されていません
+Quit PrismGuard	PrismGuard を終了
+Start when you sign in to Windows (only for you)	Windows へのサインイン時に起動（自分のみ）
+Couldn't change starting with Windows.	スタートアップの設定を変更できませんでした。
+Put PrismGuard in the Start menu	スタート メニューに PrismGuard を追加
+Notify when a program first reads the clipboard, uses a device or starts with Windows	プログラムが初めてクリップボードの読み取り、デバイスの使用、スタートアップへの追加を行ったときに通知する
+Click again: delete every record; can't be undone	もう一度クリックすると、すべての記録を削除します。元に戻せません
+Delete all records (settings and rules stay)	すべての記録を削除（設定とルールは保持）
+Stored encrypted on this computer; server names are kept 7 days, the rest 30 days; never uploaded.	この PC に暗号化して保存されます。サーバー名は 7 日、その他は 30 日保存され、アップロードされることはありません。
+Open folder	フォルダーを開く
+Every record was deleted.	すべての記録を削除しました。
+Every record was deleted, including the Flare service's.	照明弾サービスの記録を含め、すべての記録を削除しました。
+Your records were deleted; the Flare service's weren't (UAC wasn't confirmed).	あなたの記録は削除しましたが、照明弾サービスの記録は削除されませんでした（UAC が確認されませんでした）。
+Dark	ダーク
+Light	ライト
+Acrylic	アクリル
+Mica	マイカ
+Opaque	不透明
+Low	低
+Medium	中
+High	高
+Look	外観
+Colours	色
+Background	背景
+See-through	透明度
+Accent	アクセント カラー
+Can't open the records folder: {e}	記録フォルダーを開けません: {e}
+The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	パイプ \\\\.\\pipe\\PrismGuard は PrismGuard サービスが作成したものではないため（作成者: {o}）、無視しました。
+The Flare service missed {0} events; file and network records may be incomplete.	照明弾サービスは {0} 件のイベントを取りこぼしました。ファイルとネットワークの記録が不完全な可能性があります。
+That isn't PrismGuard's service ({o}); ignored.	接続先は PrismGuard のサービスではありません（{o}）。無視しました。
+{read} system events read · {lost} missed · {places} folders watched · recording paused	システム イベント {read} 件を読み取り · {lost} 件取りこぼし · {places} 個のフォルダーを監視 · 記録は一時停止中
+{read} system events read · {lost} missed · {places} folders watched	システム イベント {read} 件を読み取り · {lost} 件取りこぼし · {places} 個のフォルダーを監視
+{guarded} always-protected programs	常時保護のプログラム {guarded} 個
+{shared} shared folders opened to containers	コンテナーに許可した共有フォルダー {shared} 個
+Now: {list}	現在: {list}
+Now: {0}	現在: {0}
+This is {mine}	現在のバージョンは {mine}
+{mine} is the newest version	{mine} は最新バージョンです
+Version {0} is out	バージョン {0} が出ています
+The check didn't work: {w}	確認できませんでした：{w}
+at sign-in	サインイン時
+at start-up	スタートアップ時
+on a schedule or other condition	スケジュールまたはその他の条件
+at sign-in, at start-up	サインイン時、スタートアップ時
+at sign-in, on a schedule or other condition	サインイン時、スケジュールまたはその他の条件
+at start-up, on a schedule or other condition	スタートアップ時、スケジュールまたはその他の条件
+at sign-in, at start-up, on a schedule or other condition	サインイン時、スタートアップ時、スケジュールまたはその他の条件
+Waiting for you to confirm…	確認を待っています…
+Starts 🛡	自動起動 🛡
+Starts	自動起動
+Off 🛡	オフ 🛡
+This entry applies to every user: an administrator must confirm in the UAC window.	この項目はすべてのユーザーに適用されます: 管理者が UAC ウィンドウで確認する必要があります。
+Nothing changed: not confirmed.	変更されていません: 確認されませんでした。
+Starts when you sign in	サインイン時に起動
+Run when you sign in	サインイン時に実行
+Run when you sign in. Those for you alone switch off at once; those for all users need an administrator.	サインイン時に実行されます。「自分のみ」の項目はすぐにオフにできます。「すべてのユーザー」の項目には管理者が必要です。
+Startup folders	スタートアップ フォルダー
+Shortcuts in the Startup folders	スタートアップ フォルダー内のショートカット
+Shortcuts that run when you sign in.	サインイン時に実行されるショートカット。
+Scheduled tasks	スケジュールされたタスク
+Run at sign-in, on a schedule or on other conditions	サインイン時、スケジュール、その他の条件で実行
+Run on a schedule or condition, mostly updaters.	時刻や条件で自動実行されます。多くは更新プログラムです。
+Services	サービス
+Run in the background from start-up, without sign-in	PC の起動時からバックグラウンドで実行（サインイン不要）
+Run in the background from start-up. Switched off, programs that need one can still start it.	PC の起動時からバックグラウンドで実行されます。オフにしても、必要とするプログラムは起動できます。
+Switching one off only makes Windows skip it: nothing is deleted, and it can be switched back on.	オフにしても Windows が実行をスキップするだけで、何も削除されません。いつでもオンに戻せます。
+None.	ありません。
+{name} will start by itself again.	{name} の自動起動を再び有効にしました。
+{name} no longer starts by itself (the entry stays and can be turned back on).	{name} は自動起動しなくなりました（項目は残っているので、いつでも元に戻せます）。
+Not changed: {e}	変更されていません: {e}
+Not changed: {w}	変更されていません: {w}
+{short} · none	{short} · なし
+{short} · {off} switched off	{short} · {off} 個がオフ
+Open-source programs that report nothing	何も送信しないオープンソース プログラム
+Flare doesn't watch it	照明弾の監視対象外
+Flare doesn't record these programs.	照明弾はこれらのプログラムを記録しません。
+Open source	オープンソース
+That isn't a folder.	フォルダーではありません。
+That isn't a program (.exe) or a shortcut to one.	プログラム（.exe）またはそのショートカットではありません。
+Choose a folder	フォルダーを選択
+Choose a program	プログラムを選択
+Start menu	スタート メニュー
+Running	実行中
+Browse folders	フォルダーを参照
+Nothing found. Try other words, look in Browse folders, or drag the program here.	見つかりません。別の語句で検索するか、「フォルダーを参照」で探すか、プログラムをここにドラッグしてください。
+No programs in the Start menu.	スタート メニューにプログラムがありません。
+No running programs.	実行中のプログラムはありません。
+Up one level	1 つ上へ
+Nothing found in this folder.	このフォルダーには見つかりません。
+Or drag a folder here.	または、フォルダーをここにドラッグします。
+Or drag a program or its shortcut here.	または、プログラムかそのショートカットをここにドラッグします。
+Choose this folder	このフォルダーを選択
+Cancel	キャンセル
+{found} found	{found} 件見つかりました
+the service refused	サービスが拒否しました
+the service isn't running	サービスが実行されていません
+exit code {code}	終了コード {code}
+Not PrismGuard's service ({o})	PrismGuard のサービスではありません（{o}）
+couldn't reach the service (error {code})	サービスに接続できませんでした（エラー {code}）
+Starts under PrismGuard protection	PrismGuard の保護下で起動
+Documents	ドキュメント
+Desktop	デスクトップ
+Pictures	ピクチャ
+Downloads	ダウンロード
+Videos	ビデオ
+.ssh keys	.ssh キー
+Chrome profile	Chrome プロファイル
+Edge profile	Edge プロファイル
+Firefox profile	Firefox プロファイル
+{name} (PrismGuard protected)	{name}（PrismGuard 保護）
+1 hour	1 時間
+24 hours	24 時間
+Drag across the bars to choose a stretch of time; click for one hour	バーをドラッグして期間を選択、クリックでその 1 時間を選択
+Last 7 days · {0}	過去 7 日間 · {0}
+Show {next} more ({left} left)	さらに {next} 件を表示（残り {left} 件）
+Yesterday	昨日
+Sun	日曜
+Mon	月曜
+Tue	火曜
+Wed	水曜
+Thu	木曜
+Fri	金曜
+Sat	土曜
+Records each day, last 7 days: {list}	過去 7 日間の日別記録: {list}
+Made-up data	サンプル データ
+Flare off	照明弾オフ
+Not recording	記録停止中
+Clear search	検索をクリア
+Marked 🛡: needs an administrator; Windows asks to confirm.	🛡 付きの操作には管理者が必要です。Windows が確認を求めます。
+your user folder	ユーザー フォルダー
+Nothing on this page matches "{0}".	このページに「{0}」に一致するものはありません。
+{head}: {body}	{head}: {body}
+Couldn't reach GitHub	GitHub に接続できません
+Nothing released yet	まだ公開されていません
+Didn't work ({e})	うまくいきませんでした（{e}）
+{name} (running protected) wants the microphone but isn't allowed it, so it gets only silence: in a call, nobody hears you.\n\nAllow it to use the microphone?	{name}（保護下で実行中）がマイクを使おうとしましたが、許可されていないため無音しか届きません: 通話中は相手にあなたの声が聞こえません。\n\nマイクの使用を許可しますか？
+Allowed. {name} gets the microphone once it starts again.\n\nRestart it now? Unsaved work is lost. If you choose No, the change applies at its next protected start.	許可しました。{name} は再起動後にマイクを使えるようになります。\n\n今すぐ再起動しますか？保存していない作業は失われます。「いいえ」を選ぶと、次に保護して起動したときに反映されます。
+itself	自身
+an unknown program	不明なプログラム
+PrismGuard can't open its records: {e}	PrismGuard は記録を開けません: {e}
+PrismGuard: First time	PrismGuard: 初めての動作
+{first}; 1 more program had a first time too: see PrismGuard	{first}。ほかに 1 個のプログラムにも初めての動作がありました: PrismGuard で確認してください
+{first}; {more} more programs had a first time too: see PrismGuard	{first}。ほかに {more} 個のプログラムにも初めての動作がありました: PrismGuard で確認してください
+PrismGuard: camera or microphone in use	PrismGuard: カメラまたはマイクを使用中
+PrismGuard: Flare off, not recording	PrismGuard: 照明弾オフ、記録停止中
+PrismGuard: recording	PrismGuard: 記録中
+Open PrismGuard	PrismGuard を開く
+Turn Flare on (start recording)	照明弾をオン（記録を開始）
+Turn Flare off (pause recording)	照明弾をオフ（記録を一時停止）
+the mask library couldn't replace the Windows functions it needs	仮面ライブラリが必要な Windows 関数を置き換えられませんでした
+PrismGuardRun <program.exe> [arguments]	PrismGuardRun <プログラム.exe> [引数]
+{exe} couldn't be started: {e}	{exe} を起動できませんでした: {e}
+{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	{app} を起動しませんでした: 仮面をつけられませんでした（{why}）。起動するには、PrismGuard でこのプログラムの仮面をオフにしてください。
+{app} was not started: it couldn't be started protected ({why}).	{app} を起動しませんでした: 保護して起動できませんでした（{why}）。
+error {code}	エラー {code}
+debug flag: {r}	デバッグ フラグ: {r}
+Windows started {image} in its place	Windows が代わりに {image} を起動しました
+it couldn't be limited to its own windows (error {code})	自身のウィンドウだけに制限できませんでした（エラー {code}）
+{exe} was not started: PrismGuard can't open its records ({e}).	{exe} を起動しませんでした: PrismGuard が記録を開けません（{e}）。
+{app} is already running protected; its icon may be in the tray.	{app} はすでに保護下で実行中です。アイコンは通知領域にあるかもしれません。
+{app} is already running unprotected (maybe in the tray), so no second copy was started. To protect it, quit it first, then start it protected.	{app} はすでに保護なしで実行中のため（通知領域にある可能性があります）、2 つ目は起動しませんでした。保護するには、先に終了してから保護して起動してください。
+{app} was not started: this computer can't make a container ({reason}). To start it normally, turn off its protection in PrismGuard first.	{app} を起動しませんでした: この PC ではコンテナーを作成できません（{reason}）。通常どおり起動するには、先に PrismGuard でこのプログラムの保護をオフにしてください。
+PrismGuard Setup	PrismGuard セットアップ
+This installer contains no PrismGuard files	このインストーラーには PrismGuard のファイルが含まれていません
+This is a development build. Download the installer from PrismGuard's Releases page.	これは開発版です。PrismGuard の Releases ページからインストーラーをダウンロードしてください。
+Close	閉じる
+Install	インストール
+Create a desktop shortcut	デスクトップにショートカットを作成
+PrismGuard is running	PrismGuard は実行中です
+It has to be closed before installing (tray icon and window). Settings, records and programs running protected are not affected.	インストールの前に閉じる必要があります（通知領域のアイコンとウィンドウ）。設定、記録、保護下で実行中のプログラムには影響しません。
+Close and continue	閉じて続行
+PrismGuard couldn't be closed	PrismGuard を閉じられませんでした
+Right-click the PrismGuard icon in the tray at the bottom right of the taskbar, click "Quit PrismGuard", then click Retry.	タスクバー右下の通知領域にある PrismGuard アイコンを右クリックし、「PrismGuard を終了」をクリックしてから、「再試行」をクリックしてください。
+Retry	再試行
+Installation failed	インストールに失敗しました
+PrismGuard is in the Start menu and on the desktop. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard はスタート メニューとデスクトップにあります。起動すると、タスクバー右下の通知領域で実行されます。
+PrismGuard is in the Start menu. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard はスタート メニューにあります。起動すると、タスクバー右下の通知領域で実行されます。
+PrismGuard is installed	PrismGuard をインストールしました
+Done	完了
+Open PrismGuard now	今すぐ PrismGuard を開く
+Uninstall PrismGuard	PrismGuard をアンインストール
+Uninstall PrismGuard?	PrismGuard をアンインストールしますか？
+Uninstall	アンインストール
+Also delete settings and records (can't be undone)	設定と記録も削除する（元に戻せません）
+Nothing was removed. Click "Quit PrismGuard" in its tray menu, then uninstall again.	何も削除されていません。通知領域のメニューで「PrismGuard を終了」をクリックしてから、もう一度アンインストールしてください。
+What PrismGuard put into Windows wasn't removed	PrismGuard が Windows に追加したものは削除されませんでした
+Uninstall anyway	このままアンインストール
+Settings and records were deleted too.	設定と記録も削除しました。
+PrismGuard was uninstalled	PrismGuard をアンインストールしました
+{name}: this file in the installer is damaged	{name}: インストーラー内のこのファイルは破損しています
+{n} always-protected programs	常時保護のプログラム {n} 個
+Reinstall PrismGuard {VERSION}	PrismGuard {VERSION} を再インストール
+Update PrismGuard from {v} to {VERSION}	PrismGuard を {v} から {VERSION} に更新
+Install PrismGuard {VERSION}	PrismGuard {VERSION} をインストール
+Installs to:\n{dir}\n\nFor you only; no administrator needed. To uninstall: Windows Settings → Apps → Installed apps.\n\nExisting settings and records are kept.	インストール先:\n{dir}\n\n自分専用のインストールで、管理者は不要です。アンインストール: Windows の「設定 → アプリ → インストールされているアプリ」。\n\n既存の設定と記録は保持されます。
+{e}\n\nSettings and records were not changed.	{e}\n\n設定と記録は変更されていません。
+Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n{dir}\n\nA running PrismGuard is closed first. Settings and records are in this folder; they are kept by default, and a new install uses them again:\n{records}	このフォルダーの PrismGuard と、スタート メニューおよびデスクトップのショートカットを削除します:\n{dir}\n\n実行中の PrismGuard は先に閉じられます。設定と記録は次のフォルダーにあり、既定で保持され、再インストール時に引き継がれます:\n{records}
+What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard が Windows に追加した次のものも削除されます（確認を求められます）:\n{list}
+UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC が確認されなかったか、削除に失敗しました。\n\nキャンセルして後で再試行できます。このままアンインストールすると、常時保護のプログラムは引き続き Program Files\\PrismGuard のランチャー経由で起動し、照明弾サービスも残ります。後で削除するには、ポータブル版の PrismGuard を開き、「設定」で「すべて削除」をクリックしてください。
+Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	設定と記録は再インストールに備えて次のフォルダーに残ります。不要な場合は削除してください:\n{records}
+ {n} times	（{n} 回）
+files	ファイル
+{a} and {b}	{a} と {b}
+{names} and other files	{names} などのファイル
+more than {n} files ({names}, …)	{n} 個以上のファイル（{names} など）
+{n} files ({names}, …)	{n} 個のファイル（{names} など）
+opened {files} in {t}	「{t}」の{files}を開きました
+open {files} in {t}	「{t}」の{files}を開こう
+read {files} in {t}	「{t}」の{files}を読み取りました
+read {files} from {t}	「{t}」の{files}を読み取ろう
+changed {files} in {t}	「{t}」の{files}を変更しました
+change {files} in {t}	「{t}」の{files}を変更しよう
+deleted {files} in {t}	「{t}」の{files}を削除しました
+delete {files} in {t}	「{t}」の{files}を削除しよう
+read the clipboard (copied from {t})	クリップボードを読み取りました（コピー元: {t}）
+read the clipboard	クリップボードを読み取ろう
+went online	ネットワークに接続しました
+go online	ネットワークに接続しよう
+connected to {t}	{t} に接続しました
+connect to {t}	{t} に接続しよう
+started {t}	{t} を起動しました
+start {t}	{t} を起動しよう
+is watching every key pressed	システム全体のキー入力を監視しています
+watch every key pressed	システム全体のキー入力を監視しよう
+used the camera	カメラを使用しました
+use the camera	カメラを使用しよう
+used the microphone	マイクを使用しました
+use the microphone	マイクを使用しよう
+asked for the location	位置情報を取得しました
+get the location	位置情報を取得しよう
+looked up {t}	サーバー名 {t} を問い合わせました
+look up {t}	サーバー名 {t} を問い合わせよう
+was set to start with Windows ({t})	スタートアップに登録されました（{t}）
+start with Windows	スタートアップに登録しよう
+was started under protection (only allowed folders)	保護下で起動しました（許可したフォルダーのみ）
+start	起動しよう
+was started wearing the mask (stand-ins and made-up data)	仮面をつけて起動しました（身代わりと偽データ）
+{app} {did}{times}	{app} が{did}{times}
+Stopped: {app} started without PrismGuard and was started again under protection{times}	ブロック: {app} が PrismGuard を経由せずに起動したため、保護下で起動し直しました{times}
+Blocked: {app} tried to {want}{times}	ブロック: {app} が{want}としました{times}
+{app} {did}{times} and got made-up data	{app} が{did}{times}。渡されたのは偽データです
+Unidentified program (process {n})	不明なプログラム（プロセス {n}）
+At sign-in (you)	サインイン時（自分のみ）
+At sign-in (all users)	サインイン時（すべてのユーザー）
+System service	システム サービス
+Scheduled task	スケジュールされたタスク
+unins0	unins0

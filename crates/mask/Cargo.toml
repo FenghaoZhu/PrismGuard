@@ -1,0 +1,19 @@
+[package]
+name = "pg-mask"
+description = "PrismGuardMask.dll: inside a masked program, hands out stand-in folders and made-up device ids"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "PrismGuardMask"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pg-inject = { path = "../inject" }
+minhook = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Diagnostics_Debug", "Win32_System_Environment", "Win32_System_IO", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_Threading"] }

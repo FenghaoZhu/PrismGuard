@@ -1,0 +1,21 @@
+/target
+# the design and the tests on this computer: only here, never uploaded
+/docs
+/experiments
+/shots
+__pycache__/
+
+# notes on other programs, recordings of what ran on this computer, keys: only on this computer
+/notes
+/.study
+*.etl
+*.evtx
+*.pgrec
+*.db
+*.db-shm
+*.db-wal
+*.pfx
+*.p12
+*.pem
+settings.json
+/.venv

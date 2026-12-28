@@ -1,0 +1,800 @@
+PrismGuard's own programs can't be always protected.	PrismGuard 自己的程式不能設為始終受保護。
+Click Yes in the window Windows shows.	請在 Windows 跳出的視窗中按「是」。
+not confirmed	未確認
+the entry isn't in Windows	Windows 中沒有這個項目
+It's always protected, so it always runs in a container.	它設為始終受保護，所以一直在容器裡。
+Stopping records for this folder needs an administrator: confirm in the UAC window.	停止記錄此資料夾需要系統管理員權限：請在 UAC 視窗中確認。
+The Flare service no longer records this folder.	照明彈服務不再記錄此資料夾。
+Nothing changed; still recording.	沒有變更，仍在記錄。
+{name} is now always protected: it runs under protection however it is started.	{name} 已設為始終受保護：無論如何啟動都會在保護下執行。
+{name} is no longer always protected.	{name} 不再始終受保護。
+{name} was not made always protected: {why}	{name} 未設為始終受保護：{why}
+{name} is still always protected: {why}	{name} 仍始終受保護：{why}
+{not_done} (not confirmed)	{not_done}（未確認）
+{not_done} ({w})	{not_done}（{w}）
+{name} is cut off: it can't reach the network however it is started.	{name} 已斷網：無論如何啟動都無法連網。
+Not cut off: {e}	未斷網：{e}
+{name} is in a container and can use only the folders you allow.	{name} 已關進容器，只能用你允許的資料夾。
+{name} is in a container; it can go online and use Downloads and its chats.	{name} 已關進容器，能連網，能用「下載」和自己的聊天記錄。
+{name} is in a container; it can go online and use its chats.	{name} 已關進容器，能連網，能用自己的聊天記錄。
+{name} is now in a container. It may use the network, its chat history ({en_list}) and Downloads. To paste into it, turn on "May read the clipboard".	{name} 已關進容器，可以連網、使用它的聊天記錄（{en_list}）和「下載」。若要在它裡面貼上，請開啟「可以讀取剪貼簿」。
+{name} is now in a container. It may use the network and its chat history ({en_list}). To paste into it, turn on "May read the clipboard".	{name} 已關進容器，可以連網、使用它的聊天記錄（{en_list}）。若要在它裡面貼上，請開啟「可以讀取剪貼簿」。
+{name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	「文件\\{first}」裡沒有 {name} 的聊天記錄。放到了別處的話，把那個資料夾加到允許的資料夾。
+{name} may now use {0}, from its next protected start (close it first if it is open).	已允許 {name} 使用 {0}，下次受保護啟動時生效（若正在執行，請先關閉）。
+IMG_2042.jpg	IMG_2042.jpg
+desktop.ini	desktop.ini
+IMG_2041.jpg	IMG_2041.jpg
+Rules	規則
+Every decision you made; each can be undone	你做過的所有決定，均可復原
+Settings	設定
+Language, recording, notifications and data	語言、記錄、通知和資料
+Search this page: programs, records, start-up…	搜尋此頁：程式、記錄、開機啟動項目…
+Search by name or path	搜尋程式名稱或路徑
+Overview	總覽
+Flare	照明彈
+Net	攔截網
+Mask	隱匿面具
+Programs	程式
+Windows components and unidentified programs	系統元件和無法辨識的程式
+Programs that start by themselves	自動啟動的程式
+Camera, microphone, location	相機、麥克風、位置
+Network	網路
+Clipboard	剪貼簿
+Protected folders	受保護的資料夾
+Server names and servers	網址和伺服器
+What was stopped	攔下了什麼
+Folders it may use	允許它使用的資料夾
+All records	全部記錄
+Programs not watched	不監督的程式
+File records	檔案記錄
+Clipboard records	剪貼簿記錄
+Records	記錄
+First times	第一次
+Today	今天
+How the protections differ	幾種保護有什麼不同
+Programs you set up	設定過的程式
+Programs cut off the network	全系統斷網的程式
+Every stop	每一次攔截
+PrismGuard in the tray	系統匣中的 PrismGuard
+Flare service	照明彈服務
+What PrismGuard keeps elsewhere	PrismGuard 在別處放的東西
+Keeping the records	記錄的保存
+Back	返回
+Files in {place}	「{place}」裡的檔案
+Camera	相機
+Microphone	麥克風
+Location	位置
+in use	使用中
+Last 30 days; red means in use now.	最近 30 天，紅色表示正在使用。
+No program used them in the last 30 days.	最近 30 天沒有程式使用過。
+none	沒有
+Device use, last 7 days	最近 7 天的裝置使用情形
+Each dot is one use (one program within a few minutes counts once). Point at a dot for the program; click to open it.	每個點代表一次使用（同一程式幾分鐘內只算一次）。指向點可查看程式，按一下可開啟。
+in use since {0}	{0} 起正在使用
+started {0}	{0} 開始使用
+{0}× · {1} programs	{0} 次 · {1} 個程式
+Flare is off; nothing is recorded.	照明彈已關閉，不再記錄。
+Flare is off; the service paused recording.	照明彈已關閉，服務已暫停記錄。
+Flare is off, but the service still records (not confirmed).	照明彈已關閉，但服務仍在記錄（未確認）。
+Flare is off: PrismGuard stays in the tray and records nothing.	照明彈已關閉：PrismGuard 留在系統匣中，不再記錄。
+now starts with Windows	已加入開機自動啟動
+watches the keyboard	監聽鍵盤
+no records	沒有記錄
+container	容器
+always	始終受保護
+mask	面具
+Records programs' use of the clipboard, network, camera, microphone, location and protected folders, and what starts with Windows	記錄程式對剪貼簿、網路、相機、麥克風、位置和受保護資料夾的使用，以及開機自動啟動
+Recording	正在記錄
+Off	已關閉
+Nothing recorded in the last 7 days	最近 7 天還沒有記錄
+None (or not read yet)	沒有（或尚未讀取到）
+No program used them in the last 30 days	最近 30 天沒有程式使用過
+None yet. Flare records files only in these folders; Net keeps them closed	還沒有。照明彈只記錄這些資料夾裡的檔案，攔截網對它們保持關閉
+service off: files not recorded	服務未執行，不記錄檔案
+Flare's records	照明彈的記錄
+Add a program	新增程式
+Windows' own programs, and programs that ended before being identified (only a process number).	Windows 內建的程式，以及結束前未能辨識的程式（只有處理程序編號）。
+Programs recorded in the last 7 days, latest first. Open one to see what it did or to protect it.	最近 7 天有記錄的程式，最新的在最上面。點開可查看記錄或設定保護。
+Nothing recorded in the last 7 days.	最近 7 天沒有記錄。
+Windows' own, and those that ended before being identified	Windows 內建的，以及結束前未能辨識的
+Click a tile for all records of its kind	點選方塊可查看此類的全部記錄
+Nothing recorded in the last 7 days. While Flare is on, this page shows what programs do.	最近 7 天沒有記錄。照明彈開啟時，這裡會顯示程式做了什麼。
+Where programs went online	程式連到了哪裡
+Whose files programs used	程式用了哪些檔案
+Most active programs	最活躍的程式
+sites	個網站
+No program went online today	今天還沒有程式上網
+times	次
+Flare service not running: files aren't recorded	照明彈服務未執行，不記錄檔案
+No program touched files in your protected folders today	今天沒有程式動你保護的資料夾裡的檔案
+No program read the clipboard today	今天沒有程式讀取剪貼簿
+No camera, microphone or location today	今天沒有程式使用相機、麥克風或位置
+programs	個
+Start with Windows; none new today	開機自動啟動的程式，今天沒有新增
+7 days ago	7 天前
+today	今天
+nothing	沒有記錄
+Live	即時
+Last hour	最近一小時
+No records	沒有記錄
+60 min ago	60 分鐘前
+now	現在
+Wider waves and bigger dots mean more.	波形越寬、點越大，次數越多。
+All	全部
+7 days	7 天
+Nothing recorded today.	今天沒有記錄。
+Click a row for its records. Numbers are record counts.	點選一列可查看該程式的記錄；數字為記錄筆數。
+records · 7 days	筆 · 7 天
+records · today	筆 · 今天
+Each program's share	各程式的佔比
+No program went online yet.	還沒有程式上網的記錄。
+Last 7 days: the 5 programs online most and their top sites. One domain counts as one site.	最近 7 天上網最多的 5 個程式及其最常去的網站。同一網域算一個網站。
+Today: the 5 programs online most and their top sites. One domain counts as one site.	今天上網最多的 5 個程式及其最常去的網站。同一網域算一個網站。
+No program used files in the protected folders in the last 7 days.	最近 7 天沒有程式用過受保護資料夾中的檔案。
+Last 7 days: which programs opened, changed or deleted files in the protected folders.	最近 7 天：哪些程式開啟、修改或刪除了受保護資料夾中的檔案。
+Today: which programs opened, changed or deleted files in the protected folders.	今天：哪些程式開啟、修改或刪除了受保護資料夾中的檔案。
+Which sites each program reached. Addresses of one site count as one.	每個程式去了哪些網站。同一網站的不同網址算一個。
+Times online each hour, last 7 days	最近 7 天每小時的上網次數
+None yet.	還沒有。
+Programs online most	上網最多的程式
+Which program read the clipboard, and where the content came from.	哪個程式讀取了剪貼簿，內容是從哪裡複製來的。
+Clipboard reads each day	每天讀取剪貼簿的次數
+Copied from → read by (7 days)	複製來源 → 讀取程式（7 天）
+No program read the clipboard in the last 7 days.	最近 7 天沒有程式讀取剪貼簿。
+copied from itself	自己複製、自己貼上
+Files	檔案
+Devices	裝置
+Start-up	開機啟動
+clipboard {0}×	剪貼簿 {0} 次
+{0} server names	{0} 個網址
+devices {dev}×	裝置 {dev} 次
+{places} protected folders, more than {n} files	受保護資料夾 {places} 個、超過 {n} 個檔案
+{places} protected folders, {n} files	受保護資料夾 {places} 個、{n} 個檔案
+{places} protected folders, {n} files, {older}× (older records)	受保護資料夾 {places} 個、{n} 個檔案、{older} 次（較早的記錄）
+{0} servers	連線 {0} 個伺服器
+stopped {blocked}×	被攔下 {blocked} 次
+{0} programs in the last 7 days, latest: {1}	最近 7 天 {0} 個程式有記錄，最近的：{1}
+{0}, {off} switched off	{0} 個，{off} 個已關閉
+{0} programs	{0} 個
+{n} is using the camera	{n} 正在使用相機
+{n} is using the microphone	{n} 正在使用麥克風
+{n} is using location	{n} 正在使用位置資訊
+{0} in the last 30 days, latest: {1}	最近 30 天 {0} 次，最近一次：{1}
+{n}: {en_names} · Flare records files only in these folders	{n} 個：{en_names} · 照明彈只記錄這些資料夾裡的檔案
+Programs ({0})	程式（{0} 個）
+Programs that start by themselves ({0})	自動啟動的程式（{0} 個）
+{0} programs, {1} times online	{0} 個程式上網，連網 {1} 次
+{0} programs touched files in your protected folders	{0} 個程式動了你保護的資料夾裡的檔案
+{base} (not counted: {who} using own chat records, {0}×)	{base}（未計入 {who} 讀寫自己聊天記錄的 {0} 次）
+{0} programs read the clipboard	{0} 個程式讀取了剪貼簿
+{0} programs used the camera, microphone, location or keyboard	{0} 個程式使用了相機、麥克風、位置或監聽鍵盤
+Start with Windows; {0} new today	開機自動啟動的程式，今天新增 {0} 個
+{dn}: {n} times	{dn}：{n} 次
+{kind}: {n} {unit}, {line}	{kind}：{n} {unit}，{line}
+{0} records · point at the chart for each minute	{0} 筆記錄 · 指向圖表可查看每分鐘
+{what}: nothing recorded today.	今天沒有{what}記錄。
+{what}: nothing recorded in the last 7 days.	最近 7 天沒有{what}記錄。
+{list}; {0} sites	{list}，去過 {0} 個網站
+{n} other programs	其他 {n} 個程式
+{n} other sites	其他 {n} 個網站
+{n} other places	其他 {n} 處
+Sites reached most (7 days, {0} in all)	最常去的網站（7 天，共 {0} 個）
+{0} sites, {1} times online	去過 {0} 個網站，連網 {1} 次
+{0} times · last {1}	{0} 次 · 最近一次 {1}
+Allow	允許
+If Windows says you have no access while you choose a file, click Cancel, not Continue.	選檔案時若 Windows 提示「無權存取」，按「取消」即可，不要按「繼續」。
+Allowed without asking	自動允許的
+read and write	可讀寫
+read only	唯讀
+closed	關閉
+No records of this program.	沒有這個程式的記錄。
+Container	關進容器
+In its container it can use only these folders.	在容器裡，它只能用這裡的資料夾。
+Add a folder	新增資料夾
+Remove	移除
+Refused folders	被擋住的資料夾
+Closed to programs in a container unless one of them, or a folder inside, is allowed here on its own	對容器裡的程式一律關閉，除非在這裡單獨允許它們本身或其中的子資料夾
+Shared folders only an administrator can open	需要系統管理員才能放行的共用資料夾
+Folders all users of this computer share. Once opened, protected programs can read them, not change them.	電腦上所有使用者共用的資料夾。放行後，受保護的程式都能讀取，不能修改。
+Open (read only) 🛡	放行（唯讀）🛡
+Opened: protected programs can read these folders from their next start.	已放行：受保護的程式下次啟動時就能讀取這些資料夾。
+Not opened	未放行
+Opened by PrismGuard itself	PrismGuard 自行放行的
+Its own data, opened by PrismGuard automatically.	它自己的資料，PrismGuard 已自動放行。
+Take back	收回
+{name} keeps its chats in its own settings folder {0}, allowed automatically.	{name} 的聊天記錄在它自己的設定資料夾 {0} 裡，已自動允許。
+{name} may use its chat history folder {0}.	{name} 可以使用它的聊天記錄資料夾 {0}。
+{name}'s chat history is in {0}, not allowed yet: in its container it sees no chats.	{name} 的聊天記錄在 {0}，尚未允許：在容器裡它看不到任何聊天記錄。
+Picking or saving a file in {name}	在 {name} 中選取或儲存檔案時
+In {name}'s Open and Save windows, too, only the folders above can be used.	{name} 的「開啟」「另存新檔」視窗裡也只能用上面的資料夾。
+The closed one holds {name}'s downloaded updates. To update, install it from its website.	關著的是 {name} 下載的更新。要更新，請從官網下載安裝。
+{name} finds its settings and sign-in in its container.	{name} 在容器裡能找到自己的設定和登入資訊。
+{name} is set up for its container.	{name} 已為容器調整好。
+{name} isn't in a container: these folders apply only once it is.	{name} 未關進容器：這些資料夾在關進容器後才會生效。
+Allowed folders ({0})	允許的資料夾（{0} 個）
+refused {n}×	被擋 {n} 次
+{0} wanted to read it	{0} 想讀取
+No protected folders yet	還沒有受保護的資料夾
+Manage	管理
+No records in the last 7 days.	最近 7 天沒有記錄。
+No records in the chosen time.	所選時間內沒有記錄。
+Nothing found.	找不到。
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 個程式開啟、修改或刪除了你保護的資料夾裡的檔案。
+{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 個程式讀取了剪貼簿。
+Your protected folders: {places}	你保護的資料夾：{places}
+first time	第一次
+What programs did for the first time today, such as reading the clipboard, using the camera or touching a folder.	今天程式第一次做的事，例如第一次讀取剪貼簿、使用相機、碰某個資料夾。
+Today's records, newest first.	今天的記錄，最新的在最上面。
+Windows' own programs, and programs that ended before being identified.	Windows 內建的程式，以及結束前未能辨識的程式。
+Nothing.	沒有。
+{0} earlier lines not shown; use the search box.	另有 {0} 筆較早的記錄未顯示，可使用搜尋框查詢。
+Stand-in user folders: its Documents, Desktop, Downloads, Pictures and settings location are stand-ins	替身使用者資料夾：它看到的文件、桌面、下載、圖片和設定位置都是替身
+Replace inside the program (more thorough, risky): made-up device ids; stand-ins even for full paths	在程式內部替換（更徹底，有風險）：假的裝置識別碼；即使用完整路徑也只看到替身
+It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	給它看假的電腦識別碼。少數程式開啟後會打不開或要求重新登入，防毒軟體可能會警告。
+It sees only its own windows (may break drag and drop and tray icons)	看不到其他程式的視窗（可能影響拖放和系統匣圖示）
+Open the stand-in folder (it sees what you put there)	開啟替身資料夾（放進去的檔案它看得到）
+Off unless turned on; works when started from PrismGuard.	預設關閉，從 PrismGuard 啟動時有效。
+Shows programs stand-in folders and made-up computer IDs	讓程式看到假的資料夾和電腦識別碼
+On	已開啟
+Mask is off: programs start without it.	隱匿面具已關閉：程式啟動時不戴面具。
+None yet. Click "Add a program".	還沒有。請按「新增程式」。
+stand-in folders	替身資料夾
+replaced inside	在程式內部替換
+no other windows	看不到其他視窗
+The mask works only when started from PrismGuard. To really keep folders closed, use the container.	面具只在從 PrismGuard 啟動時有效。要真正擋住資料夾，請用「關進容器」。
+Mask is off: these settings apply only once it is on.	隱匿面具已整體關閉：這些設定在開啟後才會生效。
+{ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	此程式旁邊有 {ac}：反作弊軟體會把程式內部替換視為作弊，可能將帳號停權。
+Programs wearing the mask ({0})	戴面具的程式（{0} 個）
+Net is off: cut-offs are paused; the list is kept. Always-protected programs stay protected.	攔截網已關閉：斷網已暫停，清單保留。始終受保護的程式仍受保護。
+Net is off, but cut-offs still apply	攔截網已關閉，但斷網仍有效
+Net is on.	攔截網已開啟。
+Net is on, but the service didn't answer.	攔截網已開啟，但服務沒有回應。
+Puts programs in a container with only the folders you allow; can also keep them always protected or offline	把程式關進容器，只給它你允許的資料夾；也可設為始終受保護或斷網
+Net is off: protected programs start as usual, not in a container.	攔截網已關閉：受保護的程式照常啟動，不進入容器。
+Net is off: cut-offs and always-protected are paused.	攔截網已關閉：斷網和始終受保護暫停中。
+Protected programs	受保護的程式
+chats not allowed	未允許聊天記錄
+Always	始終受保護
+Update 🛡	更新 🛡
+Updated: always-protected programs now start with the new version.	已更新：始終受保護的程式將以新版本啟動。
+Not updated	未更新
+The PrismGuardRun that always-protected programs start through doesn't match this version.	始終受保護的程式所用的 PrismGuardRun 與此版本不一致。
+"Always protected" works however it is started	「始終受保護」不管從哪裡啟動都有效
+allowed online for this run	本次執行允許連網
+refused by Windows	Windows 未接受
+Allow online 🛡	允許連網 🛡
+It may use the network again.	已允許它連網。
+Nothing changed: not confirmed, or the service didn't take it.	沒有變更：未確認，或服務未接受。
+Cut off the network everywhere	全系統斷網
+However it is started, it can't reach the network. Needs the Flare service.	不管怎麼啟動，它都連不上網路。需要照明彈服務。
+In a container	關進容器
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	從 PrismGuard 啟動時，它只能用你允許的資料夾，也可以不讓它連網、讀取剪貼簿。
+Always protected	始終受保護
+However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	不管從哪裡啟動，都會先經過 PrismGuard。關閉 PrismGuard 也有效。
+What it can't cover	管不到的
+A copied or renamed program isn't recognised.	程式被複製或改名後就認不出了。
+Before deleting PrismGuard	刪除 PrismGuard 之前
+Uninstall PrismGuard in Windows Settings to remove all of it	在 Windows 設定中解除安裝 PrismGuard 即可全部移除
+First click "Remove all" here	先在這裡按「全部移除」
+Offline however they are started. Letting one back online needs an administrator.	無論如何啟動都無法連網。恢復連網需要系統管理員同意。
+None. Turn on "Cut off the network everywhere" on a program's page.	沒有。可在程式的頁面中開啟「全系統斷網」。
+Allow all online 🛡	全部允許連網 🛡
+All may use the network again.	已全部允許連網。
+Other folders	其他資料夾
+Going online	連網
+Starts without protection	未經保護的啟動
+Picture: the chosen time	圖：所選時間
+Picture: last 7 days	圖：最近 7 天
+In the chosen time	所選時間內
+In the last 24 hours	最近 24 小時
+Nothing was stopped in the chosen time.	所選時間內沒有攔截。
+Nothing stopped in the last 7 days.	最近 7 天沒有攔下任何東西。
+Stops show here once a program is in a container or always protected.	程式關進容器或設為「始終受保護」後，攔截會顯示在這裡。
+Each program's share of the stops	各程式被攔下的佔比
+Left: programs stopped. Right: what they wanted. Thicker means more often.	左：被攔下的程式；右：它想要的東西。帶子越粗，次數越多。
+Stopped	被攔下的
+Every stop. If a program doesn't work because of one, allow it that folder on its page.	每一次攔截。程式因此無法正常使用時，請在它的頁面中允許它使用那個資料夾。
+Nothing was stopped in the last 7 days.	最近 7 天沒有攔下任何東西。
+None in the last 7 days	最近 7 天沒有
+{said} To protect it however it starts, turn on "Always protected".	{said} 若要讓它無論如何啟動都受保護，請開啟「始終受保護」。
+Protected programs ({0})	受保護的程式（{0} 個）
+{0} · its always-protected entry is gone from Windows; turn the switch on to set it again	{0} · Windows 中的「始終受保護」設定已遺失，開啟開關即可重新設定
+Other accounts on this computer cut off {0} more program(s) (not shown which).	這台電腦上的其他帳戶還讓 {0} 個程式斷網（不顯示是哪些）。
+{0} in 7 days	7 天共 {0}
+{lrest} other programs	其他 {lrest} 個程式
+{rrest} other things	其他 {rrest} 項
+{n}×	{n} 次
+Allow {0}	允許使用「{0}」
+{0}× in 7 days	最近 7 天 {0} 次
+All {0}	全部 {0} 筆
+{n} in the last 7 days	最近 7 天 {n} 筆
+things	次
+seen in the last 24 hours	最近 24 小時看到的行為
+stopped in the last 24 hours	最近 24 小時攔下的
+started masked in the last 24 hours	最近 24 小時戴著面具啟動
+Each program's details	每個程式的詳細資料
+Nothing recorded today yet.	今天還沒有記錄。
+Today's timeline	今天的時間軸
+Stop	關閉
+Start protected	受保護啟動
+Protected only when started here or from a protected shortcut	從這裡或受保護的捷徑啟動才受保護
+Update	更新
+Installing the new version; PrismGuard opens again by itself.	正在安裝新版本，PrismGuard 會自動重新開啟。
+Try again	重試
+The Flare service and always-protected need updating once.	照明彈服務和始終受保護還要更新一次。
+PrismGuard was updated, but the Flare service is still old; update it once.	PrismGuard 已更新，但照明彈服務仍是舊版，需更新一次。
+Always-protected needs updating once.	始終受保護還要更新一次。
+Update the service 🛡	更新服務 🛡
+Updating the service…	正在更新服務…
+The Flare service was updated and restarted.	照明彈服務已更新並重新啟動。
+The service wasn't updated	服務未更新
+Update the starter 🛡	更新啟動器 🛡
+The starter was updated.	啟動器已更新。
+Today {apps} programs looked up {names} server names.	今天 {apps} 個程式查詢了 {names} 個網址。
+Today {apps} programs connected to {servers} servers.	今天 {apps} 個程式連線了 {servers} 個伺服器。
+All {0} first times	查看全部 {0} 個第一次
+{0} lines	{0} 筆
+All {0} lines today	查看今天全部 {0} 筆
+{0} lines today	今天 {0} 筆
+PrismGuard {0} is out.	PrismGuard 有新版本 {0}。
+Downloading the new version… {p}%	正在下載新版本… {p}%
+The update didn't work: {w}	更新沒有成功：{w}
+recorded by the Flare service	照明彈服務正在記錄
+This folder couldn't be added	無法加入這個資料夾
+untouched in the last 7 days	最近 7 天沒有程式動過
+The Flare service is recording files opened, changed or deleted in these folders.	照明彈服務正在記錄這些資料夾裡檔案的開啟、修改和刪除。
+The Flare service isn't installed: files in these folders aren't recorded (Net still keeps them closed).	照明彈服務未安裝：不記錄這些資料夾裡的檔案（攔截網仍對它們保持關閉）。
+The Flare service is installed but not running: files in these folders aren't recorded now.	照明彈服務已安裝但未執行：目前不記錄這些資料夾裡的檔案。
+What these folders do	這些資料夾的用途
+Flare: records who touched files in these folders.	照明彈：記下誰動了這些資料夾裡的檔案。
+Net: programs in a container can't touch these folders.	攔截網：容器裡的程式碰不到這些資料夾。
+Add the usual folders	加入常用位置
+None yet. Click "Add a folder" or "Add the usual folders".	還沒有。按「新增資料夾」或「加入常用位置」。
+Stop recording 🛡	停止記錄 🛡
+A folder inside can be allowed to one program on its own.	子資料夾可以單獨允許給某個程式。
+This folder is no longer protected.	此資料夾已不受保護。
+Stop protecting	不再保護
+No program touched files here in the last 7 days.	最近 7 天沒有程式動過這裡的檔案。
+Files here aren't recorded while the service isn't running.	服務未執行時，不記錄這裡的檔案。
+Stopped (programs in a container)	被攔下的（容器裡的程式）
+None yet. Programs in a container can't touch these; Flare records files only in these	還沒有。容器裡的程式碰不到這些資料夾；照明彈只記錄這些資料夾裡的檔案
+opened	開啟
+changed	修改
+deleted	刪除
+Programs using it most	使用最多的程式
+{apps} programs touched {files} files	{apps} 個程式動過 {files} 個檔案
+{refused} stopped	攔下 {refused} 次
+Protected folders ({0})	受保護的資料夾（{0} 個）
+{0} · no longer protected, but the Flare service still records it	{0} · 已不受保護，但照明彈服務仍在記錄
+Programs that touched files here in the last 7 days ({0})	最近 7 天動過這裡檔案的程式（{0} 個）
+stopped {n}×	攔下 {n} 次
+{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · 容器裡的程式碰不到；照明彈只記錄這些資料夾裡的檔案
+Not counted: chat programs using their own chat records ({0}×); see each program's page.	未計入聊天程式讀寫自己聊天記錄的 {0} 次（請見各程式的頁面）。
+Files here were used {0} times in the last 7 days	最近 7 天，這裡的檔案被動了 {0} 次
+read	讀取
+More files, not all kept by name.	還有更多檔案，未逐一記下名稱。
+Last 7 days, most often first. Looked up doesn't mean connected.	最近 7 天，次數多的在上面。查詢過不代表有連線。
+None (or not recorded).	沒有（或未在記錄）。
+Recorded by the Flare service, last 7 days.	照明彈服務記下的，最近 7 天。
+What was refused in the last 7 days. Allow it here if the program needs it.	最近 7 天被擋住的。程式因此無法正常使用的話，在這裡允許。
+Start with the mask	戴著面具啟動
+Show its window	顯示視窗
+End it? Click again	確定結束？再按一次
+End it	結束它
+Closes it at once; unsaved work is lost.	會立刻關閉它，未儲存的內容會遺失。
+Closing its window may leave it running (e.g. in the notification area): "Show its window" brings it back.	關閉視窗後它可能仍在執行（例如在右下角的通知區域）；按「顯示視窗」可以找回。
+Desktop shortcut	桌面捷徑
+Made-up data: no shortcut was made.	範例資料：未建立捷徑。
+What it did (last 7 days)	它做過什麼（最近 7 天）
+Clipboard: not read	剪貼簿：未讀取
+Network: no server names looked up (or not recorded)	網路：未查詢網址（或未在記錄）
+Devices: no camera, microphone or location use	裝置：未使用相機、麥克風或位置
+Its program file is unknown (it had ended), so it can't be protected.	無法辨識這個程式的檔案（它已結束），無法為它設定保護。
+Protection	保護
+Cut off the network everywhere: offline however it is started	全系統斷網：無論如何啟動都無法連網
+Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	沒有變更：未確認，或服務未接受。它仍處於斷網狀態。
+Needs the Flare service installed:	斷網需要先安裝照明彈服務：
+Allowed online for this run: cut off again once its last copy ends.	本次執行允許連網，全部結束後會自動恢復斷網。
+Allow online this time 🛡	這次允許連網 🛡
+In a container: started from PrismGuard, it may only use the folders you allow	關進容器：從 PrismGuard 啟動時，只能使用你允許的資料夾
+Net is off: it starts as usual now, not in a container.	攔截網已整體關閉：它現在照常啟動，不進入容器。
+Always protected 🛡: however it is started, it goes through PrismGuard	始終受保護 🛡：無論從哪裡啟動，都先經過 PrismGuard
+In its container:	在容器裡：
+May use the network	可以連網
+May read the clipboard (needed to paste into it; copying out always works)	可以讀取剪貼簿（在它裡面貼上時需要；複製出來一律可以）
+May use the microphone (for calls; while off, you're asked first)	可以使用麥克風（通話需要；關閉時它一使用就會先問你）
+Show its tray icon (turn off if it won't start)	顯示它的系統匣圖示（它打不開時請關閉）
+None: only its own folders	沒有：只能用它自己的資料夾
+None (applies only in a container)	沒有（關進容器後才會生效）
+Off: it can be shown stand-in folders and made-up device ids	未戴：可以讓它看到替身資料夾、假的裝置識別碼
+How these protections differ	這幾種保護有什麼不同
+What cut-off, container and always-protected each do, and don't	全系統斷網、關進容器、始終受保護各管什麼，管不到什麼
+times · 7 days	次 · 7 天
+Each day	每天
+Activity, last 7 days	最近 7 天的活動
+Hours of activity	活動時段
+Sites reached	連過的網站
+Protected folders it touched	動過的受保護資料夾
+Sites and folders	網站和資料夾
+{w} {0}×	{w} {0} 次
+{w} more than {n} files	{w} 超過 {n} 個檔案
+{w} {n} files	{w} {n} 個檔案
+{0}, last 7 days; paths start inside {place}.	{0}，最近 7 天；路徑從「{place}」算起。
+Files {w} ({0})	{w}的檔案（{0} 個）
+Older records have no file names: {0} times.	較早的記錄沒有檔名：{0} 次。
+Server names looked up ({0})	查詢過的網址（{0} 個）
+Servers connected to ({0})	連線過的伺服器（{0} 個）
+Made-up data: {name} is made up and wasn't started.	範例資料：{name} 是虛構的，未啟動。
+{name} is already running protected; its window is in front now.	{name} 已在受保護執行中，視窗已移到最前面。
+{name} is already running protected. Its window may be in the notification area at the bottom right: click its icon there.	{name} 已在受保護執行中。它的視窗可能收在右下角的通知區域，請按那裡的圖示開啟。
+{name} is already running unprotected (maybe in the notification area at the bottom right). Quit it first, then start it protected.	{name} 已在未受保護的狀態下執行（可能在右下角的通知區域）。請先結束它，再受保護啟動。
+Starting {name} protected; its window may take a few seconds.	正在受保護啟動 {name}，視窗可能要幾秒才會出現。
+{name} couldn't be started: {e}	無法啟動 {name}：{e}
+Running protected ({n} parts, about {mb} MB)	正在受保護執行（{n} 個部分，約 {mb} MB）
+Made-up data: {name} is made up and has no window.	範例資料：{name} 是虛構的，沒有視窗。
+{name}'s window is in front now.	{name} 的視窗已移到最前面。
+No window of {name} was found: it may still be starting, or have none.	找不到 {name} 的視窗：它可能還在啟動，或沒有視窗。
+Made-up data: {name} isn't real; nothing was closed.	範例資料：{name} 是虛構的，沒有關閉任何程式。
+Closed {name} ({n} parts).	已關閉 {name}（{n} 個部分）。
+Ended {n} of {name}'s processes; {0} couldn't be (they may have ended by themselves).	已結束 {name} 的 {n} 個處理程序，另外 {0} 個無法結束（可能已自行結束）。
+{0} of {name}'s processes couldn't be stopped.	{name} 有 {0} 個處理程序無法停止。
+Put "{f}" on the desktop: double-click it to start {n7} protected.	已在桌面放置「{f}」，按兩下即可受保護啟動 {n7}。
+{n} has a new version {got} (now {have}) that can't install while protected: install it from its website.	{n} 有新版本 {got}（目前 {have}），受保護時無法安裝，請從官網下載安裝。
+Clipboard: read {0} times, content from {1}	剪貼簿：讀取 {0} 次，內容來自 {1}
+Network: looked up {d} server names	網路：查詢過 {d} 個網址
+Network: looked up {d} server names, connected to {s} servers	網路：查詢過 {d} 個網址，連線過 {s} 個伺服器
+Devices: {0}	裝置：{0}
+Starts with Windows: {0}	開機自動啟動：{0}
+Its own chats: used {0} times (Documents\\{folders}, counted separately)	自己的聊天記錄：讀寫 {0} 次（文件\\{folders}，另外計算）
+Keyboard: watched every key pressed (started {0} times; Windows doesn't show what it kept)	鍵盤：監聽了所有按鍵（開始 {0} 次；Windows 不會顯示它記下了什麼）
+Most: {0}	最多的：{0}
+Files in {p}	「{p}」裡的檔案
+{nc} may use the network again.	{nc} 又可以連網了。
+Windows refused it (error {code}; the program file may be gone).	Windows 未接受（錯誤 {code}，程式檔案可能已不存在）。
+{no} may go online this time; cut off again once all its copies end.	{no} 這次可以連網，全部結束後會自動恢復斷網。
+{ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	此程式旁邊有 {ac}：反作弊軟體可能把在容器裡執行視為作弊並將帳號停權。
+{list} (applies only in a container)	{list}（關進容器後才會生效）
+{n} times (7 days)	{n} 次（7 天合計）
+Active only at a few hours, most around {peak}:00.	只在少數時段活動，大多在 {peak} 點前後。
+Most active around {peak}:00; idle in {quiet} hours.	最活躍是在 {peak} 點前後；有 {quiet} 個小時沒有活動。
+Sites reached most ({0} in all)	最常連的網站（共 {0} 個）
+Its own chats	自己的聊天記錄
+Every key	全部按鍵
+Starts with Windows	開機自動啟動
+Where its records went (last 7 days)	它的記錄去了哪裡（最近 7 天）
+Click an item on the right for those records.	點選右邊一項可查看那部分記錄。
+No records in the last 7 days	最近 7 天沒有記錄
+Listed by time; drag on the time line to choose a stretch	依時間列出；可在時間軸上拖曳選一段時間
+{more} other sites	其他 {more} 個網站
+{more} other places	其他 {more} 處
+Every record of {name} in the last 7 days, latest first.	{name} 最近 7 天的每一筆記錄，最新的在最上面。
+Stopped {0}	被攔下 {0}
+None yet	還沒有
+always protected	始終受保護
+in a container	關進容器
+not in a container (allowed folders kept)	不關進容器（保留允許的資料夾）
+wears the mask	戴著面具
+Undo 🛡	復原 🛡
+Undo	復原
+Undo returns a program to the default: no container, no mask, not always protected.	復原即回到預設：不關進容器、不戴面具、不始終受保護。
+Made-up data: the programs and records below are invented.	範例資料：以下程式和記錄均為虛構。
+Start	啟動
+PrismGuard isn't running in the tray: nothing is recorded.	系統匣中的 PrismGuard 未執行，目前不會記錄。
+Flare is off: nothing is recorded.	照明彈已關閉，目前不會記錄。
+Sites aren't recorded: install the Flare service below.	網址沒有記錄：在下方安裝照明彈服務即可。
+No protected folders yet: the service records no files.	還沒有受保護的資料夾，服務不會記錄任何檔案。
+Add protected folders	新增受保護的資料夾
+Can't reach the service	連不上服務
+Installed · paused	已安裝 · 已暫停
+Installed · running	已安裝 · 執行中
+Not installed	未安裝
+Starting or stopping…	正在啟動或停止…
+Installed · waiting for a reply…	已安裝 · 等待回應…
+Installed · not running	已安裝 · 未執行
+Installed · state unknown	已安裝 · 狀態不明
+Made-up data: the buttons don't change the service.	範例資料：按鈕不會變更服務。
+Install the service	安裝服務
+Installing the service…	正在安裝服務…
+The Flare service is installed and running.	照明彈服務已安裝並啟動。
+The service wasn't installed	服務未安裝
+Windows is starting or stopping the service…	Windows 正在啟動或停止服務…
+Resume recording	繼續記錄
+Recording resumed.	已繼續記錄。
+The service refused.	服務拒絕了要求。
+Pause recording	暫停記錄
+Pausing…	正在暫停…
+The Flare service paused recording.	照明彈服務已暫停記錄。
+Not paused	未暫停
+Stop the service	停止服務
+Stopping the service…	正在停止服務…
+The Flare service has stopped; click "Start the service" to resume.	照明彈服務已停止，按「啟動服務」可恢復。
+The service didn't stop	服務未停止
+Start the service	啟動服務
+Starting the service…	正在啟動服務…
+The Flare service is running.	照明彈服務已啟動。
+The service didn't start	服務未啟動
+Update the service	更新服務
+Updating the service: confirm in the UAC window…	正在更新服務，請在 UAC 視窗中確認…
+Remove the service	移除服務
+Uninstalling the service…	正在解除安裝服務…
+The Flare service was removed, along with its cut-offs.	照明彈服務已移除，它設定的斷網也一併解除。
+The service wasn't removed	服務未移除
+Records who opens, changes or deletes files in protected folders, and which servers programs connect to.	記錄誰開啟、修改、刪除了受保護資料夾中的檔案，以及程式連線的伺服器。
+Optional. Records which files in protected folders programs touch and which servers they reach; can also cut programs off the network.	選用。記錄程式動了受保護資料夾裡的哪些檔案、連了哪些伺服器；還能讓程式斷網。
+Installed but not running: files and network aren't recorded.	已安裝但未執行：不記錄檔案和網路。
+Details	詳細資料
+update available	有新版本
+The Flare service	照明彈服務
+Status	狀態
+The service in Program Files doesn't match this version: click "Update the service".	Program Files 中的服務與此版本不一致：請按「更新服務」。
+Optional. Records which files in protected folders programs touch, which servers they reach, whether one listens to the keyboard; can also cut programs off the network.	選用。記錄程式動了受保護資料夾裡的哪些檔案、連了哪些伺服器、有沒有監聽鍵盤；還能讓程式斷網。
+Runs in the background from start-up, before you sign in.	開機就在背景執行，不需登入。
+What PrismGuard keeps outside its folder	PrismGuard 在程式資料夾以外的內容
+PrismGuard was installed with its installer: uninstalling it in Windows Settings → Apps → Installed apps also removes what is listed below (UAC confirmation needed).	PrismGuard 是用安裝程式安裝的：在 Windows「設定 → 應用程式 → 已安裝的應用程式」中解除安裝，會一併移除下列內容（需 UAC 確認）。
+What the features you turned on left in Windows. Remove it all in one go.	你開啟的功能在系統裡留下的東西，可以一鍵全部移除。
+1 always-protected program	1 個始終受保護的程式
+the Flare service	照明彈服務
+Now: nothing that needs an administrator to remove.	目前：沒有需要系統管理員移除的內容。
+Remove all of it 🛡	全部移除 🛡
+All removed.	已全部移除。
+All removed; PrismGuard's folder can now be deleted.	已全部移除，現在可以刪除 PrismGuard 的資料夾。
+Not everything was removed	未能全部移除
+Language	語言
+In the tray · Flare is on, recording	在系統匣中執行 · 照明彈已開啟，正在記錄
+In the tray · Flare is off, not recording	在系統匣中執行 · 照明彈已關閉，不記錄
+Not running	未執行
+None: only its own folder and its records folder	沒有：只有它自己的資料夾和記錄資料夾
+Encrypted on this computer; server names 7 days, the rest 30; can all be deleted	加密存放在這台電腦上，網址保留 7 天、其餘 30 天；可全部刪除
+Checking…	正在檢查…
+Installing the new version; PrismGuard opens again by itself	正在安裝新版本，PrismGuard 會自動重新開啟
+Updates	更新
+Check for updates	檢查更新
+Check once a day by itself	每天自動檢查一次
+Closing the window leaves PrismGuard recording in the tray.	關閉視窗後，PrismGuard 仍在右下角的系統匣中記錄。
+PrismGuard isn't running in the tray	系統匣中的 PrismGuard 未執行
+Quit PrismGuard	結束 PrismGuard
+Start when you sign in to Windows (only for you)	登入 Windows 後自動啟動（只對你）
+Couldn't change starting with Windows.	無法變更開機自動啟動。
+Put PrismGuard in the Start menu	將 PrismGuard 加入開始功能表
+Notify when a program first reads the clipboard, uses a device or starts with Windows	程式第一次讀取剪貼簿、使用裝置或加入開機自動啟動時發出通知
+Click again: delete every record; can't be undone	再按一次：刪除全部記錄，無法復原
+Delete all records (settings and rules stay)	刪除全部記錄（保留設定和規則）
+Stored encrypted on this computer; server names are kept 7 days, the rest 30 days; never uploaded.	加密儲存在這台電腦上，網址保留 7 天，其餘 30 天，從不上傳。
+Open folder	開啟資料夾
+Every record was deleted.	記錄已全部刪除。
+Every record was deleted, including the Flare service's.	記錄已全部刪除，包括照明彈服務的記錄。
+Your records were deleted; the Flare service's weren't (UAC wasn't confirmed).	你的記錄已刪除；照明彈服務的記錄未刪除（UAC 未確認）。
+Dark	深色
+Light	淺色
+Acrylic	壓克力
+Mica	雲母
+Opaque	不透明
+Low	低
+Medium	中
+High	高
+Look	外觀
+Colours	顏色
+Background	背景
+See-through	透明度
+Accent	強調色
+Can't open the records folder: {e}	無法開啟記錄資料夾：{e}
+The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	管道 \\\\.\\pipe\\PrismGuard 不是 PrismGuard 服務建立的（建立者：{o}），已忽略。
+The Flare service missed {0} events; file and network records may be incomplete.	照明彈服務漏記了 {0} 個事件，檔案和網路記錄可能不完整。
+That isn't PrismGuard's service ({o}); ignored.	連到的不是 PrismGuard 的服務（{o}），已忽略。
+{read} system events read · {lost} missed · {places} folders watched · recording paused	已讀取 {read} 個系統事件 · 漏記 {lost} 個 · 監視 {places} 個資料夾 · 已暫停記錄
+{read} system events read · {lost} missed · {places} folders watched	已讀取 {read} 個系統事件 · 漏記 {lost} 個 · 監視 {places} 個資料夾
+{guarded} always-protected programs	{guarded} 個始終受保護的程式
+{shared} shared folders opened to containers	{shared} 個對容器開放的共用資料夾
+Now: {list}	目前：{list}
+Now: {0}	目前：{0}
+This is {mine}	目前是 {mine}
+{mine} is the newest version	{mine} 已是最新版本
+Version {0} is out	有新版本 {0}
+The check didn't work: {w}	檢查沒有成功：{w}
+at sign-in	登入時
+at start-up	開機時
+on a schedule or other condition	排程或其他條件
+at sign-in, at start-up	登入時、開機時
+at sign-in, on a schedule or other condition	登入時、排程或其他條件
+at start-up, on a schedule or other condition	開機時、排程或其他條件
+at sign-in, at start-up, on a schedule or other condition	登入時、開機時、排程或其他條件
+Waiting for you to confirm…	等你確認…
+Starts 🛡	自動啟動 🛡
+Starts	自動啟動
+Off 🛡	已關閉 🛡
+This entry applies to every user: an administrator must confirm in the UAC window.	此項目對所有使用者生效，需要系統管理員在 UAC 視窗中確認。
+Nothing changed: not confirmed.	沒有變更：未確認。
+Starts when you sign in	登入後啟動
+Run when you sign in	登入後立即執行
+Run when you sign in. Those for you alone switch off at once; those for all users need an administrator.	登入後立即執行。「只對你」的可直接關閉；「所有使用者」的需要系統管理員同意。
+Startup folders	「啟動」資料夾
+Shortcuts in the Startup folders	「啟動」資料夾中的捷徑
+Shortcuts that run when you sign in.	登入後自動執行的捷徑。
+Scheduled tasks	排程工作
+Run at sign-in, on a schedule or on other conditions	在登入時、依排程或其他條件執行
+Run on a schedule or condition, mostly updaters.	依時間或條件自動執行，多半是更新程式。
+Services	服務
+Run in the background from start-up, without sign-in	開機後就在背景執行，不需登入
+Run in the background from start-up. Switched off, programs that need one can still start it.	開機就在背景執行。關閉後，需要它的程式仍能啟動它。
+Switching one off only makes Windows skip it: nothing is deleted, and it can be switched back on.	關閉只是讓 Windows 略過它，不會刪除，可隨時重新開啟。
+None.	沒有。
+{name} will start by itself again.	{name} 已恢復自動啟動。
+{name} no longer starts by itself (the entry stays and can be turned back on).	{name} 不再自動啟動（項目保留，可隨時重新開啟）。
+Not changed: {e}	未變更：{e}
+Not changed: {w}	未變更：{w}
+{short} · none	{short} · 沒有
+{short} · {off} switched off	{short} · {off} 個已關閉
+Open-source programs that report nothing	開源、不回傳資料的程式
+Flare doesn't watch it	照明彈不監督它
+Flare doesn't record these programs.	照明彈不記錄這些程式。
+Open source	開源
+That isn't a folder.	拖入的不是資料夾。
+That isn't a program (.exe) or a shortcut to one.	拖入的不是程式（.exe）或其捷徑。
+Choose a folder	選擇資料夾
+Choose a program	選擇程式
+Start menu	開始功能表
+Running	執行中
+Browse folders	瀏覽資料夾
+Nothing found. Try other words, look in Browse folders, or drag the program here.	找不到。請換個關鍵字、到「瀏覽資料夾」中尋找，或把程式拖曳到這裡。
+No programs in the Start menu.	開始功能表中沒有程式。
+No running programs.	沒有執行中的程式。
+Up one level	上一層
+Nothing found in this folder.	此資料夾中找不到項目。
+Or drag a folder here.	或把資料夾拖曳到這裡。
+Or drag a program or its shortcut here.	或把程式或其捷徑拖曳到這裡。
+Choose this folder	選擇此資料夾
+Cancel	取消
+{found} found	找到 {found} 個
+the service refused	服務拒絕了
+the service isn't running	服務未執行
+exit code {code}	結束代碼 {code}
+Not PrismGuard's service ({o})	不是 PrismGuard 的服務（{o}）
+couldn't reach the service (error {code})	無法連線到服務（錯誤 {code}）
+Starts under PrismGuard protection	在 PrismGuard 保護下啟動
+Documents	文件
+Desktop	桌面
+Pictures	圖片
+Downloads	下載
+Videos	影片
+.ssh keys	.ssh 金鑰
+Chrome profile	Chrome 設定檔
+Edge profile	Edge 設定檔
+Firefox profile	Firefox 設定檔
+{name} (PrismGuard protected)	{name}（PrismGuard 保護）
+1 hour	1 小時
+24 hours	24 小時
+Drag across the bars to choose a stretch of time; click for one hour	在長條上拖曳可選一段時間，點一下選那一小時
+Last 7 days · {0}	最近 7 天 · {0}
+Show {next} more ({left} left)	再顯示 {next} 筆（還有 {left} 筆）
+Yesterday	昨天
+Sun	週日
+Mon	週一
+Tue	週二
+Wed	週三
+Thu	週四
+Fri	週五
+Sat	週六
+Records each day, last 7 days: {list}	最近 7 天每天的記錄：{list}
+Made-up data	範例資料
+Flare off	照明彈已關閉
+Not recording	未在記錄
+Clear search	清除搜尋
+Marked 🛡: needs an administrator; Windows asks to confirm.	標有 🛡 的需要系統管理員同意：Windows 會跳出視窗確認。
+your user folder	使用者資料夾
+Nothing on this page matches "{0}".	此頁沒有找到「{0}」。
+{head}: {body}	{head}：{body}
+Couldn't reach GitHub	連不上 GitHub
+Nothing released yet	還沒有發佈
+Didn't work ({e})	沒有成功（{e}）
+{name} (running protected) wants the microphone but isn't allowed it, so it gets only silence: in a call, nobody hears you.\n\nAllow it to use the microphone?	{name}（受保護執行中）想使用麥克風，但沒有權限，目前只收到靜音：通話中對方聽不到你。\n\n允許它使用麥克風嗎？
+Allowed. {name} gets the microphone once it starts again.\n\nRestart it now? Unsaved work is lost. If you choose No, the change applies at its next protected start.	已允許。{name} 重新啟動後才能使用麥克風。\n\n現在重新啟動它嗎？未儲存的內容會遺失。若選「否」，則在它下次受保護啟動時生效。
+itself	它自己
+an unknown program	未知程式
+PrismGuard can't open its records: {e}	PrismGuard 無法開啟它的記錄：{e}
+PrismGuard: First time	PrismGuard：第一次
+{first}; 1 more program had a first time too: see PrismGuard	{first}；另有 1 個程式也有第一次，請見 PrismGuard
+{first}; {more} more programs had a first time too: see PrismGuard	{first}；另有 {more} 個程式也有第一次，請見 PrismGuard
+PrismGuard: camera or microphone in use	PrismGuard：相機或麥克風正在使用中
+PrismGuard: Flare off, not recording	PrismGuard：照明彈已關閉，不記錄
+PrismGuard: recording	PrismGuard：正在記錄
+Open PrismGuard	開啟 PrismGuard
+Turn Flare on (start recording)	開啟照明彈（開始記錄）
+Turn Flare off (pause recording)	關閉照明彈（暫停記錄）
+the mask library couldn't replace the Windows functions it needs	面具程式庫無法替換所需的 Windows 函式
+PrismGuardRun <program.exe> [arguments]	PrismGuardRun <程式.exe> [參數]
+{exe} couldn't be started: {e}	無法啟動 {exe}：{e}
+{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	未啟動 {app}：無法戴上面具（{why}）。若要啟動它，請先在 PrismGuard 中關閉它的面具。
+{app} was not started: it couldn't be started protected ({why}).	未啟動 {app}：無法在保護下啟動（{why}）。
+error {code}	錯誤 {code}
+debug flag: {r}	偵錯旗標：{r}
+Windows started {image} in its place	Windows 啟動的不是它，而是 {image}
+it couldn't be limited to its own windows (error {code})	無法限制它只使用自己的視窗（錯誤 {code}）
+{exe} was not started: PrismGuard can't open its records ({e}).	未啟動 {exe}：PrismGuard 無法開啟它的記錄（{e}）。
+{app} is already running protected; its icon may be in the tray.	{app} 已在受保護執行中，它的圖示可能在右下角的系統匣中。
+{app} is already running unprotected (maybe in the tray), so no second copy was started. To protect it, quit it first, then start it protected.	{app} 已在未受保護的狀態下執行（可能在系統匣中），因此沒有再開一份。若要保護它，請先結束它，再受保護啟動。
+{app} was not started: this computer can't make a container ({reason}). To start it normally, turn off its protection in PrismGuard first.	沒有啟動 {app}：這台電腦無法建立容器（{reason}）。要正常啟動，請先在 PrismGuard 中關閉對它的保護。
+PrismGuard Setup	PrismGuard 安裝程式
+This installer contains no PrismGuard files	此安裝程式中沒有 PrismGuard 的檔案
+This is a development build. Download the installer from PrismGuard's Releases page.	這是開發版本。請從 PrismGuard 的 Releases 頁面下載正式安裝程式。
+Close	關閉
+Install	安裝
+Create a desktop shortcut	建立桌面捷徑
+PrismGuard is running	PrismGuard 正在執行
+It has to be closed before installing (tray icon and window). Settings, records and programs running protected are not affected.	安裝前必須先關閉它（系統匣圖示和視窗）。設定、記錄和正在受保護執行的程式不受影響。
+Close and continue	關閉並繼續
+PrismGuard couldn't be closed	無法關閉 PrismGuard
+Right-click the PrismGuard icon in the tray at the bottom right of the taskbar, click "Quit PrismGuard", then click Retry.	在工作列右下角系統匣中的 PrismGuard 圖示上按右鍵，按「結束 PrismGuard」，然後按「重試」。
+Retry	重試
+Installation failed	安裝失敗
+PrismGuard is in the Start menu and on the desktop. Once opened, it runs in the tray at the bottom right of the taskbar.	開始功能表和桌面上都有 PrismGuard。開啟後它會在工作列右下角的系統匣中執行。
+PrismGuard is in the Start menu. Once opened, it runs in the tray at the bottom right of the taskbar.	開始功能表中有 PrismGuard。開啟後它會在工作列右下角的系統匣中執行。
+PrismGuard is installed	PrismGuard 已安裝
+Done	完成
+Open PrismGuard now	立即開啟 PrismGuard
+Uninstall PrismGuard	解除安裝 PrismGuard
+Uninstall PrismGuard?	要解除安裝 PrismGuard 嗎？
+Uninstall	解除安裝
+Also delete settings and records (can't be undone)	同時刪除設定和記錄（無法復原）
+Nothing was removed. Click "Quit PrismGuard" in its tray menu, then uninstall again.	未移除任何內容。請在系統匣選單中按「結束 PrismGuard」，再重新解除安裝。
+What PrismGuard put into Windows wasn't removed	PrismGuard 放進 Windows 的部分未移除
+Uninstall anyway	仍要解除安裝
+Settings and records were deleted too.	設定和記錄也已刪除。
+PrismGuard was uninstalled	PrismGuard 已解除安裝
+{name}: this file in the installer is damaged	{name}：安裝程式中的此檔案已損毀
+{n} always-protected programs	{n} 個始終受保護的程式
+Reinstall PrismGuard {VERSION}	重新安裝 PrismGuard {VERSION}
+Update PrismGuard from {v} to {VERSION}	將 PrismGuard 從 {v} 更新到 {VERSION}
+Install PrismGuard {VERSION}	安裝 PrismGuard {VERSION}
+Installs to:\n{dir}\n\nFor you only; no administrator needed. To uninstall: Windows Settings → Apps → Installed apps.\n\nExisting settings and records are kept.	安裝到：\n{dir}\n\n只為你安裝，不需要系統管理員。解除安裝：Windows 設定 → 應用程式 → 已安裝的應用程式。\n\n現有的設定和記錄會保留。
+{e}\n\nSettings and records were not changed.	{e}\n\n設定和記錄未變更。
+Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n{dir}\n\nA running PrismGuard is closed first. Settings and records are in this folder; they are kept by default, and a new install uses them again:\n{records}	將移除此資料夾中的 PrismGuard，以及開始功能表和桌面上的捷徑：\n{dir}\n\n正在執行的 PrismGuard 會先關閉。設定和記錄在這個資料夾中，預設會保留，重新安裝後會繼續使用：\n{records}
+What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard 放進 Windows 的這些也會移除（需要你確認）：\n{list}
+UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC 未確認，或移除失敗。\n\n可以按「取消」，稍後再試。若仍要解除安裝：始終受保護的程式仍會透過 Program Files\\PrismGuard 中的啟動器啟動，照明彈服務也會保留；日後若要移除，請開啟免安裝版 PrismGuard，在「設定」中按「全部移除」。
+Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	設定和記錄保留在這個資料夾中，重新安裝後會繼續使用；若不需要可直接刪除：\n{records}
+ {n} times	 {n} 次
+files	檔案
+{a} and {b}	{a}、{b}
+{names} and other files	{names} 等檔案
+more than {n} files ({names}, …)	超過 {n} 個檔案（{names} 等）
+{n} files ({names}, …)	{n} 個檔案（{names} 等）
+opened {files} in {t}	開啟了「{t}」裡的{files}
+open {files} in {t}	開啟「{t}」裡的{files}
+read {files} in {t}	讀取了「{t}」裡的{files}
+read {files} from {t}	讀取「{t}」裡的{files}
+changed {files} in {t}	修改了「{t}」裡的{files}
+change {files} in {t}	修改「{t}」裡的{files}
+deleted {files} in {t}	刪除了「{t}」裡的{files}
+delete {files} in {t}	刪除「{t}」裡的{files}
+read the clipboard (copied from {t})	讀取了剪貼簿（內容來自 {t}）
+read the clipboard	讀取剪貼簿
+went online	連上了網路
+go online	連網
+connected to {t}	連線到 {t}
+connect to {t}	連線到 {t}
+started {t}	啟動了 {t}
+start {t}	啟動 {t}
+is watching every key pressed	正在監聽整個系統的鍵盤輸入
+watch every key pressed	監聽整個系統的鍵盤輸入
+used the camera	使用了相機
+use the camera	使用相機
+used the microphone	使用了麥克風
+use the microphone	使用麥克風
+asked for the location	取得了位置
+get the location	取得位置
+looked up {t}	查詢了網址 {t}
+look up {t}	查詢網址 {t}
+was set to start with Windows ({t})	被加入了開機自動啟動（{t}）
+start with Windows	開機自動啟動
+was started under protection (only allowed folders)	在保護下啟動了（只能用允許的資料夾）
+start	啟動
+was started wearing the mask (stand-ins and made-up data)	戴著隱匿面具啟動了（看到替身和假資料）
+{app} {did}{times}	{app} {did}{times}
+Stopped: {app} started without PrismGuard and was started again under protection{times}	已攔下：{app} 沒經過 PrismGuard 就啟動了，已改為受保護啟動{times}
+Blocked: {app} tried to {want}{times}	已攔截：{app} 想要{want}{times}
+{app} {did}{times} and got made-up data	{app} {did}{times}，拿到的是假資料
+Unidentified program (process {n})	無法辨識的程式（處理程序 {n}）
+At sign-in (you)	登入時啟動（只對你）
+At sign-in (all users)	登入時啟動（所有使用者）
+System service	系統服務
+Scheduled task	排程工作
+unins0	unins0

@@ -1,0 +1,269 @@
+//! What a person decided: the settings and the rule of each program, and how they are written down.
+
+use crate::place::Place;
+use crate::trusted::trusted_builtin;
+use crate::Lang;
+
+/// What a person decided for one program
+#[derive(Clone, Debug, PartialEq, Default)]
+pub struct AppRule {
+    /// Full path, lower case
+    pub exe: String,
+    pub name: String,
+    /// Start it inside an MXC container when started from PrismGuard. Off for every program until turned on.
+    pub contained: bool,
+    /// In the container: may it use the network
+    pub net: bool,
+    /// In the container: may it read the clipboard (it may always write to it)
+    pub clipboard: bool,
+    /// In the container: may it use the camera and the microphone (calls need them). Without this a container
+    /// refuses the camera outright and the microphone's permission.
+    pub devices: bool,
+    /// In the container: no icon in the notification area through PrismGuard (PrismGuardRun puts it there for the
+    /// program, which Windows refuses to do itself; off only if a program won't start with that)
+    pub tray_off: bool,
+    /// Folders it may read and write in the container, besides its own
+    pub grants: Vec<String>,
+    /// Mask, when started from PrismGuard: its user folders (文档, 桌面, 下载, settings) are stand-ins
+    pub mask_folders: bool,
+    /// Mask: replaced inside the program (made-up device ids; stand-ins even for paths written out in full)
+    pub mask_inject: bool,
+    /// Mask: it sees only its own windows
+    pub mask_windows: bool,
+    /// Always protected, as last set from this window. What counts is Windows' Image File Execution Options entry
+    /// (pg_win::ifeo), which hands the program to PrismGuardRun however it is started; an administrator sets and removes it.
+    pub always: bool,
+}
+
+impl AppRule {
+    pub fn masked(&self) -> bool {
+        self.mask_folders || self.mask_inject || self.mask_windows
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Settings {
+    pub lang: Lang,
+    /// Folders no contained program may use, with the names shown for them
+    pub places: Vec<Place>,
+    pub apps: Vec<AppRule>,
+    /// Start the agent when you sign in to Windows
+    pub autostart: bool,
+    /// Show a Windows notification the first time a program reads the clipboard, uses a device or is set to start with Windows
+    pub notify: bool,
+    /// The three tools, each switched on or off as a whole. Flare: recording (the tray program stays, recording
+    /// nothing). Net: containers and network cut-offs; always-protected programs stay protected. Mask: the masks.
+    pub flare: bool,
+    pub net: bool,
+    pub mask: bool,
+    /// Programs Flare doesn't watch, besides the trusted ones it knows (TRUSTED): their paths, lower case
+    pub trusted: Vec<String>,
+    /// Trusted programs it knows (TRUSTED, by id) that you want watched after all
+    pub trust_off: Vec<String>,
+    /// How the window looks
+    pub look: Look,
+    /// The installed PrismGuard asks GitHub once a day whether there is a new version
+    pub updates: bool,
+}
+
+/// What is behind the window's pages
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Backdrop {
+    /// Windows' acrylic: the desktop shows through, blurred
+    #[default]
+    Acrylic,
+    /// Windows' mica: tinted by the wallpaper, hardly see-through
+    Mica,
+    /// A plain colour
+    Solid,
+}
+
+/// The window's look: light or dark, its backdrop, how see-through the backdrop is (0 least, 2 most) and the accent
+/// colour (an index into the window's accents)
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Look {
+    pub light: bool,
+    pub backdrop: Backdrop,
+    pub clear: u8,
+    pub accent: u8,
+}
+
+impl Default for Look {
+    fn default() -> Look {
+        Look { light: false, backdrop: Backdrop::Acrylic, clear: 1, accent: 0 }
+    }
+}
+
+impl Look {
+    fn to_text(self) -> String {
+        let b = match self.backdrop {
+            Backdrop::Acrylic => "acrylic",
+            Backdrop::Mica => "mica",
+            Backdrop::Solid => "solid",
+        };
+        format!("look {} {b} {} {}\n", self.light as u8, self.clear, self.accent)
+    }
+
+    fn from_text(l: &str) -> Look {
+        let f: Vec<&str> = l.split(' ').collect();
+        let n = |i: usize, or: u8| f.get(i).and_then(|v| v.parse::<u8>().ok()).unwrap_or(or);
+        Look {
+            light: n(1, 0) == 1,
+            backdrop: match f.get(2) {
+                Some(&"mica") => Backdrop::Mica,
+                Some(&"solid") => Backdrop::Solid,
+                _ => Backdrop::Acrylic,
+            },
+            clear: n(3, 1).min(2),
+            accent: n(4, 0),
+        }
+    }
+}
+
+/// Before anything is saved: Chinese, nothing contained, no notifications, the agent not started with Windows, the
+/// three tools on (each program is still off until you turn it on)
+impl Default for Settings {
+    fn default() -> Settings {
+        Settings { lang: Lang::Zh, places: vec![], apps: vec![], autostart: false, notify: false, flare: true, net: true, mask: true, trusted: vec![], trust_off: vec![], look: Look::default(), updates: true }
+    }
+}
+
+impl Settings {
+    /// Whether Flare leaves this program alone: you said so, or it is a trusted open-source program (TRUSTED) you
+    /// didn't take off
+    pub fn is_trusted(&self, exe: &str) -> bool {
+        !exe.is_empty() && (self.trusted.iter().any(|t| t.eq_ignore_ascii_case(exe)) || trusted_builtin(exe).is_some_and(|t| !self.trust_off.iter().any(|o| o == t.id)))
+    }
+
+    pub fn app(&self, exe: &str) -> Option<&AppRule> {
+        let e = exe.to_lowercase();
+        self.apps.iter().find(|a| a.exe == e)
+    }
+
+    pub fn app_mut(&mut self, exe: &str, name: &str) -> &mut AppRule {
+        let e = exe.to_lowercase();
+        match self.apps.iter().position(|a| a.exe == e) {
+            Some(i) => &mut self.apps[i],
+            None => {
+                self.apps.push(AppRule { exe: e, name: name.into(), net: true, ..Default::default() });
+                self.apps.last_mut().unwrap()
+            }
+        }
+    }
+
+    /// One item per line, fields split by tabs; Windows paths and the names here never hold tabs or line breaks
+    pub fn to_text(&self) -> String {
+        let clean = |t: &str| t.replace(['\t', '\n', '\r'], " ");
+        let mut s = format!(
+            "prismguard-settings 2\nlang {}\nautostart {}\nnotify {}\nflare {}\nnet {}\nmask {}\n",
+            self.lang.code(),
+            self.autostart as u8,
+            self.notify as u8,
+            self.flare as u8,
+            self.net as u8,
+            self.mask as u8
+        );
+        if !self.updates {
+            s += "updates 0\n";
+        }
+        for p in &self.places {
+            s += &format!("place\t{}\t{}\n", clean(&p.name), clean(&p.path));
+        }
+        for t in &self.trusted {
+            s += &format!("trusted\t{}\n", clean(t));
+        }
+        for t in &self.trust_off {
+            s += &format!("trust-off\t{}\n", clean(t));
+        }
+        s += &self.look.to_text();
+        for a in &self.apps {
+            let b = |v: bool| if v { "1" } else { "0" };
+            let mask: String = [(a.mask_folders, 'f'), (a.mask_inject, 'i'), (a.mask_windows, 'w'), (a.always, 'a'), (a.devices, 'd'), (a.tray_off, 'n')].iter().filter(|(on, _)| *on).map(|(_, c)| *c).collect();
+            s += &format!("app\t{}\t{}\t{}\t{}\t{}\t{}\t{mask}\n", clean(&a.exe), clean(&a.name), b(a.contained), b(a.net), b(a.clipboard), a.grants.iter().map(|g| clean(g)).collect::<Vec<_>>().join("|"));
+        }
+        s
+    }
+
+    pub fn from_text(t: &str) -> Settings {
+        let mut s = Settings::default();
+        // version 1 wrote notifications on by default, so its "notify 1" says nothing about a choice: off from now on
+        let v2 = t.lines().next().is_some_and(|l| l.strip_prefix("prismguard-settings ").and_then(|v| v.parse::<u32>().ok()).is_some_and(|v| v >= 2));
+        for line in t.lines() {
+            let f: Vec<&str> = line.split('\t').collect();
+            match f[0] {
+                l if l.starts_with("lang ") => s.lang = Lang::from_code(&l[5..]).unwrap_or_default(),
+                "autostart 1" => s.autostart = true,
+                "notify 1" => s.notify = v2,
+                "notify 0" => s.notify = false,
+                "flare 0" => s.flare = false,
+                "net 0" => s.net = false,
+                "mask 0" => s.mask = false,
+                "updates 0" => s.updates = false,
+                "place" if f.len() == 3 => s.places.push(Place { name: f[1].into(), path: f[2].into() }),
+                "trusted" if f.len() == 2 => s.trusted.push(f[1].to_lowercase()),
+                "trust-off" if f.len() == 2 => s.trust_off.push(f[1].into()),
+                l if l.starts_with("look ") => s.look = Look::from_text(l),
+                // the mask field came later: settings saved before have 7 fields
+                "app" if f.len() == 7 || f.len() == 8 => s.apps.push(AppRule {
+                    exe: f[1].into(),
+                    name: f[2].into(),
+                    contained: f[3] == "1",
+                    net: f[4] == "1",
+                    clipboard: f[5] == "1",
+                    grants: f[6].split('|').filter(|g| !g.is_empty()).map(String::from).collect(),
+                    mask_folders: f.get(7).is_some_and(|m| m.contains('f')),
+                    mask_inject: f.get(7).is_some_and(|m| m.contains('i')),
+                    mask_windows: f.get(7).is_some_and(|m| m.contains('w')),
+                    always: f.get(7).is_some_and(|m| m.contains('a')),
+                    devices: f.get(7).is_some_and(|m| m.contains('d')),
+                    tray_off: f.get(7).is_some_and(|m| m.contains('n')),
+                }),
+                _ => {}
+            }
+        }
+        s
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::*;
+
+    #[test]
+    fn settings_round_trip() {
+        let mut s = Settings { lang: Lang::En, places: vec![Place::new("文档", r"C:\Users\example\Documents")], ..Default::default() };
+        let a = s.app_mut(r"C:\Program Files\Demo\Demo.exe", "示例网盘");
+        a.contained = true;
+        a.grants = vec![r"c:\users\example\demo sync".into(), r"d:\shared".into()];
+        a.mask_folders = true;
+        a.mask_windows = true;
+        s.app_mut(r"C:\Demo\plain.exe", "示例").mask_inject = true;
+        s.notify = false;
+        let t = Settings::from_text(&s.to_text());
+        assert_eq!(t, s);
+        assert!(t.apps[0].masked() && !t.apps[0].mask_inject && t.apps[1].mask_inject);
+        // a line saved before the mask existed
+        let old = Settings::from_text("app\tc:\\demo\\old.exe\t示例\t1\t1\t0\t\n");
+        assert!(old.apps[0].contained && !old.apps[0].masked());
+        assert!(t.app(r"C:\PROGRAM FILES\demo\demo.exe").unwrap().contained);
+        assert!(t.app(r"C:\Program Files\Other.exe").is_none());
+        assert!(!t.autostart && !t.notify);
+        assert!(!Settings::from_text("").notify, "notifications are off unless turned on");
+        // version 1 saved notifications on by default: off once; version 2 keeps what was chosen
+        assert!(!Settings::from_text("prismguard-settings 1\nnotify 1\n").notify);
+        let mut on = Settings { notify: true, ..Default::default() };
+        assert!(Settings::from_text(&on.to_text()).notify);
+        // the three switches, and always-protected programs
+        on.net = false;
+        on.mask = false;
+        on.app_mut(r"C:\Demo\rogue.exe", "示例").always = true;
+        on.look = Look { light: true, backdrop: Backdrop::Mica, clear: 2, accent: 3 };
+        on.updates = false;
+        let back = Settings::from_text(&on.to_text());
+        assert_eq!(back.look, on.look);
+        assert!(back.flare && !back.net && !back.mask && back.apps[0].always && !back.apps[0].masked());
+        assert!(!back.updates && Settings::default().updates && Settings::from_text("").updates, "update checks are on unless switched off");
+        assert!(Settings::default().flare && Settings::default().net && Settings::default().mask);
+    }
+}

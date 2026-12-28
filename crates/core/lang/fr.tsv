@@ -1,0 +1,800 @@
+PrismGuard's own programs can't be always protected.	Les programmes de PrismGuard lui-même ne peuvent pas être toujours protégés.
+Click Yes in the window Windows shows.	Cliquez sur « Oui » dans la fenêtre affichée par Windows.
+not confirmed	non confirmé
+the entry isn't in Windows	l'entrée n'existe pas dans Windows
+It's always protected, so it always runs in a container.	Il est toujours protégé : il s'exécute donc toujours dans un conteneur.
+Stopping records for this folder needs an administrator: confirm in the UAC window.	Arrêter l'enregistrement de ce dossier nécessite un administrateur : confirmez dans la fenêtre UAC.
+The Flare service no longer records this folder.	Le service Fusée éclairante n'enregistre plus ce dossier.
+Nothing changed; still recording.	Rien n'a changé ; l'enregistrement continue.
+{name} is now always protected: it runs under protection however it is started.	{name} est désormais toujours protégé : il s'exécute sous protection quel que soit son mode de lancement.
+{name} is no longer always protected.	{name} n'est plus toujours protégé.
+{name} was not made always protected: {why}	{name} n'a pas été rendu toujours protégé : {why}
+{name} is still always protected: {why}	{name} reste toujours protégé : {why}
+{not_done} (not confirmed)	{not_done} (non confirmé)
+{not_done} ({w})	{not_done} ({w})
+{name} is cut off: it can't reach the network however it is started.	{name} est coupé du réseau : il ne peut pas y accéder, quel que soit son mode de lancement.
+Not cut off: {e}	Non coupé : {e}
+{name} is in a container and can use only the folders you allow.	{name} est dans un conteneur et ne peut utiliser que les dossiers que vous autorisez.
+{name} is in a container; it can go online and use Downloads and its chats.	{name} est dans un conteneur ; il peut aller en ligne et utiliser Téléchargements et ses conversations.
+{name} is in a container; it can go online and use its chats.	{name} est dans un conteneur ; il peut aller en ligne et utiliser ses conversations.
+{name} is now in a container. It may use the network, its chat history ({en_list}) and Downloads. To paste into it, turn on "May read the clipboard".	{name} est désormais en conteneur. Il peut utiliser le réseau, son historique de conversations ({en_list}) et Téléchargements. Pour y coller du texte, activez « Peut lire le Presse-papiers ».
+{name} is now in a container. It may use the network and its chat history ({en_list}). To paste into it, turn on "May read the clipboard".	{name} est désormais en conteneur. Il peut utiliser le réseau et son historique de conversations ({en_list}). Pour y coller du texte, activez « Peut lire le Presse-papiers ».
+{name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Les conversations de {name} ne sont pas dans Documents\\{first}. Si vous les avez déplacées, ajoutez ce dossier à ses dossiers autorisés.
+{name} may now use {0}, from its next protected start (close it first if it is open).	{name} peut désormais utiliser {0}, dès son prochain lancement protégé (fermez-le d'abord s'il est ouvert).
+IMG_2042.jpg	IMG_2042.jpg
+desktop.ini	desktop.ini
+IMG_2041.jpg	IMG_2041.jpg
+Rules	Règles
+Every decision you made; each can be undone	Toutes vos décisions ; chacune peut être annulée
+Settings	Paramètres
+Language, recording, notifications and data	Langue, enregistrement, notifications et données
+Search this page: programs, records, start-up…	Rechercher dans cette page : programmes, enregistrements, démarrage…
+Search by name or path	Rechercher par nom ou chemin
+Overview	Vue d'ensemble
+Flare	Fusée éclairante
+Net	Filet
+Mask	Masque
+Programs	Programmes
+Windows components and unidentified programs	Composants Windows et programmes non identifiés
+Programs that start by themselves	Programmes à démarrage automatique
+Camera, microphone, location	Caméra, microphone, localisation
+Network	Réseau
+Clipboard	Presse-papiers
+Protected folders	Dossiers protégés
+Server names and servers	Noms de serveur et serveurs
+What was stopped	Ce qui a été bloqué
+Folders it may use	Dossiers autorisés
+All records	Tous les enregistrements
+Programs not watched	Programmes non surveillés
+File records	Enregistrements de fichiers
+Clipboard records	Enregistrements du presse-papiers
+Records	Enregistrements
+First times	Premières fois
+Today	Aujourd'hui
+How the protections differ	Différences entre les protections
+Programs you set up	Programmes configurés
+Programs cut off the network	Programmes coupés du réseau
+Every stop	Tous les blocages
+PrismGuard in the tray	PrismGuard dans la zone de notification
+Flare service	Service Fusée éclairante
+What PrismGuard keeps elsewhere	Ce que PrismGuard conserve ailleurs
+Keeping the records	Conservation des enregistrements
+Back	Retour
+Files in {place}	Fichiers dans {place}
+Camera	Caméra
+Microphone	Microphone
+Location	Localisation
+in use	en cours d'utilisation
+Last 30 days; red means in use now.	30 derniers jours ; rouge : en cours d'utilisation.
+No program used them in the last 30 days.	Aucun programme ne les a utilisés ces 30 derniers jours.
+none	aucun
+Device use, last 7 days	Utilisation des appareils, 7 derniers jours
+Each dot is one use (one program within a few minutes counts once). Point at a dot for the program; click to open it.	Chaque point est une utilisation (un même programme en quelques minutes compte une fois). Survolez un point pour voir le programme ; cliquez pour l'ouvrir.
+in use since {0}	utilisé depuis {0}
+started {0}	début : {0}
+{0}× · {1} programs	{0} fois · {1} programmes
+Flare is off; nothing is recorded.	La Fusée éclairante est désactivée ; rien n'est enregistré.
+Flare is off; the service paused recording.	La Fusée éclairante est désactivée ; le service a suspendu l'enregistrement.
+Flare is off, but the service still records (not confirmed).	La Fusée éclairante est désactivée, mais le service enregistre encore (non confirmé).
+Flare is off: PrismGuard stays in the tray and records nothing.	La Fusée éclairante est désactivée : PrismGuard reste dans la zone de notification et n'enregistre rien.
+now starts with Windows	démarre désormais avec Windows
+watches the keyboard	surveille le clavier
+no records	aucun enregistrement
+container	conteneur
+always	toujours
+mask	masque
+Records programs' use of the clipboard, network, camera, microphone, location and protected folders, and what starts with Windows	Enregistre l'utilisation du Presse-papiers, du réseau, de la caméra, du microphone, de la localisation et des dossiers protégés par les programmes, et ce qui démarre avec Windows
+Recording	Enregistrement
+Off	Désactivé
+Nothing recorded in the last 7 days	Rien d'enregistré ces 7 derniers jours
+None (or not read yet)	Aucun (ou pas encore lu)
+No program used them in the last 30 days	Aucun programme ne les a utilisés ces 30 derniers jours
+None yet. Flare records files only in these folders; Net keeps them closed	Aucun pour l'instant. La Fusée éclairante n'enregistre les fichiers que dans ces dossiers ; le Filet les garde fermés
+service off: files not recorded	service arrêté : fichiers non enregistrés
+Flare's records	Enregistrements de la Fusée éclairante
+Add a program	Ajouter un programme
+Windows' own programs, and programs that ended before being identified (only a process number).	Programmes de Windows, et programmes terminés avant d'être identifiés (seulement un numéro de processus).
+Programs recorded in the last 7 days, latest first. Open one to see what it did or to protect it.	Programmes enregistrés ces 7 derniers jours, les plus récents en premier. Ouvrez-en un pour voir ce qu'il a fait ou pour le protéger.
+Nothing recorded in the last 7 days.	Rien d'enregistré ces 7 derniers jours.
+Windows' own, and those that ended before being identified	Ceux de Windows, et ceux terminés avant d'être identifiés
+Click a tile for all records of its kind	Cliquez sur une vignette pour voir tous les enregistrements de ce type
+Nothing recorded in the last 7 days. While Flare is on, this page shows what programs do.	Rien d'enregistré ces 7 derniers jours. Quand la Fusée éclairante est activée, cette page montre ce que font les programmes.
+Where programs went online	Où les programmes se sont connectés
+Whose files programs used	Fichiers utilisés par les programmes
+Most active programs	Programmes les plus actifs
+sites	sites
+No program went online today	Aucun programme ne s'est connecté aujourd'hui
+times	fois
+Flare service not running: files aren't recorded	Service Fusée éclairante arrêté : fichiers non enregistrés
+No program touched files in your protected folders today	Aucun programme n'a touché aux fichiers de vos dossiers protégés aujourd'hui
+No program read the clipboard today	Aucun programme n'a lu le Presse-papiers aujourd'hui
+No camera, microphone or location today	Pas de caméra, de microphone ni de localisation aujourd'hui
+programs	programmes
+Start with Windows; none new today	Démarrent avec Windows ; aucun nouveau aujourd'hui
+7 days ago	Il y a 7 jours
+today	aujourd'hui
+nothing	rien
+Live	En direct
+Last hour	Dernière heure
+No records	Aucun enregistrement
+60 min ago	Il y a 60 min
+now	maintenant
+Wider waves and bigger dots mean more.	Plus les vagues sont larges et les points gros, plus c'est fréquent.
+All	Tout
+7 days	7 jours
+Nothing recorded today.	Rien d'enregistré aujourd'hui.
+Click a row for its records. Numbers are record counts.	Cliquez sur une ligne pour voir ses enregistrements. Les nombres indiquent le nombre d'enregistrements.
+records · 7 days	enregistrements · 7 jours
+records · today	enregistrements · aujourd'hui
+Each program's share	Part de chaque programme
+No program went online yet.	Aucun programme ne s'est encore connecté.
+Last 7 days: the 5 programs online most and their top sites. One domain counts as one site.	7 derniers jours : les 5 programmes les plus connectés et leurs sites principaux. Un domaine compte pour un site.
+Today: the 5 programs online most and their top sites. One domain counts as one site.	Aujourd'hui : les 5 programmes les plus connectés et leurs sites principaux. Un domaine compte pour un site.
+No program used files in the protected folders in the last 7 days.	Aucun programme n'a utilisé de fichiers des dossiers protégés ces 7 derniers jours.
+Last 7 days: which programs opened, changed or deleted files in the protected folders.	7 derniers jours : quels programmes ont ouvert, modifié ou supprimé des fichiers des dossiers protégés.
+Today: which programs opened, changed or deleted files in the protected folders.	Aujourd'hui : quels programmes ont ouvert, modifié ou supprimé des fichiers des dossiers protégés.
+Which sites each program reached. Addresses of one site count as one.	Les sites atteints par chaque programme. Les adresses d'un même site comptent pour un.
+Times online each hour, last 7 days	Connexions par heure, 7 derniers jours
+None yet.	Aucun pour l'instant.
+Programs online most	Programmes les plus connectés
+Which program read the clipboard, and where the content came from.	Quel programme a lu le Presse-papiers, et d'où venait le contenu.
+Clipboard reads each day	Lectures du Presse-papiers par jour
+Copied from → read by (7 days)	Copié depuis → lu par (7 jours)
+No program read the clipboard in the last 7 days.	Aucun programme n'a lu le Presse-papiers ces 7 derniers jours.
+copied from itself	copié depuis lui-même
+Files	Fichiers
+Devices	Appareils
+Start-up	Démarrage
+clipboard {0}×	Presse-papiers {0} fois
+{0} server names	{0} noms de serveur
+devices {dev}×	appareils {dev} fois
+{places} protected folders, more than {n} files	{places} dossiers protégés, plus de {n} fichiers
+{places} protected folders, {n} files	{places} dossiers protégés, {n} fichiers
+{places} protected folders, {n} files, {older}× (older records)	{places} dossiers protégés, {n} fichiers, {older} fois (anciens enregistrements)
+{0} servers	{0} serveurs
+stopped {blocked}×	bloqué {blocked} fois
+{0} programs in the last 7 days, latest: {1}	{0} programmes ces 7 derniers jours, récents : {1}
+{0}, {off} switched off	{0}, {off} désactivés
+{0} programs	{0} programmes
+{n} is using the camera	{n} utilise la caméra
+{n} is using the microphone	{n} utilise le microphone
+{n} is using location	{n} utilise la localisation
+{0} in the last 30 days, latest: {1}	{0} ces 30 derniers jours, dernière : {1}
+{n}: {en_names} · Flare records files only in these folders	{n} : {en_names} · la Fusée éclairante n'enregistre les fichiers que dans ces dossiers
+Programs ({0})	Programmes ({0})
+Programs that start by themselves ({0})	Programmes à démarrage automatique ({0})
+{0} programs, {1} times online	{0} programmes, {1} connexions
+{0} programs touched files in your protected folders	{0} programmes ont touché aux fichiers de vos dossiers protégés
+{base} (not counted: {who} using own chat records, {0}×)	{base} (non compté : {0} accès de {who} à ses propres conversations)
+{0} programs read the clipboard	{0} programmes ont lu le Presse-papiers
+{0} programs used the camera, microphone, location or keyboard	{0} programmes ont utilisé la caméra, le microphone, la localisation ou le clavier
+Start with Windows; {0} new today	Démarrent avec Windows ; {0} nouveaux aujourd'hui
+{dn}: {n} times	{dn} : {n} fois
+{kind}: {n} {unit}, {line}	{kind} : {n} {unit}, {line}
+{0} records · point at the chart for each minute	{0} enregistrements · survolez le graphique pour chaque minute
+{what}: nothing recorded today.	{what} : rien d'enregistré aujourd'hui.
+{what}: nothing recorded in the last 7 days.	{what} : rien d'enregistré ces 7 derniers jours.
+{list}; {0} sites	{list} ; {0} sites
+{n} other programs	{n} autres programmes
+{n} other sites	{n} autres sites
+{n} other places	{n} autres dossiers
+Sites reached most (7 days, {0} in all)	Sites les plus contactés (7 jours, {0} au total)
+{0} sites, {1} times online	{0} sites, {1} connexions
+{0} times · last {1}	{0} fois · dernière : {1}
+Allow	Autoriser
+If Windows says you have no access while you choose a file, click Cancel, not Continue.	Si Windows indique que vous n'avez pas accès pendant le choix d'un fichier, cliquez sur Annuler, pas sur Continuer.
+Allowed without asking	Autorisés d'office
+read and write	lecture et écriture
+read only	lecture seule
+closed	fermé
+No records of this program.	Aucun enregistrement pour ce programme.
+Container	Conteneur
+In its container it can use only these folders.	Dans son conteneur, il ne peut utiliser que ces dossiers.
+Add a folder	Ajouter un dossier
+Remove	Retirer
+Refused folders	Dossiers bloqués
+Closed to programs in a container unless one of them, or a folder inside, is allowed here on its own	Fermés aux programmes en conteneur, sauf si l'un d'eux, ou un sous-dossier, est autorisé ici individuellement
+Shared folders only an administrator can open	Dossiers communs que seul un administrateur peut autoriser
+Folders all users of this computer share. Once opened, protected programs can read them, not change them.	Dossiers que partagent tous les utilisateurs de cet ordinateur. Une fois autorisés, les programmes protégés peuvent les lire, sans les modifier.
+Open (read only) 🛡	Autoriser (lecture seule) 🛡
+Opened: protected programs can read these folders from their next start.	Autorisés : les programmes protégés pourront lire ces dossiers dès leur prochain lancement.
+Not opened	Non autorisés
+Opened by PrismGuard itself	Autorisés par PrismGuard lui-même
+Its own data, opened by PrismGuard automatically.	Ses propres données, autorisées automatiquement par PrismGuard.
+Take back	Retirer l'accès
+{name} keeps its chats in its own settings folder {0}, allowed automatically.	{name} garde ses conversations dans son propre dossier de paramètres {0}, autorisé automatiquement.
+{name} may use its chat history folder {0}.	{name} peut utiliser son dossier d'historique de conversations {0}.
+{name}'s chat history is in {0}, not allowed yet: in its container it sees no chats.	L'historique de conversations de {name} est dans {0}, pas encore autorisé : dans son conteneur, il ne voit aucune conversation.
+Picking or saving a file in {name}	Choisir ou enregistrer un fichier dans {name}
+In {name}'s Open and Save windows, too, only the folders above can be used.	Dans les fenêtres « Ouvrir » et « Enregistrer sous » de {name} aussi, seuls les dossiers ci-dessus sont utilisables.
+The closed one holds {name}'s downloaded updates. To update, install it from its website.	Le dossier fermé contient les mises à jour téléchargées par {name}. Pour mettre à jour, installez-le depuis son site web.
+{name} finds its settings and sign-in in its container.	{name} retrouve ses paramètres et sa connexion dans son conteneur.
+{name} is set up for its container.	{name} est configuré pour son conteneur.
+{name} isn't in a container: these folders apply only once it is.	{name} n'est pas en conteneur : ces dossiers ne s'appliquent qu'une fois qu'il l'est.
+Allowed folders ({0})	Dossiers autorisés ({0})
+refused {n}×	bloqué {n} fois
+{0} wanted to read it	Lecture demandée par {0}
+No protected folders yet	Aucun dossier protégé pour l’instant
+Manage	Gérer
+No records in the last 7 days.	Aucun enregistrement ces 7 derniers jours.
+No records in the chosen time.	Aucun enregistrement sur la période choisie.
+Nothing found.	Aucun résultat.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	{today} aujourd'hui, {total_n} ces 7 derniers jours : {progs} programmes ont ouvert, modifié ou supprimé des fichiers de vos dossiers protégés.
+{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	{today} aujourd'hui, {total_n} ces 7 derniers jours : {progs} programmes ont lu le presse-papiers.
+Your protected folders: {places}	Vos dossiers protégés : {places}
+first time	première fois
+What programs did for the first time today, such as reading the clipboard, using the camera or touching a folder.	Ce que les programmes ont fait pour la première fois aujourd'hui, comme lire le Presse-papiers, utiliser la caméra ou toucher à un dossier.
+Today's records, newest first.	Enregistrements du jour, les plus récents en premier.
+Windows' own programs, and programs that ended before being identified.	Programmes de Windows, et programmes terminés avant d'être identifiés.
+Nothing.	Rien.
+{0} earlier lines not shown; use the search box.	{0} lignes antérieures non affichées ; utilisez la zone de recherche.
+Stand-in user folders: its Documents, Desktop, Downloads, Pictures and settings location are stand-ins	Dossiers utilisateur de substitution : ses dossiers Documents, Bureau, Téléchargements, Images et l'emplacement de ses paramètres sont des substituts
+Replace inside the program (more thorough, risky): made-up device ids; stand-ins even for full paths	Remplacer dans le programme (plus complet, risqué) : identifiants d'appareil fictifs ; substituts même pour les chemins complets
+It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	Il voit des identifiants d'ordinateur fictifs. Quelques programmes ne démarrent plus ou demandent de se reconnecter ; l'antivirus peut le signaler.
+It sees only its own windows (may break drag and drop and tray icons)	Il ne voit que ses propres fenêtres (peut gêner le glisser-déposer et les icônes de la zone de notification)
+Open the stand-in folder (it sees what you put there)	Ouvrir le dossier de substitution (il voit ce que vous y placez)
+Off unless turned on; works when started from PrismGuard.	Désactivé par défaut ; fonctionne au lancement depuis PrismGuard.
+Shows programs stand-in folders and made-up computer IDs	Montre aux programmes des dossiers de substitution et des identifiants d'ordinateur fictifs
+On	Activé
+Mask is off: programs start without it.	Le Masque est désactivé : les programmes démarrent sans masque.
+None yet. Click "Add a program".	Aucun pour l'instant. Cliquez sur « Ajouter un programme ».
+stand-in folders	dossiers de substitution
+replaced inside	remplacement interne
+no other windows	pas d'autres fenêtres
+The mask works only when started from PrismGuard. To really keep folders closed, use the container.	Le Masque ne fonctionne qu'au lancement depuis PrismGuard. Pour vraiment garder des dossiers fermés, utilisez le conteneur.
+Mask is off: these settings apply only once it is on.	Le Masque est désactivé : ces réglages ne s'appliquent qu'une fois activé.
+{ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	{ac} se trouve à côté de ce programme : un anti-triche considère le remplacement interne comme de la triche et peut bannir le compte.
+Programs wearing the mask ({0})	Programmes masqués ({0})
+Net is off: cut-offs are paused; the list is kept. Always-protected programs stay protected.	Le Filet est désactivé : les coupures sont suspendues ; la liste est conservée. Les programmes toujours protégés le restent.
+Net is off, but cut-offs still apply	Le Filet est désactivé, mais les coupures restent actives
+Net is on.	Le Filet est activé.
+Net is on, but the service didn't answer.	Le Filet est activé, mais le service n'a pas répondu.
+Puts programs in a container with only the folders you allow; can also keep them always protected or offline	Place les programmes dans un conteneur avec les seuls dossiers que vous autorisez ; peut aussi les garder toujours protégés ou hors ligne
+Net is off: protected programs start as usual, not in a container.	Le Filet est désactivé : les programmes protégés se lancent normalement, hors conteneur.
+Net is off: cut-offs and always-protected are paused.	Le Filet est désactivé : les coupures et « Toujours protégé » sont suspendus.
+Protected programs	Programmes protégés
+chats not allowed	conversations non autorisées
+Always	Toujours
+Update 🛡	Mettre à jour 🛡
+Updated: always-protected programs now start with the new version.	Mis à jour : les programmes toujours protégés démarrent désormais avec la nouvelle version.
+Not updated	Non mis à jour
+The PrismGuardRun that always-protected programs start through doesn't match this version.	Le PrismGuardRun par lequel démarrent les programmes toujours protégés ne correspond pas à cette version.
+"Always protected" works however it is started	« Toujours protégé » fonctionne quel que soit le mode de lancement
+allowed online for this run	réseau autorisé pour cette exécution
+refused by Windows	refusé par Windows
+Allow online 🛡	Autoriser le réseau 🛡
+It may use the network again.	Il peut de nouveau utiliser le réseau.
+Nothing changed: not confirmed, or the service didn't take it.	Rien n'a changé : non confirmé, ou non pris en compte par le service.
+Cut off the network everywhere	Couper le réseau partout
+However it is started, it can't reach the network. Needs the Flare service.	Quel que soit son mode de lancement, il ne peut pas accéder au réseau. Nécessite le service Fusée éclairante.
+In a container	En conteneur
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	Lancé depuis PrismGuard, il ne peut utiliser que les dossiers que vous autorisez, et peut être privé de réseau et de Presse-papiers.
+Always protected	Toujours protégé
+However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	Quel que soit son mode de lancement, il passe d'abord par PrismGuard. Fonctionne même PrismGuard fermé.
+What it can't cover	Ce qui n'est pas couvert
+A copied or renamed program isn't recognised.	Un programme copié ou renommé n'est pas reconnu.
+Before deleting PrismGuard	Avant de supprimer PrismGuard
+Uninstall PrismGuard in Windows Settings to remove all of it	Désinstallez PrismGuard dans Paramètres Windows pour tout supprimer
+First click "Remove all" here	Cliquez d'abord ici sur « Tout supprimer »
+Offline however they are started. Letting one back online needs an administrator.	Hors ligne quel que soit leur mode de lancement. Rétablir le réseau pour l'un d'eux nécessite un administrateur.
+None. Turn on "Cut off the network everywhere" on a program's page.	Aucun. Activez « Couper le réseau partout » sur la page d'un programme.
+Allow all online 🛡	Autoriser le réseau à tous 🛡
+All may use the network again.	Tous peuvent de nouveau utiliser le réseau.
+Other folders	Autres dossiers
+Going online	Accès au réseau
+Starts without protection	Lancements sans protection
+Picture: the chosen time	Graphique : période choisie
+Picture: last 7 days	Graphique : 7 derniers jours
+In the chosen time	Sur la période choisie
+In the last 24 hours	Ces dernières 24 heures
+Nothing was stopped in the chosen time.	Rien n'a été bloqué sur la période choisie.
+Nothing stopped in the last 7 days.	Rien de bloqué ces 7 derniers jours.
+Stops show here once a program is in a container or always protected.	Les blocages s'affichent ici dès qu'un programme est en conteneur ou toujours protégé.
+Each program's share of the stops	Part de chaque programme dans les blocages
+Left: programs stopped. Right: what they wanted. Thicker means more often.	À gauche : programmes bloqués. À droite : ce qu'ils voulaient. Plus c'est épais, plus c'est fréquent.
+Stopped	Bloqués
+Every stop. If a program doesn't work because of one, allow it that folder on its page.	Tous les blocages. Si un programme ne fonctionne pas à cause de l'un d'eux, autorisez-lui ce dossier sur sa page.
+Nothing was stopped in the last 7 days.	Rien n'a été bloqué ces 7 derniers jours.
+None in the last 7 days	Aucun ces 7 derniers jours
+{said} To protect it however it starts, turn on "Always protected".	{said} Pour le protéger quel que soit son mode de lancement, activez « Toujours protégé ».
+Protected programs ({0})	Programmes protégés ({0})
+{0} · its always-protected entry is gone from Windows; turn the switch on to set it again	{0} · son entrée « toujours protégé » a disparu de Windows ; activez l'interrupteur pour la recréer
+Other accounts on this computer cut off {0} more program(s) (not shown which).	D'autres comptes de cet ordinateur ont coupé du réseau {0} programme(s) de plus (non affichés).
+{0} in 7 days	{0} en 7 jours
+{lrest} other programs	{lrest} autres programmes
+{rrest} other things	{rrest} autres éléments
+{n}×	{n} fois
+Allow {0}	Autoriser {0}
+{0}× in 7 days	{0} fois en 7 jours
+All {0}	Tout ({0})
+{n} in the last 7 days	{n} ces 7 derniers jours
+things	actions
+seen in the last 24 hours	observées ces dernières 24 heures
+stopped in the last 24 hours	bloqué ces dernières 24 heures
+started masked in the last 24 hours	lancé masqué ces dernières 24 heures
+Each program's details	Détails de chaque programme
+Nothing recorded today yet.	Rien d'enregistré aujourd'hui pour l'instant.
+Today's timeline	Chronologie du jour
+Stop	Arrêter
+Start protected	Lancer protégé
+Protected only when started here or from a protected shortcut	Protégé seulement s'il est lancé d'ici ou d'un raccourci protégé
+Update	Mettre à jour
+Installing the new version; PrismGuard opens again by itself.	Installation de la nouvelle version ; PrismGuard se rouvrira tout seul.
+Try again	Réessayer
+The Flare service and always-protected need updating once.	Le service Fusée éclairante et « Toujours protégé » doivent être mis à jour une fois.
+PrismGuard was updated, but the Flare service is still old; update it once.	PrismGuard a été mis à jour, mais le service Fusée éclairante est encore ancien ; mettez-le à jour une fois.
+Always-protected needs updating once.	« Toujours protégé » doit être mis à jour une fois.
+Update the service 🛡	Mettre à jour le service 🛡
+Updating the service…	Mise à jour du service…
+The Flare service was updated and restarted.	Le service Fusée éclairante a été mis à jour et redémarré.
+The service wasn't updated	Le service n'a pas été mis à jour
+Update the starter 🛡	Mettre à jour le lanceur 🛡
+The starter was updated.	Le lanceur a été mis à jour.
+Today {apps} programs looked up {names} server names.	Aujourd'hui, {apps} programmes ont recherché {names} noms de serveur.
+Today {apps} programs connected to {servers} servers.	Aujourd'hui, {apps} programmes se sont connectés à {servers} serveurs.
+All {0} first times	Voir les {0} premières fois
+{0} lines	{0} lignes
+All {0} lines today	Voir les {0} lignes du jour
+{0} lines today	{0} lignes aujourd'hui
+PrismGuard {0} is out.	PrismGuard {0} est disponible.
+Downloading the new version… {p}%	Téléchargement de la nouvelle version… {p} %
+The update didn't work: {w}	La mise à jour n'a pas abouti : {w}
+recorded by the Flare service	enregistré par le service Fusée éclairante
+This folder couldn't be added	Impossible d'ajouter ce dossier
+untouched in the last 7 days	non touché ces 7 derniers jours
+The Flare service is recording files opened, changed or deleted in these folders.	Le service Fusée éclairante enregistre les fichiers ouverts, modifiés ou supprimés dans ces dossiers.
+The Flare service isn't installed: files in these folders aren't recorded (Net still keeps them closed).	Le service Fusée éclairante n'est pas installé : les fichiers de ces dossiers ne sont pas enregistrés (le Filet les garde toujours fermés).
+The Flare service is installed but not running: files in these folders aren't recorded now.	Le service Fusée éclairante est installé mais arrêté : les fichiers de ces dossiers ne sont pas enregistrés pour l'instant.
+What these folders do	À quoi servent ces dossiers
+Flare: records who touched files in these folders.	Fusée éclairante : enregistre qui a touché aux fichiers de ces dossiers.
+Net: programs in a container can't touch these folders.	Filet : les programmes en conteneur ne peuvent pas toucher à ces dossiers.
+Add the usual folders	Ajouter les dossiers courants
+None yet. Click "Add a folder" or "Add the usual folders".	Aucun pour l'instant. Cliquez sur « Ajouter un dossier » ou « Ajouter les dossiers courants ».
+Stop recording 🛡	Arrêter l'enregistrement 🛡
+A folder inside can be allowed to one program on its own.	Un sous-dossier peut être autorisé pour un seul programme.
+This folder is no longer protected.	Ce dossier n'est plus protégé.
+Stop protecting	Ne plus protéger
+No program touched files here in the last 7 days.	Aucun programme n'a touché aux fichiers d'ici ces 7 derniers jours.
+Files here aren't recorded while the service isn't running.	Les fichiers d'ici ne sont pas enregistrés tant que le service est arrêté.
+Stopped (programs in a container)	Bloqués (programmes en conteneur)
+None yet. Programs in a container can't touch these; Flare records files only in these	Aucun pour l'instant. Les programmes en conteneur ne peuvent pas y toucher ; la Fusée éclairante n'enregistre les fichiers que dans ceux-ci
+opened	ouverts
+changed	modifiés
+deleted	supprimés
+Programs using it most	Programmes qui l'utilisent le plus
+{apps} programs touched {files} files	{apps} programmes ont touché à {files} fichiers
+{refused} stopped	{refused} bloqués
+Protected folders ({0})	Dossiers protégés ({0})
+{0} · no longer protected, but the Flare service still records it	{0} · plus protégé, mais toujours enregistré par le service Fusée éclairante
+Programs that touched files here in the last 7 days ({0})	Programmes ayant touché aux fichiers d'ici ces 7 derniers jours ({0})
+stopped {n}×	bloqué {n} fois
+{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · fermés aux programmes en conteneur ; la Fusée éclairante n'enregistre les fichiers que dans ceux-ci
+Not counted: chat programs using their own chat records ({0}×); see each program's page.	Non compté : {0} accès des messageries à leurs propres conversations ; voir la page de chaque programme.
+Files here were used {0} times in the last 7 days	Les fichiers d'ici ont été utilisés {0} fois ces 7 derniers jours
+read	lus
+More files, not all kept by name.	D'autres fichiers, pas tous conservés par nom.
+Last 7 days, most often first. Looked up doesn't mean connected.	7 derniers jours, les plus fréquents en premier. Recherché ne veut pas dire connecté.
+None (or not recorded).	Aucun (ou non enregistré).
+Recorded by the Flare service, last 7 days.	Enregistré par le service Fusée éclairante, 7 derniers jours.
+What was refused in the last 7 days. Allow it here if the program needs it.	Ce qui a été refusé ces 7 derniers jours. Autorisez-le ici si le programme en a besoin.
+Start with the mask	Lancer avec le masque
+Show its window	Afficher sa fenêtre
+End it? Click again	Le terminer ? Cliquez de nouveau
+End it	Le terminer
+Closes it at once; unsaved work is lost.	Le ferme aussitôt ; le travail non enregistré est perdu.
+Closing its window may leave it running (e.g. in the notification area): "Show its window" brings it back.	Fermer sa fenêtre peut le laisser en cours d'exécution (p. ex. dans la zone de notification) : « Afficher sa fenêtre » la fait réapparaître.
+Desktop shortcut	Raccourci sur le Bureau
+Made-up data: no shortcut was made.	Données d'exemple : aucun raccourci n'a été créé.
+What it did (last 7 days)	Ce qu'il a fait (7 derniers jours)
+Clipboard: not read	Presse-papiers : non lu
+Network: no server names looked up (or not recorded)	Réseau : aucun nom de serveur recherché (ou non enregistré)
+Devices: no camera, microphone or location use	Appareils : aucune utilisation de la caméra, du microphone ou de la localisation
+Its program file is unknown (it had ended), so it can't be protected.	Son fichier de programme est inconnu (il s'était terminé) : il ne peut pas être protégé.
+Protection	Protection
+Cut off the network everywhere: offline however it is started	Couper le réseau partout : hors ligne quel que soit son mode de lancement
+Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Rien n'a changé : non confirmé, ou non pris en compte par le service. Il reste coupé du réseau.
+Needs the Flare service installed:	Nécessite l'installation du service Fusée éclairante :
+Allowed online for this run: cut off again once its last copy ends.	Réseau autorisé pour cette exécution : coupé de nouveau dès que sa dernière instance se termine.
+Allow online this time 🛡	Autoriser le réseau cette fois 🛡
+In a container: started from PrismGuard, it may only use the folders you allow	En conteneur : lancé depuis PrismGuard, il ne peut utiliser que les dossiers que vous autorisez
+Net is off: it starts as usual now, not in a container.	Le Filet est désactivé : il se lance normalement pour l'instant, hors conteneur.
+Always protected 🛡: however it is started, it goes through PrismGuard	Toujours protégé 🛡 : quel que soit son mode de lancement, il passe par PrismGuard
+In its container:	Dans son conteneur :
+May use the network	Peut utiliser le réseau
+May read the clipboard (needed to paste into it; copying out always works)	Peut lire le Presse-papiers (nécessaire pour y coller ; copier vers l'extérieur fonctionne toujours)
+May use the microphone (for calls; while off, you're asked first)	Peut utiliser le microphone (pour les appels ; sinon, on vous demande d'abord)
+Show its tray icon (turn off if it won't start)	Afficher son icône de notification (désactiver s'il ne démarre pas)
+None: only its own folders	Aucun : seulement ses propres dossiers
+None (applies only in a container)	Aucun (s'applique uniquement en conteneur)
+Off: it can be shown stand-in folders and made-up device ids	Désactivé : on peut lui montrer des dossiers de substitution et des identifiants d'appareil fictifs
+How these protections differ	Différences entre ces protections
+What cut-off, container and always-protected each do, and don't	Ce que font, et ne font pas, la coupure réseau, le conteneur et « Toujours protégé »
+times · 7 days	fois · 7 jours
+Each day	Par jour
+Activity, last 7 days	Activité, 7 derniers jours
+Hours of activity	Heures d'activité
+Sites reached	Sites contactés
+Protected folders it touched	Dossiers protégés touchés
+Sites and folders	Sites et dossiers
+{w} {0}×	{w} {0} fois
+{w} more than {n} files	plus de {n} fichiers {w}
+{w} {n} files	{n} fichiers {w}
+{0}, last 7 days; paths start inside {place}.	{0}, 7 derniers jours ; chemins à partir de {place}.
+Files {w} ({0})	Fichiers {w} ({0})
+Older records have no file names: {0} times.	Les anciens enregistrements n'ont pas de nom de fichier : {0} fois.
+Server names looked up ({0})	Noms de serveur recherchés ({0})
+Servers connected to ({0})	Serveurs contactés ({0})
+Made-up data: {name} is made up and wasn't started.	Données d'exemple : {name} est fictif et n'a pas été lancé.
+{name} is already running protected; its window is in front now.	{name} s'exécute déjà sous protection ; sa fenêtre est maintenant au premier plan.
+{name} is already running protected. Its window may be in the notification area at the bottom right: click its icon there.	{name} s'exécute déjà sous protection. Sa fenêtre est peut-être dans la zone de notification en bas à droite : cliquez sur son icône.
+{name} is already running unprotected (maybe in the notification area at the bottom right). Quit it first, then start it protected.	{name} s'exécute déjà sans protection (peut-être dans la zone de notification en bas à droite). Quittez-le d'abord, puis lancez-le protégé.
+Starting {name} protected; its window may take a few seconds.	Lancement protégé de {name} ; sa fenêtre peut mettre quelques secondes à apparaître.
+{name} couldn't be started: {e}	Impossible de lancer {name} : {e}
+Running protected ({n} parts, about {mb} MB)	Sous protection ({n} parties, environ {mb} Mo)
+Made-up data: {name} is made up and has no window.	Données d'exemple : {name} est fictif et n'a pas de fenêtre.
+{name}'s window is in front now.	La fenêtre de {name} est maintenant au premier plan.
+No window of {name} was found: it may still be starting, or have none.	Aucune fenêtre de {name} trouvée : il est peut-être encore en train de démarrer, ou n'en a pas.
+Made-up data: {name} isn't real; nothing was closed.	Données d'exemple : {name} est fictif ; rien n'a été fermé.
+Closed {name} ({n} parts).	{name} fermé ({n} parties).
+Ended {n} of {name}'s processes; {0} couldn't be (they may have ended by themselves).	{n} processus de {name} arrêtés ; {0} n'ont pas pu l'être (ils se sont peut-être arrêtés d'eux-mêmes).
+{0} of {name}'s processes couldn't be stopped.	{0} processus de {name} n'ont pas pu être arrêtés.
+Put "{f}" on the desktop: double-click it to start {n7} protected.	« {f} » a été placé sur le Bureau : double-cliquez dessus pour lancer {n7} protégé.
+{n} has a new version {got} (now {have}) that can't install while protected: install it from its website.	{n} a une nouvelle version {got} (actuelle : {have}) qui ne peut pas s'installer sous protection : installez-la depuis son site web.
+Clipboard: read {0} times, content from {1}	Presse-papiers : lu {0} fois, contenu venant de {1}
+Network: looked up {d} server names	Réseau : {d} noms de serveur recherchés
+Network: looked up {d} server names, connected to {s} servers	Réseau : {d} noms de serveur recherchés, connexion à {s} serveurs
+Devices: {0}	Appareils : {0}
+Starts with Windows: {0}	Démarre avec Windows : {0}
+Its own chats: used {0} times (Documents\\{folders}, counted separately)	Ses propres conversations : {0} accès (Documents\\{folders}, comptés à part)
+Keyboard: watched every key pressed (started {0} times; Windows doesn't show what it kept)	Clavier : a surveillé toutes les touches (démarré {0} fois ; Windows n'indique pas ce qu'il a conservé)
+Most: {0}	Les plus fréquents : {0}
+Files in {p}	Fichiers dans {p}
+{nc} may use the network again.	{nc} peut de nouveau utiliser le réseau.
+Windows refused it (error {code}; the program file may be gone).	Windows a refusé (erreur {code} ; le fichier du programme n'existe peut-être plus).
+{no} may go online this time; cut off again once all its copies end.	{no} peut accéder au réseau cette fois ; coupé de nouveau dès que toutes ses instances se terminent.
+{ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	{ac} se trouve à côté de ce programme : un anti-triche peut considérer l'exécution en conteneur comme de la triche et bannir le compte.
+{list} (applies only in a container)	{list} (s'applique uniquement en conteneur)
+{n} times (7 days)	{n} fois (7 jours)
+Active only at a few hours, most around {peak}:00.	Actif à quelques heures seulement, surtout vers {peak} h.
+Most active around {peak}:00; idle in {quiet} hours.	Plus actif vers {peak} h ; inactif pendant {quiet} heures.
+Sites reached most ({0} in all)	Sites les plus contactés ({0} au total)
+Its own chats	Ses propres conversations
+Every key	Toutes les touches
+Starts with Windows	Démarre avec Windows
+Where its records went (last 7 days)	Où mènent ses enregistrements (7 derniers jours)
+Click an item on the right for those records.	Cliquez sur un élément à droite pour voir ces enregistrements.
+No records in the last 7 days	Aucun enregistrement ces 7 derniers jours
+Listed by time; drag on the time line to choose a stretch	Classés par date ; faites glisser sur la chronologie pour choisir une période
+{more} other sites	{more} autres sites
+{more} other places	{more} autres dossiers
+Every record of {name} in the last 7 days, latest first.	Tous les enregistrements de {name} ces 7 derniers jours, les plus récents en premier.
+Stopped {0}	Bloqués {0}
+None yet	Aucun pour l'instant
+always protected	toujours protégé
+in a container	en conteneur
+not in a container (allowed folders kept)	hors conteneur (dossiers autorisés conservés)
+wears the mask	porte le masque
+Undo 🛡	Annuler 🛡
+Undo	Annuler
+Undo returns a program to the default: no container, no mask, not always protected.	« Annuler » rétablit les réglages par défaut du programme : sans conteneur, sans masque, pas toujours protégé.
+Made-up data: the programs and records below are invented.	Données d'exemple : les programmes et enregistrements ci-dessous sont fictifs.
+Start	Démarrer
+PrismGuard isn't running in the tray: nothing is recorded.	PrismGuard ne s'exécute pas dans la zone de notification : rien n'est enregistré.
+Flare is off: nothing is recorded.	La Fusée éclairante est désactivée : rien n'est enregistré.
+Sites aren't recorded: install the Flare service below.	Les sites ne sont pas enregistrés : installez le service Fusée éclairante ci-dessous.
+No protected folders yet: the service records no files.	Aucun dossier protégé pour l'instant : le service n'enregistre aucun fichier.
+Add protected folders	Ajouter des dossiers protégés
+Can't reach the service	Service injoignable
+Installed · paused	Installé · suspendu
+Installed · running	Installé · en cours d'exécution
+Not installed	Non installé
+Starting or stopping…	Démarrage ou arrêt…
+Installed · waiting for a reply…	Installé · en attente de réponse…
+Installed · not running	Installé · arrêté
+Installed · state unknown	Installé · état inconnu
+Made-up data: the buttons don't change the service.	Données d'exemple : les boutons ne modifient pas le service.
+Install the service	Installer le service
+Installing the service…	Installation du service…
+The Flare service is installed and running.	Le service Fusée éclairante est installé et en cours d'exécution.
+The service wasn't installed	Le service n'a pas été installé
+Windows is starting or stopping the service…	Windows démarre ou arrête le service…
+Resume recording	Reprendre l'enregistrement
+Recording resumed.	Enregistrement repris.
+The service refused.	Le service a refusé.
+Pause recording	Suspendre l'enregistrement
+Pausing…	Suspension…
+The Flare service paused recording.	Le service Fusée éclairante a suspendu l'enregistrement.
+Not paused	Non suspendu
+Stop the service	Arrêter le service
+Stopping the service…	Arrêt du service…
+The Flare service has stopped; click "Start the service" to resume.	Le service Fusée éclairante est arrêté ; cliquez sur « Démarrer le service » pour reprendre.
+The service didn't stop	Le service ne s'est pas arrêté
+Start the service	Démarrer le service
+Starting the service…	Démarrage du service…
+The Flare service is running.	Le service Fusée éclairante est en cours d'exécution.
+The service didn't start	Le service n'a pas démarré
+Update the service	Mettre à jour le service
+Updating the service: confirm in the UAC window…	Mise à jour du service : confirmez dans la fenêtre UAC…
+Remove the service	Supprimer le service
+Uninstalling the service…	Suppression du service…
+The Flare service was removed, along with its cut-offs.	Le service Fusée éclairante a été supprimé, ainsi que ses coupures.
+The service wasn't removed	Le service n'a pas été supprimé
+Records who opens, changes or deletes files in protected folders, and which servers programs connect to.	Enregistre qui ouvre, modifie ou supprime des fichiers dans les dossiers protégés, et à quels serveurs les programmes se connectent.
+Optional. Records which files in protected folders programs touch and which servers they reach; can also cut programs off the network.	Facultatif. Enregistre les fichiers des dossiers protégés que touchent les programmes et les serveurs qu'ils atteignent ; peut aussi couper des programmes du réseau.
+Installed but not running: files and network aren't recorded.	Installé mais arrêté : fichiers et réseau ne sont pas enregistrés.
+Details	Détails
+update available	mise à jour disponible
+The Flare service	Le service Fusée éclairante
+Status	État
+The service in Program Files doesn't match this version: click "Update the service".	Le service dans Program Files ne correspond pas à cette version : cliquez sur « Mettre à jour le service ».
+Optional. Records which files in protected folders programs touch, which servers they reach, whether one listens to the keyboard; can also cut programs off the network.	Facultatif. Enregistre les fichiers des dossiers protégés que touchent les programmes, les serveurs qu'ils atteignent et si l'un d'eux écoute le clavier ; peut aussi couper des programmes du réseau.
+Runs in the background from start-up, before you sign in.	S'exécute en arrière-plan dès le démarrage, avant votre connexion.
+What PrismGuard keeps outside its folder	Ce que PrismGuard conserve hors de son dossier
+PrismGuard was installed with its installer: uninstalling it in Windows Settings → Apps → Installed apps also removes what is listed below (UAC confirmation needed).	PrismGuard a été installé avec son programme d'installation : le désinstaller dans Paramètres Windows → Applications → Applications installées supprime aussi ce qui est listé ci-dessous (confirmation UAC requise).
+What the features you turned on left in Windows. Remove it all in one go.	Ce que les fonctions que vous avez activées ont laissé dans Windows. Tout supprimer en une fois.
+1 always-protected program	1 programme toujours protégé
+the Flare service	le service Fusée éclairante
+Now: nothing that needs an administrator to remove.	Actuellement : rien dont la suppression nécessite un administrateur.
+Remove all of it 🛡	Tout supprimer 🛡
+All removed.	Tout est supprimé.
+All removed; PrismGuard's folder can now be deleted.	Tout est supprimé ; le dossier de PrismGuard peut maintenant être supprimé.
+Not everything was removed	Tout n'a pas été supprimé
+Language	Langue
+In the tray · Flare is on, recording	Dans la zone de notification · Fusée éclairante activée, enregistrement en cours
+In the tray · Flare is off, not recording	Dans la zone de notification · Fusée éclairante désactivée, aucun enregistrement
+Not running	Arrêté
+None: only its own folder and its records folder	Rien : seulement son propre dossier et celui des enregistrements
+Encrypted on this computer; server names 7 days, the rest 30; can all be deleted	Chiffrés sur cet ordinateur ; noms de serveur 7 jours, le reste 30 ; tout peut être supprimé
+Checking…	Vérification…
+Installing the new version; PrismGuard opens again by itself	Installation de la nouvelle version ; PrismGuard se rouvrira tout seul
+Updates	Mises à jour
+Check for updates	Rechercher des mises à jour
+Check once a day by itself	Vérifier automatiquement une fois par jour
+Closing the window leaves PrismGuard recording in the tray.	Après fermeture de la fenêtre, PrismGuard continue d'enregistrer dans la zone de notification.
+PrismGuard isn't running in the tray	PrismGuard ne s'exécute pas dans la zone de notification
+Quit PrismGuard	Quitter PrismGuard
+Start when you sign in to Windows (only for you)	Démarrer à la connexion à Windows (pour vous seul)
+Couldn't change starting with Windows.	Impossible de modifier le démarrage avec Windows.
+Put PrismGuard in the Start menu	Ajouter PrismGuard au menu Démarrer
+Notify when a program first reads the clipboard, uses a device or starts with Windows	Avertir quand un programme lit le Presse-papiers, utilise un appareil ou démarre avec Windows pour la première fois
+Click again: delete every record; can't be undone	Cliquez de nouveau : supprime tous les enregistrements ; irréversible
+Delete all records (settings and rules stay)	Supprimer tous les enregistrements (paramètres et règles conservés)
+Stored encrypted on this computer; server names are kept 7 days, the rest 30 days; never uploaded.	Stockés chiffrés sur cet ordinateur ; noms de serveurs conservés 7 jours, le reste 30 jours ; jamais envoyés.
+Open folder	Ouvrir le dossier
+Every record was deleted.	Tous les enregistrements ont été supprimés.
+Every record was deleted, including the Flare service's.	Tous les enregistrements ont été supprimés, y compris ceux du service Fusée éclairante.
+Your records were deleted; the Flare service's weren't (UAC wasn't confirmed).	Vos enregistrements ont été supprimés ; ceux du service Fusée éclairante non (UAC non confirmé).
+Dark	Sombre
+Light	Clair
+Acrylic	Acrylique
+Mica	Mica
+Opaque	Opaque
+Low	Faible
+Medium	Moyenne
+High	Élevée
+Look	Apparence
+Colours	Couleurs
+Background	Arrière-plan
+See-through	Transparence
+Accent	Couleur d'accentuation
+Can't open the records folder: {e}	Impossible d'ouvrir le dossier des enregistrements : {e}
+The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	Le canal \\\\.\\pipe\\PrismGuard n'a pas été créé par le service PrismGuard (créateur : {o}) ; ignoré.
+The Flare service missed {0} events; file and network records may be incomplete.	Le service Fusée éclairante a manqué {0} événements ; les enregistrements de fichiers et de réseau peuvent être incomplets.
+That isn't PrismGuard's service ({o}); ignored.	Ce n'est pas le service de PrismGuard ({o}) ; ignoré.
+{read} system events read · {lost} missed · {places} folders watched · recording paused	{read} événements système lus · {lost} manqués · {places} dossiers surveillés · enregistrement suspendu
+{read} system events read · {lost} missed · {places} folders watched	{read} événements système lus · {lost} manqués · {places} dossiers surveillés
+{guarded} always-protected programs	{guarded} programmes toujours protégés
+{shared} shared folders opened to containers	{shared} dossiers communs ouverts aux conteneurs
+Now: {list}	Actuellement : {list}
+Now: {0}	Actuellement : {0}
+This is {mine}	Version actuelle : {mine}
+{mine} is the newest version	{mine} est la version la plus récente
+Version {0} is out	La version {0} est disponible
+The check didn't work: {w}	La vérification n'a pas abouti : {w}
+at sign-in	à la connexion
+at start-up	au démarrage
+on a schedule or other condition	selon une planification ou autre condition
+at sign-in, at start-up	à la connexion, au démarrage
+at sign-in, on a schedule or other condition	à la connexion, selon une planification ou autre condition
+at start-up, on a schedule or other condition	au démarrage, selon une planification ou autre condition
+at sign-in, at start-up, on a schedule or other condition	à la connexion, au démarrage, selon une planification ou autre condition
+Waiting for you to confirm…	En attente de votre confirmation…
+Starts 🛡	Démarre 🛡
+Starts	Démarre
+Off 🛡	Désactivé 🛡
+This entry applies to every user: an administrator must confirm in the UAC window.	Cette entrée concerne tous les utilisateurs : un administrateur doit confirmer dans la fenêtre UAC.
+Nothing changed: not confirmed.	Rien n'a changé : non confirmé.
+Starts when you sign in	Démarre à la connexion
+Run when you sign in	S'exécutent à votre connexion
+Run when you sign in. Those for you alone switch off at once; those for all users need an administrator.	S'exécutent à votre connexion. Ceux pour vous seul se désactivent aussitôt ; ceux pour tous les utilisateurs nécessitent un administrateur.
+Startup folders	Dossiers Démarrage
+Shortcuts in the Startup folders	Raccourcis des dossiers Démarrage
+Shortcuts that run when you sign in.	Raccourcis exécutés à votre connexion.
+Scheduled tasks	Tâches planifiées
+Run at sign-in, on a schedule or on other conditions	S'exécutent à la connexion, selon une planification ou d'autres conditions
+Run on a schedule or condition, mostly updaters.	S'exécutent selon une planification ou une condition ; surtout des programmes de mise à jour.
+Services	Services
+Run in the background from start-up, without sign-in	S'exécutent en arrière-plan dès le démarrage, sans connexion
+Run in the background from start-up. Switched off, programs that need one can still start it.	S'exécutent en arrière-plan dès le démarrage. Désactivé, un service peut encore être démarré par les programmes qui en ont besoin.
+Switching one off only makes Windows skip it: nothing is deleted, and it can be switched back on.	Désactiver un élément fait seulement que Windows l'ignore : rien n'est supprimé, et il peut être réactivé.
+None.	Aucun.
+{name} will start by itself again.	{name} démarrera de nouveau automatiquement.
+{name} no longer starts by itself (the entry stays and can be turned back on).	{name} ne démarre plus automatiquement (l'entrée reste et peut être réactivée).
+Not changed: {e}	Non modifié : {e}
+Not changed: {w}	Non modifié : {w}
+{short} · none	{short} · aucun
+{short} · {off} switched off	{short} · {off} désactivés
+Open-source programs that report nothing	Programmes open source qui ne transmettent rien
+Flare doesn't watch it	La Fusée éclairante ne le surveille pas
+Flare doesn't record these programs.	La Fusée éclairante n'enregistre pas ces programmes.
+Open source	Open source
+That isn't a folder.	Ce n'est pas un dossier.
+That isn't a program (.exe) or a shortcut to one.	Ce n'est ni un programme (.exe) ni un raccourci vers un programme.
+Choose a folder	Choisir un dossier
+Choose a program	Choisir un programme
+Start menu	Menu Démarrer
+Running	En cours d'exécution
+Browse folders	Parcourir les dossiers
+Nothing found. Try other words, look in Browse folders, or drag the program here.	Aucun résultat. Essayez d'autres mots, cherchez dans « Parcourir les dossiers » ou faites glisser le programme ici.
+No programs in the Start menu.	Aucun programme dans le menu Démarrer.
+No running programs.	Aucun programme en cours d'exécution.
+Up one level	Dossier parent
+Nothing found in this folder.	Aucun résultat dans ce dossier.
+Or drag a folder here.	Ou faites glisser un dossier ici.
+Or drag a program or its shortcut here.	Ou faites glisser un programme ou son raccourci ici.
+Choose this folder	Choisir ce dossier
+Cancel	Annuler
+{found} found	{found} résultats
+the service refused	le service a refusé
+the service isn't running	le service est arrêté
+exit code {code}	code de sortie {code}
+Not PrismGuard's service ({o})	Pas le service de PrismGuard ({o})
+couldn't reach the service (error {code})	service injoignable (erreur {code})
+Starts under PrismGuard protection	Démarre sous la protection de PrismGuard
+Documents	Documents
+Desktop	Bureau
+Pictures	Images
+Downloads	Téléchargements
+Videos	Vidéos
+.ssh keys	Clés .ssh
+Chrome profile	Profil Chrome
+Edge profile	Profil Edge
+Firefox profile	Profil Firefox
+{name} (PrismGuard protected)	{name} (protégé par PrismGuard)
+1 hour	1 heure
+24 hours	24 heures
+Drag across the bars to choose a stretch of time; click for one hour	Faites glisser sur les barres pour choisir une période ; cliquez pour une heure
+Last 7 days · {0}	7 derniers jours · {0}
+Show {next} more ({left} left)	Afficher {next} de plus (reste {left})
+Yesterday	Hier
+Sun	Dim.
+Mon	Lun.
+Tue	Mar.
+Wed	Mer.
+Thu	Jeu.
+Fri	Ven.
+Sat	Sam.
+Records each day, last 7 days: {list}	Enregistrements par jour, 7 derniers jours : {list}
+Made-up data	Données d'exemple
+Flare off	Fusée éclairante désactivée
+Not recording	Pas d'enregistrement
+Clear search	Effacer la recherche
+Marked 🛡: needs an administrator; Windows asks to confirm.	Marqué 🛡 : nécessite un administrateur ; Windows demande confirmation.
+your user folder	votre dossier utilisateur
+Nothing on this page matches "{0}".	Rien sur cette page ne correspond à « {0} ».
+{head}: {body}	{head} : {body}
+Couldn't reach GitHub	Impossible de joindre GitHub
+Nothing released yet	Rien n'a encore été publié
+Didn't work ({e})	Échec ({e})
+{name} (running protected) wants the microphone but isn't allowed it, so it gets only silence: in a call, nobody hears you.\n\nAllow it to use the microphone?	{name} (sous protection) veut utiliser le microphone mais n'y est pas autorisé : il ne reçoit que du silence, et en appel personne ne vous entend.\n\nL'autoriser à utiliser le microphone ?
+Allowed. {name} gets the microphone once it starts again.\n\nRestart it now? Unsaved work is lost. If you choose No, the change applies at its next protected start.	Autorisé. {name} aura accès au microphone après son redémarrage.\n\nLe redémarrer maintenant ? Le travail non enregistré sera perdu. Si vous choisissez Non, la modification s'appliquera à son prochain lancement protégé.
+itself	lui-même
+an unknown program	un programme inconnu
+PrismGuard can't open its records: {e}	PrismGuard ne peut pas ouvrir ses enregistrements : {e}
+PrismGuard: First time	PrismGuard : première fois
+{first}; 1 more program had a first time too: see PrismGuard	{first} ; 1 autre programme a aussi eu une première fois : voir PrismGuard
+{first}; {more} more programs had a first time too: see PrismGuard	{first} ; {more} autres programmes ont aussi eu une première fois : voir PrismGuard
+PrismGuard: camera or microphone in use	PrismGuard : caméra ou microphone en cours d'utilisation
+PrismGuard: Flare off, not recording	PrismGuard : Fusée éclairante désactivée, aucun enregistrement
+PrismGuard: recording	PrismGuard : enregistrement en cours
+Open PrismGuard	Ouvrir PrismGuard
+Turn Flare on (start recording)	Activer la Fusée éclairante (démarrer l'enregistrement)
+Turn Flare off (pause recording)	Désactiver la Fusée éclairante (suspendre l'enregistrement)
+the mask library couldn't replace the Windows functions it needs	la bibliothèque du masque n'a pas pu remplacer les fonctions Windows nécessaires
+PrismGuardRun <program.exe> [arguments]	PrismGuardRun <programme.exe> [arguments]
+{exe} couldn't be started: {e}	Impossible de lancer {exe} : {e}
+{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	{app} n'a pas été lancé : impossible de lui mettre le masque ({why}). Pour le lancer, désactivez son masque dans PrismGuard.
+{app} was not started: it couldn't be started protected ({why}).	{app} n'a pas été lancé : impossible de le lancer sous protection ({why}).
+error {code}	erreur {code}
+debug flag: {r}	indicateur de débogage : {r}
+Windows started {image} in its place	Windows a lancé {image} à sa place
+it couldn't be limited to its own windows (error {code})	impossible de le limiter à ses propres fenêtres (erreur {code})
+{exe} was not started: PrismGuard can't open its records ({e}).	{exe} n'a pas été lancé : PrismGuard ne peut pas ouvrir ses enregistrements ({e}).
+{app} is already running protected; its icon may be in the tray.	{app} s'exécute déjà sous protection ; son icône est peut-être dans la zone de notification.
+{app} is already running unprotected (maybe in the tray), so no second copy was started. To protect it, quit it first, then start it protected.	{app} s'exécute déjà sans protection (peut-être dans la zone de notification) : aucune deuxième instance n'a été lancée. Pour le protéger, quittez-le d'abord, puis lancez-le protégé.
+{app} was not started: this computer can't make a container ({reason}). To start it normally, turn off its protection in PrismGuard first.	{app} n'a pas été lancé : cet ordinateur ne peut pas créer de conteneur ({reason}). Pour le lancer normalement, désactivez d'abord sa protection dans PrismGuard.
+PrismGuard Setup	Installation de PrismGuard
+This installer contains no PrismGuard files	Ce programme d'installation ne contient aucun fichier PrismGuard
+This is a development build. Download the installer from PrismGuard's Releases page.	Ceci est une version de développement. Téléchargez le programme d'installation depuis la page Releases de PrismGuard.
+Close	Fermer
+Install	Installer
+Create a desktop shortcut	Créer un raccourci sur le Bureau
+PrismGuard is running	PrismGuard est en cours d'exécution
+It has to be closed before installing (tray icon and window). Settings, records and programs running protected are not affected.	Il doit être fermé avant l'installation (icône de notification et fenêtre). Les paramètres, les enregistrements et les programmes sous protection ne sont pas affectés.
+Close and continue	Fermer et continuer
+PrismGuard couldn't be closed	Impossible de fermer PrismGuard
+Right-click the PrismGuard icon in the tray at the bottom right of the taskbar, click "Quit PrismGuard", then click Retry.	Cliquez avec le bouton droit sur l'icône PrismGuard dans la zone de notification, en bas à droite de la barre des tâches, cliquez sur « Quitter PrismGuard », puis sur Réessayer.
+Retry	Réessayer
+Installation failed	Échec de l'installation
+PrismGuard is in the Start menu and on the desktop. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard se trouve dans le menu Démarrer et sur le Bureau. Une fois ouvert, il s'exécute dans la zone de notification, en bas à droite de la barre des tâches.
+PrismGuard is in the Start menu. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard se trouve dans le menu Démarrer. Une fois ouvert, il s'exécute dans la zone de notification, en bas à droite de la barre des tâches.
+PrismGuard is installed	PrismGuard est installé
+Done	Terminé
+Open PrismGuard now	Ouvrir PrismGuard maintenant
+Uninstall PrismGuard	Désinstaller PrismGuard
+Uninstall PrismGuard?	Désinstaller PrismGuard ?
+Uninstall	Désinstaller
+Also delete settings and records (can't be undone)	Supprimer aussi les paramètres et les enregistrements (irréversible)
+Nothing was removed. Click "Quit PrismGuard" in its tray menu, then uninstall again.	Rien n'a été supprimé. Cliquez sur « Quitter PrismGuard » dans le menu de son icône de notification, puis relancez la désinstallation.
+What PrismGuard put into Windows wasn't removed	Ce que PrismGuard a ajouté à Windows n'a pas été supprimé
+Uninstall anyway	Désinstaller quand même
+Settings and records were deleted too.	Les paramètres et les enregistrements ont aussi été supprimés.
+PrismGuard was uninstalled	PrismGuard a été désinstallé
+{name}: this file in the installer is damaged	{name} : ce fichier du programme d'installation est endommagé
+{n} always-protected programs	{n} programmes toujours protégés
+Reinstall PrismGuard {VERSION}	Réinstaller PrismGuard {VERSION}
+Update PrismGuard from {v} to {VERSION}	Mettre à jour PrismGuard de {v} vers {VERSION}
+Install PrismGuard {VERSION}	Installer PrismGuard {VERSION}
+Installs to:\n{dir}\n\nFor you only; no administrator needed. To uninstall: Windows Settings → Apps → Installed apps.\n\nExisting settings and records are kept.	Emplacement d'installation :\n{dir}\n\nPour vous seul ; aucun administrateur requis. Pour désinstaller : Paramètres Windows → Applications → Applications installées.\n\nLes paramètres et enregistrements existants sont conservés.
+{e}\n\nSettings and records were not changed.	{e}\n\nLes paramètres et les enregistrements n'ont pas été modifiés.
+Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n{dir}\n\nA running PrismGuard is closed first. Settings and records are in this folder; they are kept by default, and a new install uses them again:\n{records}	Supprime PrismGuard de ce dossier, ainsi que ses raccourcis du menu Démarrer et du Bureau :\n{dir}\n\nS'il est en cours d'exécution, PrismGuard est d'abord fermé. Les paramètres et les enregistrements se trouvent dans ce dossier ; ils sont conservés par défaut et une nouvelle installation les réutilise :\n{records}
+What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Ce que PrismGuard a mis dans Windows est aussi supprimé (confirmation demandée) :\n{list}
+UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC non confirmé, ou échec de la suppression.\n\nAnnulez pour réessayer plus tard. Si vous désinstallez quand même, les programmes toujours protégés démarreront encore via le lanceur dans Program Files\\PrismGuard et le service Fusée éclairante restera ; pour les supprimer plus tard, ouvrez la version portable de PrismGuard et cliquez sur « Tout supprimer » dans Paramètres.
+Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	Les paramètres et les enregistrements restent dans ce dossier pour une nouvelle installation ; supprimez-le si vous n'en avez pas besoin :\n{records}
+ {n} times	 ({n} fois)
+files	des fichiers
+{a} and {b}	{a} et {b}
+{names} and other files	{names} et d'autres fichiers
+more than {n} files ({names}, …)	plus de {n} fichiers ({names}, …)
+{n} files ({names}, …)	{n} fichiers ({names}, …)
+opened {files} in {t}	a ouvert {files} dans « {t} »
+open {files} in {t}	ouvrir {files} dans « {t} »
+read {files} in {t}	a lu {files} dans « {t} »
+read {files} from {t}	lire {files} dans « {t} »
+changed {files} in {t}	a modifié {files} dans « {t} »
+change {files} in {t}	modifier {files} dans « {t} »
+deleted {files} in {t}	a supprimé {files} dans « {t} »
+delete {files} in {t}	supprimer {files} dans « {t} »
+read the clipboard (copied from {t})	a lu le Presse-papiers (copié depuis {t})
+read the clipboard	lire le Presse-papiers
+went online	s'est connecté au réseau
+go online	se connecter au réseau
+connected to {t}	s'est connecté à {t}
+connect to {t}	se connecter à {t}
+started {t}	a lancé {t}
+start {t}	lancer {t}
+is watching every key pressed	surveille toutes les frappes au clavier
+watch every key pressed	surveiller toutes les frappes au clavier
+used the camera	a utilisé la caméra
+use the camera	utiliser la caméra
+used the microphone	a utilisé le micro
+use the microphone	utiliser le micro
+asked for the location	a demandé la position
+get the location	obtenir la position
+looked up {t}	a recherché le nom de serveur {t}
+look up {t}	rechercher le nom de serveur {t}
+was set to start with Windows ({t})	a été ajouté au démarrage de Windows ({t})
+start with Windows	démarrer avec Windows
+was started under protection (only allowed folders)	a été lancé sous protection (dossiers autorisés uniquement)
+start	se lancer
+was started wearing the mask (stand-ins and made-up data)	a été lancé avec le Masque (dossiers de substitution et données fictives)
+{app} {did}{times}	{app} {did}{times}
+Stopped: {app} started without PrismGuard and was started again under protection{times}	Arrêté : {app} a démarré sans PrismGuard et a été relancé sous protection{times}
+Blocked: {app} tried to {want}{times}	Bloqué : {app} voulait {want}{times}
+{app} {did}{times} and got made-up data	{app} {did}{times} et a reçu des données fictives
+Unidentified program (process {n})	Programme non identifié (processus {n})
+At sign-in (you)	À la connexion (vous)
+At sign-in (all users)	À la connexion (tous les utilisateurs)
+System service	Service système
+Scheduled task	Tâche planifiée
+unins0	unins0

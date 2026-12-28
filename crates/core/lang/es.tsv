@@ -1,0 +1,800 @@
+PrismGuard's own programs can't be always protected.	Los propios programas de PrismGuard no pueden estar siempre protegidos.
+Click Yes in the window Windows shows.	Haz clic en Sí en la ventana que muestra Windows.
+not confirmed	sin confirmar
+the entry isn't in Windows	la entrada no está en Windows
+It's always protected, so it always runs in a container.	Está siempre protegido, así que siempre se ejecuta en un contenedor.
+Stopping records for this folder needs an administrator: confirm in the UAC window.	Dejar de registrar esta carpeta requiere un administrador: confirma en la ventana de UAC.
+The Flare service no longer records this folder.	El servicio de Bengala ya no registra esta carpeta.
+Nothing changed; still recording.	Sin cambios; sigue registrando.
+{name} is now always protected: it runs under protection however it is started.	{name} ahora está siempre protegido: se ejecuta con protección se inicie como se inicie.
+{name} is no longer always protected.	{name} ya no está siempre protegido.
+{name} was not made always protected: {why}	{name} no se configuró como siempre protegido: {why}
+{name} is still always protected: {why}	{name} sigue siempre protegido: {why}
+{not_done} (not confirmed)	{not_done} (sin confirmar)
+{not_done} ({w})	{not_done} ({w})
+{name} is cut off: it can't reach the network however it is started.	{name} está sin red: no puede conectarse se inicie como se inicie.
+Not cut off: {e}	No se desconectó: {e}
+{name} is in a container and can use only the folders you allow.	{name} está en un contenedor y solo puede usar las carpetas que permitas.
+{name} is in a container; it can go online and use Downloads and its chats.	{name} está en un contenedor; puede conectarse a internet y usar Descargas y sus chats.
+{name} is in a container; it can go online and use its chats.	{name} está en un contenedor; puede conectarse a internet y usar sus chats.
+{name} is now in a container. It may use the network, its chat history ({en_list}) and Downloads. To paste into it, turn on "May read the clipboard".	{name} ahora está en un contenedor. Puede usar la red, su historial de chat ({en_list}) y Descargas. Para pegar en él, activa "Puede leer el Portapapeles".
+{name} is now in a container. It may use the network and its chat history ({en_list}). To paste into it, turn on "May read the clipboard".	{name} ahora está en un contenedor. Puede usar la red y su historial de chat ({en_list}). Para pegar en él, activa "Puede leer el Portapapeles".
+{name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Los chats de {name} no están en Documentos\\{first}. Si los moviste, agrega esa carpeta a sus carpetas permitidas.
+{name} may now use {0}, from its next protected start (close it first if it is open).	{name} ya puede usar {0} desde su próximo inicio protegido (ciérralo antes si está abierto).
+IMG_2042.jpg	IMG_2042.jpg
+desktop.ini	desktop.ini
+IMG_2041.jpg	IMG_2041.jpg
+Rules	Reglas
+Every decision you made; each can be undone	Todas las decisiones que tomaste; cada una se puede deshacer
+Settings	Configuración
+Language, recording, notifications and data	Idioma, registro, notificaciones y datos
+Search this page: programs, records, start-up…	Buscar en esta página: programas, registros, inicio…
+Search by name or path	Buscar por nombre o ruta
+Overview	Resumen
+Flare	Bengala
+Net	Barrera
+Mask	Máscara
+Programs	Programas
+Windows components and unidentified programs	Componentes de Windows y programas no identificados
+Programs that start by themselves	Programas que se inician solos
+Camera, microphone, location	Cámara, micrófono, ubicación
+Network	Red
+Clipboard	Portapapeles
+Protected folders	Carpetas protegidas
+Server names and servers	Nombres de servidor y servidores
+What was stopped	Qué se bloqueó
+Folders it may use	Carpetas que puede usar
+All records	Todos los registros
+Programs not watched	Programas sin vigilar
+File records	Registros de archivos
+Clipboard records	Registros del portapapeles
+Records	Registros
+First times	Primeras veces
+Today	Hoy
+How the protections differ	En qué se diferencian las protecciones
+Programs you set up	Programas configurados
+Programs cut off the network	Programas desconectados de la red
+Every stop	Todos los bloqueos
+PrismGuard in the tray	PrismGuard en el área de notificación
+Flare service	Servicio de Bengala
+What PrismGuard keeps elsewhere	Lo que PrismGuard guarda en otros sitios
+Keeping the records	Conservación de los registros
+Back	Atrás
+Files in {place}	Archivos en {place}
+Camera	Cámara
+Microphone	Micrófono
+Location	Ubicación
+in use	en uso
+Last 30 days; red means in use now.	Últimos 30 días; rojo significa en uso ahora.
+No program used them in the last 30 days.	Ningún programa los usó en los últimos 30 días.
+none	ninguno
+Device use, last 7 days	Uso de dispositivos, últimos 7 días
+Each dot is one use (one program within a few minutes counts once). Point at a dot for the program; click to open it.	Cada punto es un uso (un mismo programa en pocos minutos cuenta una vez). Pasa el puntero sobre un punto para ver el programa; haz clic para abrirlo.
+in use since {0}	en uso desde {0}
+started {0}	inicio: {0}
+{0}× · {1} programs	{0} veces · {1} programas
+Flare is off; nothing is recorded.	Bengala desactivada; no se registra nada.
+Flare is off; the service paused recording.	Bengala desactivada; el servicio pausó el registro.
+Flare is off, but the service still records (not confirmed).	Bengala desactivada, pero el servicio sigue registrando (sin confirmar).
+Flare is off: PrismGuard stays in the tray and records nothing.	Bengala desactivada: PrismGuard sigue en el área de notificación y no registra nada.
+now starts with Windows	ahora se inicia con Windows
+watches the keyboard	vigila el teclado
+no records	sin registros
+container	contenedor
+always	siempre protegido
+mask	máscara
+Records programs' use of the clipboard, network, camera, microphone, location and protected folders, and what starts with Windows	Registra el uso que hacen los programas del Portapapeles, la red, la cámara, el micrófono, la ubicación y las carpetas protegidas, y qué se inicia con Windows
+Recording	Registrando
+Off	Desactivado
+Nothing recorded in the last 7 days	Nada registrado en los últimos 7 días
+None (or not read yet)	Ninguno (o aún no se ha leído)
+No program used them in the last 30 days	Ningún programa los usó en los últimos 30 días
+None yet. Flare records files only in these folders; Net keeps them closed	Nada todavía. Bengala solo registra archivos en estas carpetas; Barrera las mantiene cerradas
+service off: files not recorded	servicio detenido: no se registran archivos
+Flare's records	Registros de Bengala
+Add a program	Agregar un programa
+Windows' own programs, and programs that ended before being identified (only a process number).	Programas propios de Windows y programas que terminaron antes de identificarse (solo un número de proceso).
+Programs recorded in the last 7 days, latest first. Open one to see what it did or to protect it.	Programas registrados en los últimos 7 días, los más recientes primero. Abre uno para ver qué hizo o para protegerlo.
+Nothing recorded in the last 7 days.	Nada registrado en los últimos 7 días.
+Windows' own, and those that ended before being identified	Propios de Windows y los que terminaron antes de identificarse
+Click a tile for all records of its kind	Haz clic en un recuadro para ver todos los registros de ese tipo
+Nothing recorded in the last 7 days. While Flare is on, this page shows what programs do.	Nada registrado en los últimos 7 días. Con Bengala activada, esta página muestra lo que hacen los programas.
+Where programs went online	Adónde se conectaron los programas
+Whose files programs used	Qué archivos usaron los programas
+Most active programs	Programas más activos
+sites	sitios
+No program went online today	Ningún programa se ha conectado hoy
+times	veces
+Flare service not running: files aren't recorded	El servicio de Bengala no se está ejecutando: no se registran archivos
+No program touched files in your protected folders today	Hoy ningún programa tocó archivos de tus carpetas protegidas
+No program read the clipboard today	Ningún programa ha leído el Portapapeles hoy
+No camera, microphone or location today	Hoy no se usó la cámara, el micrófono ni la ubicación
+programs	programas
+Start with Windows; none new today	Se inician con Windows; ninguno nuevo hoy
+7 days ago	Hace 7 días
+today	hoy
+nothing	nada
+Live	En vivo
+Last hour	Última hora
+No records	Sin registros
+60 min ago	Hace 60 min
+now	ahora
+Wider waves and bigger dots mean more.	Ondas más anchas y puntos más grandes significan más.
+All	Todo
+7 days	7 días
+Nothing recorded today.	Nada registrado hoy.
+Click a row for its records. Numbers are record counts.	Haz clic en una fila para ver sus registros. Los números son cantidades de registros.
+records · 7 days	registros · 7 días
+records · today	registros · hoy
+Each program's share	Proporción por programa
+No program went online yet.	Ningún programa se ha conectado todavía.
+Last 7 days: the 5 programs online most and their top sites. One domain counts as one site.	Últimos 7 días: los 5 programas que más se conectaron y sus sitios principales. Un dominio cuenta como un sitio.
+Today: the 5 programs online most and their top sites. One domain counts as one site.	Hoy: los 5 programas que más se conectaron y sus sitios principales. Un dominio cuenta como un sitio.
+No program used files in the protected folders in the last 7 days.	Ningún programa usó archivos de las carpetas protegidas en los últimos 7 días.
+Last 7 days: which programs opened, changed or deleted files in the protected folders.	Últimos 7 días: qué programas abrieron, modificaron o eliminaron archivos de las carpetas protegidas.
+Today: which programs opened, changed or deleted files in the protected folders.	Hoy: qué programas abrieron, modificaron o eliminaron archivos de las carpetas protegidas.
+Which sites each program reached. Addresses of one site count as one.	Qué sitios alcanzó cada programa. Las direcciones de un mismo sitio cuentan como una.
+Times online each hour, last 7 days	Conexiones por hora, últimos 7 días
+None yet.	Nada todavía.
+Programs online most	Programas que más se conectan
+Which program read the clipboard, and where the content came from.	Qué programa leyó el Portapapeles y de dónde vino el contenido.
+Clipboard reads each day	Lecturas del Portapapeles por día
+Copied from → read by (7 days)	Copiado de → leído por (7 días)
+No program read the clipboard in the last 7 days.	Ningún programa leyó el Portapapeles en los últimos 7 días.
+copied from itself	copiado de sí mismo
+Files	Archivos
+Devices	Dispositivos
+Start-up	Inicio
+clipboard {0}×	Portapapeles {0} veces
+{0} server names	{0} nombres de servidor
+devices {dev}×	dispositivos {dev} veces
+{places} protected folders, more than {n} files	{places} carpetas protegidas, más de {n} archivos
+{places} protected folders, {n} files	{places} carpetas protegidas, {n} archivos
+{places} protected folders, {n} files, {older}× (older records)	{places} carpetas protegidas, {n} archivos, {older} veces (registros antiguos)
+{0} servers	{0} servidores
+stopped {blocked}×	bloqueado {blocked} veces
+{0} programs in the last 7 days, latest: {1}	{0} programas en los últimos 7 días; el más reciente: {1}
+{0}, {off} switched off	{0}, {off} desactivados
+{0} programs	{0} programas
+{n} is using the camera	{n} está usando la cámara
+{n} is using the microphone	{n} está usando el micrófono
+{n} is using location	{n} está usando la ubicación
+{0} in the last 30 days, latest: {1}	{0} en los últimos 30 días; el último: {1}
+{n}: {en_names} · Flare records files only in these folders	{n}: {en_names} · Bengala solo registra archivos en estas carpetas
+Programs ({0})	Programas ({0})
+Programs that start by themselves ({0})	Programas que se inician solos ({0})
+{0} programs, {1} times online	{0} programas, {1} conexiones
+{0} programs touched files in your protected folders	{0} programas tocaron archivos de tus carpetas protegidas
+{base} (not counted: {who} using own chat records, {0}×)	{base} (sin contar: {who} usando su propio historial de chat, {0} veces)
+{0} programs read the clipboard	{0} programas leyeron el Portapapeles
+{0} programs used the camera, microphone, location or keyboard	{0} programas usaron la cámara, el micrófono, la ubicación o el teclado
+Start with Windows; {0} new today	Se inician con Windows; {0} nuevos hoy
+{dn}: {n} times	{dn}: {n} veces
+{kind}: {n} {unit}, {line}	{kind}: {n} {unit}, {line}
+{0} records · point at the chart for each minute	{0} registros · pasa el puntero sobre el gráfico para ver cada minuto
+{what}: nothing recorded today.	{what}: nada registrado hoy.
+{what}: nothing recorded in the last 7 days.	{what}: nada registrado en los últimos 7 días.
+{list}; {0} sites	{list}; {0} sitios
+{n} other programs	otros {n} programas
+{n} other sites	otros {n} sitios
+{n} other places	otras {n} carpetas
+Sites reached most (7 days, {0} in all)	Sitios más visitados (7 días, {0} en total)
+{0} sites, {1} times online	{0} sitios, {1} conexiones
+{0} times · last {1}	{0} veces · última: {1}
+Allow	Permitir
+If Windows says you have no access while you choose a file, click Cancel, not Continue.	Si Windows dice que no tienes acceso al elegir un archivo, haz clic en Cancelar, no en Continuar.
+Allowed without asking	Permitidas sin preguntar
+read and write	lectura y escritura
+read only	solo lectura
+closed	cerrada
+No records of this program.	No hay registros de este programa.
+Container	Contenedor
+In its container it can use only these folders.	En su contenedor solo puede usar estas carpetas.
+Add a folder	Agregar una carpeta
+Remove	Quitar
+Refused folders	Carpetas bloqueadas
+Closed to programs in a container unless one of them, or a folder inside, is allowed here on its own	Cerradas para los programas en un contenedor, salvo que una de ellas, o una carpeta interior, se permita aquí por separado
+Shared folders only an administrator can open	Carpetas comunes que solo un administrador puede permitir
+Folders all users of this computer share. Once opened, protected programs can read them, not change them.	Carpetas que comparten todos los usuarios de este equipo. Una vez permitidas, los programas protegidos pueden leerlas, no cambiarlas.
+Open (read only) 🛡	Permitir (solo lectura) 🛡
+Opened: protected programs can read these folders from their next start.	Permitidas: los programas protegidos podrán leer estas carpetas desde su próximo inicio.
+Not opened	No se permitieron
+Opened by PrismGuard itself	Permitidas por el propio PrismGuard
+Its own data, opened by PrismGuard automatically.	Sus propios datos, permitidos automáticamente por PrismGuard.
+Take back	Retirar
+{name} keeps its chats in its own settings folder {0}, allowed automatically.	{name} guarda sus chats en su propia carpeta de configuración {0}, permitida automáticamente.
+{name} may use its chat history folder {0}.	{name} puede usar su carpeta de historial de chat {0}.
+{name}'s chat history is in {0}, not allowed yet: in its container it sees no chats.	El historial de chat de {name} está en {0}, aún no permitido: en su contenedor no ve ningún chat.
+Picking or saving a file in {name}	Elegir o guardar un archivo en {name}
+In {name}'s Open and Save windows, too, only the folders above can be used.	También en las ventanas Abrir y Guardar de {name} solo se pueden usar las carpetas de arriba.
+The closed one holds {name}'s downloaded updates. To update, install it from its website.	La carpeta cerrada contiene las actualizaciones que descargó {name}. Para actualizar, instálalo desde su sitio web.
+{name} finds its settings and sign-in in its container.	{name} encuentra su configuración e inicio de sesión en su contenedor.
+{name} is set up for its container.	{name} está preparado para su contenedor.
+{name} isn't in a container: these folders apply only once it is.	{name} no está en un contenedor: estas carpetas solo se aplican cuando lo esté.
+Allowed folders ({0})	Carpetas permitidas ({0})
+refused {n}×	rechazado {n} veces
+{0} wanted to read it	Lectura solicitada por {0}
+No protected folders yet	Aún no hay carpetas protegidas
+Manage	Administrar
+No records in the last 7 days.	No hay registros en los últimos 7 días.
+No records in the chosen time.	No hay registros en el periodo elegido.
+Nothing found.	No se encontró nada.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	{today} hoy, {total_n} en los últimos 7 días: {progs} programas abrieron, cambiaron o eliminaron archivos de tus carpetas protegidas.
+{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	{today} hoy, {total_n} en los últimos 7 días: {progs} programas leyeron el portapapeles.
+Your protected folders: {places}	Tus carpetas protegidas: {places}
+first time	primera vez
+What programs did for the first time today, such as reading the clipboard, using the camera or touching a folder.	Lo que los programas hicieron por primera vez hoy, como leer el Portapapeles, usar la cámara o tocar una carpeta.
+Today's records, newest first.	Registros de hoy, los más recientes primero.
+Windows' own programs, and programs that ended before being identified.	Programas propios de Windows y programas que terminaron antes de identificarse.
+Nothing.	Nada.
+{0} earlier lines not shown; use the search box.	No se muestran {0} líneas anteriores; usa el cuadro de búsqueda.
+Stand-in user folders: its Documents, Desktop, Downloads, Pictures and settings location are stand-ins	Carpetas de usuario sustitutas: sus Documentos, Escritorio, Descargas, Imágenes y ubicación de configuración son sustitutos
+Replace inside the program (more thorough, risky): made-up device ids; stand-ins even for full paths	Reemplazar dentro del programa (más completo, arriesgado): identificadores de dispositivo ficticios; sustitutos incluso con rutas completas
+It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	Ve identificadores de equipo ficticios. Algunos programas no se inician así o piden volver a iniciar sesión; el antivirus puede avisar.
+It sees only its own windows (may break drag and drop and tray icons)	Solo ve sus propias ventanas (puede afectar a arrastrar y colocar y a los iconos del área de notificación)
+Open the stand-in folder (it sees what you put there)	Abrir la carpeta sustituta (ve lo que pongas ahí)
+Off unless turned on; works when started from PrismGuard.	Desactivada por defecto; funciona al iniciar desde PrismGuard.
+Shows programs stand-in folders and made-up computer IDs	Muestra a los programas carpetas sustitutas e identificadores de equipo ficticios
+On	Activado
+Mask is off: programs start without it.	Máscara desactivada: los programas se inician sin ella.
+None yet. Click "Add a program".	Nada todavía. Haz clic en "Agregar un programa".
+stand-in folders	carpetas sustitutas
+replaced inside	reemplazo interno
+no other windows	sin otras ventanas
+The mask works only when started from PrismGuard. To really keep folders closed, use the container.	La Máscara solo funciona al iniciar desde PrismGuard. Para cerrar de verdad las carpetas, usa el contenedor.
+Mask is off: these settings apply only once it is on.	Máscara desactivada: esta configuración solo se aplica cuando se active.
+{ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	{ac} está junto a este programa: el software antitrampas considera trampa el reemplazo dentro de un programa y puede bloquear la cuenta.
+Programs wearing the mask ({0})	Programas con máscara ({0})
+Net is off: cut-offs are paused; the list is kept. Always-protected programs stay protected.	Barrera desactivada: las desconexiones están en pausa; la lista se conserva. Los programas siempre protegidos siguen protegidos.
+Net is off, but cut-offs still apply	Barrera desactivada, pero las desconexiones siguen activas
+Net is on.	Barrera activada.
+Net is on, but the service didn't answer.	Barrera activada, pero el servicio no respondió.
+Puts programs in a container with only the folders you allow; can also keep them always protected or offline	Pone programas en un contenedor con solo las carpetas que permitas; también puede mantenerlos siempre protegidos o sin red
+Net is off: protected programs start as usual, not in a container.	Barrera desactivada: los programas protegidos se inician como siempre, sin contenedor.
+Net is off: cut-offs and always-protected are paused.	Barrera desactivada: las desconexiones y "Siempre protegido" están en pausa.
+Protected programs	Programas protegidos
+chats not allowed	chats no permitidos
+Always	Siempre
+Update 🛡	Actualizar 🛡
+Updated: always-protected programs now start with the new version.	Actualizado: los programas siempre protegidos ahora se inician con la nueva versión.
+Not updated	No actualizado
+The PrismGuardRun that always-protected programs start through doesn't match this version.	El PrismGuardRun con el que se inician los programas siempre protegidos no coincide con esta versión.
+"Always protected" works however it is started	"Siempre protegido" funciona se inicie como se inicie
+allowed online for this run	conexión permitida en esta ejecución
+refused by Windows	rechazado por Windows
+Allow online 🛡	Permitir conexión 🛡
+It may use the network again.	Puede volver a usar la red.
+Nothing changed: not confirmed, or the service didn't take it.	Sin cambios: no se confirmó o el servicio no lo aceptó.
+Cut off the network everywhere	Desconectar de la red en todo el sistema
+However it is started, it can't reach the network. Needs the Flare service.	Se inicie como se inicie, no puede conectarse a la red. Requiere el servicio de Bengala.
+In a container	En un contenedor
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	Iniciado desde PrismGuard, solo puede usar las carpetas que permitas, y se le puede impedir el acceso a la red y al Portapapeles.
+Always protected	Siempre protegido
+However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	Se inicie como se inicie, pasa primero por PrismGuard. Funciona incluso con PrismGuard cerrado.
+What it can't cover	Lo que no puede cubrir
+A copied or renamed program isn't recognised.	No se reconoce un programa copiado o renombrado.
+Before deleting PrismGuard	Antes de eliminar PrismGuard
+Uninstall PrismGuard in Windows Settings to remove all of it	Desinstala PrismGuard en Configuración de Windows para quitarlo todo
+First click "Remove all" here	Primero haz clic aquí en "Quitar todo"
+Offline however they are started. Letting one back online needs an administrator.	Sin red, se inicien como se inicien. Volver a conectar uno requiere un administrador.
+None. Turn on "Cut off the network everywhere" on a program's page.	Ninguno. Activa "Desconectar de la red en todo el sistema" en la página de un programa.
+Allow all online 🛡	Permitir conexión a todos 🛡
+All may use the network again.	Todos pueden volver a usar la red.
+Other folders	Otras carpetas
+Going online	Conexión a la red
+Starts without protection	Inicios sin protección
+Picture: the chosen time	Gráfico: periodo elegido
+Picture: last 7 days	Gráfico: últimos 7 días
+In the chosen time	En el periodo elegido
+In the last 24 hours	En las últimas 24 horas
+Nothing was stopped in the chosen time.	No se bloqueó nada en el periodo elegido.
+Nothing stopped in the last 7 days.	Nada bloqueado en los últimos 7 días.
+Stops show here once a program is in a container or always protected.	Los bloqueos aparecen aquí cuando un programa está en un contenedor o siempre protegido.
+Each program's share of the stops	Proporción de bloqueos por programa
+Left: programs stopped. Right: what they wanted. Thicker means more often.	Izquierda: programas bloqueados. Derecha: lo que querían. Cuanto más grueso, más frecuente.
+Stopped	Bloqueados
+Every stop. If a program doesn't work because of one, allow it that folder on its page.	Cada bloqueo. Si un programa no funciona por uno de ellos, permítele esa carpeta en su página.
+Nothing was stopped in the last 7 days.	No se bloqueó nada en los últimos 7 días.
+None in the last 7 days	Ninguno en los últimos 7 días
+{said} To protect it however it starts, turn on "Always protected".	{said} Para protegerlo se inicie como se inicie, activa "Siempre protegido".
+Protected programs ({0})	Programas protegidos ({0})
+{0} · its always-protected entry is gone from Windows; turn the switch on to set it again	{0} · su entrada de siempre protegido ya no está en Windows; activa el interruptor para configurarla de nuevo
+Other accounts on this computer cut off {0} more program(s) (not shown which).	Otras cuentas de este equipo desconectaron de la red {0} programa(s) más (no se muestra cuáles).
+{0} in 7 days	{0} en 7 días
+{lrest} other programs	otros {lrest} programas
+{rrest} other things	otras {rrest} cosas
+{n}×	{n} veces
+Allow {0}	Permitir {0}
+{0}× in 7 days	{0} veces en 7 días
+All {0}	Ver todos ({0})
+{n} in the last 7 days	{n} en los últimos 7 días
+things	acciones
+seen in the last 24 hours	vistas en las últimas 24 horas
+stopped in the last 24 hours	bloqueado en las últimas 24 horas
+started masked in the last 24 hours	iniciado con máscara en las últimas 24 horas
+Each program's details	Detalles de cada programa
+Nothing recorded today yet.	Todavía no hay registros hoy.
+Today's timeline	Cronología de hoy
+Stop	Desactivar
+Start protected	Iniciar protegido
+Protected only when started here or from a protected shortcut	Solo protegido al iniciarse desde aquí o desde un acceso directo protegido
+Update	Actualizar
+Installing the new version; PrismGuard opens again by itself.	Instalando la nueva versión; PrismGuard se volverá a abrir solo.
+Try again	Reintentar
+The Flare service and always-protected need updating once.	El servicio de Bengala y "Siempre protegido" deben actualizarse una vez.
+PrismGuard was updated, but the Flare service is still old; update it once.	PrismGuard se actualizó, pero el servicio de Bengala sigue siendo antiguo; actualízalo una vez.
+Always-protected needs updating once.	"Siempre protegido" debe actualizarse una vez.
+Update the service 🛡	Actualizar el servicio 🛡
+Updating the service…	Actualizando el servicio…
+The Flare service was updated and restarted.	El servicio de Bengala se actualizó y se reinició.
+The service wasn't updated	No se actualizó el servicio
+Update the starter 🛡	Actualizar el iniciador 🛡
+The starter was updated.	Se actualizó el iniciador.
+Today {apps} programs looked up {names} server names.	Hoy {apps} programas consultaron {names} nombres de servidor.
+Today {apps} programs connected to {servers} servers.	Hoy {apps} programas se conectaron a {servers} servidores.
+All {0} first times	Ver las {0} primeras veces
+{0} lines	{0} líneas
+All {0} lines today	Ver las {0} líneas de hoy
+{0} lines today	{0} líneas hoy
+PrismGuard {0} is out.	Ya está disponible PrismGuard {0}.
+Downloading the new version… {p}%	Descargando la nueva versión… {p} %
+The update didn't work: {w}	La actualización no funcionó: {w}
+recorded by the Flare service	registrada por el servicio de Bengala
+This folder couldn't be added	No se pudo agregar esta carpeta
+untouched in the last 7 days	sin tocar en los últimos 7 días
+The Flare service is recording files opened, changed or deleted in these folders.	El servicio de Bengala registra los archivos abiertos, modificados o eliminados en estas carpetas.
+The Flare service isn't installed: files in these folders aren't recorded (Net still keeps them closed).	El servicio de Bengala no está instalado: no se registran los archivos de estas carpetas (Barrera las sigue manteniendo cerradas).
+The Flare service is installed but not running: files in these folders aren't recorded now.	El servicio de Bengala está instalado pero detenido: ahora no se registran los archivos de estas carpetas.
+What these folders do	Para qué sirven estas carpetas
+Flare: records who touched files in these folders.	Bengala: registra quién tocó archivos de estas carpetas.
+Net: programs in a container can't touch these folders.	Barrera: los programas en un contenedor no pueden tocar estas carpetas.
+Add the usual folders	Agregar las carpetas habituales
+None yet. Click "Add a folder" or "Add the usual folders".	Nada todavía. Haz clic en "Agregar una carpeta" o "Agregar las carpetas habituales".
+Stop recording 🛡	Dejar de registrar 🛡
+A folder inside can be allowed to one program on its own.	Una carpeta interior se puede permitir a un solo programa.
+This folder is no longer protected.	Esta carpeta ya no está protegida.
+Stop protecting	Dejar de proteger
+No program touched files here in the last 7 days.	Ningún programa tocó archivos de aquí en los últimos 7 días.
+Files here aren't recorded while the service isn't running.	Los archivos de aquí no se registran mientras el servicio no se ejecuta.
+Stopped (programs in a container)	Bloqueados (programas en un contenedor)
+None yet. Programs in a container can't touch these; Flare records files only in these	Nada todavía. Los programas en un contenedor no pueden tocarlas; Bengala solo registra archivos en ellas
+opened	abiertos
+changed	modificados
+deleted	eliminados
+Programs using it most	Programas que más lo usan
+{apps} programs touched {files} files	{apps} programas tocaron {files} archivos
+{refused} stopped	{refused} bloqueos
+Protected folders ({0})	Carpetas protegidas ({0})
+{0} · no longer protected, but the Flare service still records it	{0} · ya no está protegida, pero el servicio de Bengala aún la registra
+Programs that touched files here in the last 7 days ({0})	Programas que tocaron archivos de aquí en los últimos 7 días ({0})
+stopped {n}×	bloqueado {n} veces
+{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · cerradas para los programas en un contenedor; Bengala solo registra archivos en ellas
+Not counted: chat programs using their own chat records ({0}×); see each program's page.	Sin contar: programas de chat usando su propio historial ({0} veces); consulta la página de cada programa.
+Files here were used {0} times in the last 7 days	Los archivos de aquí se usaron {0} veces en los últimos 7 días
+read	leídos
+More files, not all kept by name.	Hay más archivos; no se guardaron todos los nombres.
+Last 7 days, most often first. Looked up doesn't mean connected.	Últimos 7 días, los más frecuentes primero. Consultar no significa conectarse.
+None (or not recorded).	Ninguno (o sin registrar).
+Recorded by the Flare service, last 7 days.	Registrado por el servicio de Bengala, últimos 7 días.
+What was refused in the last 7 days. Allow it here if the program needs it.	Lo rechazado en los últimos 7 días. Permítelo aquí si el programa lo necesita.
+Start with the mask	Iniciar con la máscara
+Show its window	Mostrar su ventana
+End it? Click again	¿Finalizarlo? Haz clic otra vez
+End it	Finalizarlo
+Closes it at once; unsaved work is lost.	Lo cierra al instante; se pierde lo no guardado.
+Closing its window may leave it running (e.g. in the notification area): "Show its window" brings it back.	Al cerrar su ventana puede seguir ejecutándose (p. ej., en el área de notificación): "Mostrar su ventana" la recupera.
+Desktop shortcut	Acceso directo en el escritorio
+Made-up data: no shortcut was made.	Datos de ejemplo: no se creó ningún acceso directo.
+What it did (last 7 days)	Lo que hizo (últimos 7 días)
+Clipboard: not read	Portapapeles: no leído
+Network: no server names looked up (or not recorded)	Red: no consultó nombres de servidor (o no se registró)
+Devices: no camera, microphone or location use	Dispositivos: no usó cámara, micrófono ni ubicación
+Its program file is unknown (it had ended), so it can't be protected.	Se desconoce su archivo de programa (ya había terminado), así que no se puede proteger.
+Protection	Protección
+Cut off the network everywhere: offline however it is started	Desconectar de la red en todo el sistema: sin red se inicie como se inicie
+Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Sin cambios: no se confirmó o el servicio no lo aceptó. Sigue sin red.
+Needs the Flare service installed:	Requiere tener instalado el servicio de Bengala:
+Allowed online for this run: cut off again once its last copy ends.	Conexión permitida en esta ejecución: se vuelve a desconectar cuando termine su última copia.
+Allow online this time 🛡	Permitir conexión esta vez 🛡
+In a container: started from PrismGuard, it may only use the folders you allow	En un contenedor: iniciado desde PrismGuard, solo puede usar las carpetas que permitas
+Net is off: it starts as usual now, not in a container.	Barrera desactivada: ahora se inicia como siempre, sin contenedor.
+Always protected 🛡: however it is started, it goes through PrismGuard	Siempre protegido 🛡: se inicie como se inicie, pasa por PrismGuard
+In its container:	En su contenedor:
+May use the network	Puede usar la red
+May read the clipboard (needed to paste into it; copying out always works)	Puede leer el Portapapeles (necesario para pegar en él; copiar desde él siempre funciona)
+May use the microphone (for calls; while off, you're asked first)	Puede usar el micrófono (para llamadas; si está desactivado, primero se te pregunta)
+Show its tray icon (turn off if it won't start)	Mostrar su icono del área de notificación (desactívalo si no se inicia)
+None: only its own folders	Ninguna: solo sus propias carpetas
+None (applies only in a container)	Ninguna (solo se aplica en un contenedor)
+Off: it can be shown stand-in folders and made-up device ids	Desactivada: se le pueden mostrar carpetas sustitutas e identificadores de dispositivo ficticios
+How these protections differ	En qué se diferencian estas protecciones
+What cut-off, container and always-protected each do, and don't	Lo que hacen, y lo que no, la desconexión, el contenedor y Siempre protegido
+times · 7 days	veces · 7 días
+Each day	Por día
+Activity, last 7 days	Actividad, últimos 7 días
+Hours of activity	Horas de actividad
+Sites reached	Sitios visitados
+Protected folders it touched	Carpetas protegidas que tocó
+Sites and folders	Sitios y carpetas
+{w} {0}×	{w}: {0} veces
+{w} more than {n} files	más de {n} archivos {w}
+{w} {n} files	{n} archivos {w}
+{0}, last 7 days; paths start inside {place}.	{0}, últimos 7 días; las rutas empiezan dentro de {place}.
+Files {w} ({0})	Archivos {w} ({0})
+Older records have no file names: {0} times.	Los registros antiguos no tienen nombres de archivo: {0} veces.
+Server names looked up ({0})	Nombres de servidor consultados ({0})
+Servers connected to ({0})	Servidores conectados ({0})
+Made-up data: {name} is made up and wasn't started.	Datos de ejemplo: {name} es inventado y no se inició.
+{name} is already running protected; its window is in front now.	{name} ya se está ejecutando protegido; su ventana está ahora al frente.
+{name} is already running protected. Its window may be in the notification area at the bottom right: click its icon there.	{name} ya se está ejecutando protegido. Su ventana puede estar en el área de notificación, abajo a la derecha: haz clic en su icono.
+{name} is already running unprotected (maybe in the notification area at the bottom right). Quit it first, then start it protected.	{name} ya se está ejecutando sin protección (quizá en el área de notificación, abajo a la derecha). Ciérralo primero y luego inícialo protegido.
+Starting {name} protected; its window may take a few seconds.	Iniciando {name} protegido; su ventana puede tardar unos segundos.
+{name} couldn't be started: {e}	No se pudo iniciar {name}: {e}
+Running protected ({n} parts, about {mb} MB)	Ejecutándose protegido ({n} partes, unos {mb} MB)
+Made-up data: {name} is made up and has no window.	Datos de ejemplo: {name} es inventado y no tiene ventana.
+{name}'s window is in front now.	La ventana de {name} está ahora al frente.
+No window of {name} was found: it may still be starting, or have none.	No se encontró ninguna ventana de {name}: puede que aún se esté iniciando o que no tenga.
+Made-up data: {name} isn't real; nothing was closed.	Datos de ejemplo: {name} no es real; no se cerró nada.
+Closed {name} ({n} parts).	Se cerró {name} ({n} partes).
+Ended {n} of {name}'s processes; {0} couldn't be (they may have ended by themselves).	Se finalizaron {n} procesos de {name}; {0} no se pudieron finalizar (puede que hayan terminado solos).
+{0} of {name}'s processes couldn't be stopped.	No se pudieron detener {0} procesos de {name}.
+Put "{f}" on the desktop: double-click it to start {n7} protected.	Se puso "{f}" en el escritorio: haz doble clic en él para iniciar {n7} protegido.
+{n} has a new version {got} (now {have}) that can't install while protected: install it from its website.	{n} tiene una versión nueva {got} (ahora {have}) que no se puede instalar mientras está protegido: instálala desde su sitio web.
+Clipboard: read {0} times, content from {1}	Portapapeles: leído {0} veces, contenido de {1}
+Network: looked up {d} server names	Red: consultó {d} nombres de servidor
+Network: looked up {d} server names, connected to {s} servers	Red: consultó {d} nombres de servidor, se conectó a {s} servidores
+Devices: {0}	Dispositivos: {0}
+Starts with Windows: {0}	Se inicia con Windows: {0}
+Its own chats: used {0} times (Documents\\{folders}, counted separately)	Sus propios chats: usados {0} veces (Documentos\\{folders}, contados aparte)
+Keyboard: watched every key pressed (started {0} times; Windows doesn't show what it kept)	Teclado: vigiló todas las teclas pulsadas (empezó {0} veces; Windows no muestra qué guardó)
+Most: {0}	Más frecuente: {0}
+Files in {p}	Archivos en {p}
+{nc} may use the network again.	{nc} puede volver a usar la red.
+Windows refused it (error {code}; the program file may be gone).	Windows lo rechazó (error {code}; puede que el archivo del programa ya no exista).
+{no} may go online this time; cut off again once all its copies end.	{no} puede conectarse esta vez; se vuelve a desconectar cuando terminen todas sus copias.
+{ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	{ac} está junto a este programa: el software antitrampas puede considerar trampa la ejecución en un contenedor y bloquear la cuenta.
+{list} (applies only in a container)	{list} (solo se aplica en un contenedor)
+{n} times (7 days)	{n} veces (7 días)
+Active only at a few hours, most around {peak}:00.	Activo solo a unas pocas horas, sobre todo hacia las {peak}:00.
+Most active around {peak}:00; idle in {quiet} hours.	Más activo hacia las {peak}:00; sin actividad en {quiet} horas del día.
+Sites reached most ({0} in all)	Sitios más visitados ({0} en total)
+Its own chats	Sus propios chats
+Every key	Todas las teclas
+Starts with Windows	Se inicia con Windows
+Where its records went (last 7 days)	Adónde llevan sus registros (últimos 7 días)
+Click an item on the right for those records.	Haz clic en un elemento de la derecha para ver esos registros.
+No records in the last 7 days	Sin registros en los últimos 7 días
+Listed by time; drag on the time line to choose a stretch	Ordenados por hora; arrastra sobre la línea de tiempo para elegir un periodo
+{more} other sites	otros {more} sitios
+{more} other places	otras {more} carpetas
+Every record of {name} in the last 7 days, latest first.	Todos los registros de {name} de los últimos 7 días, los más recientes primero.
+Stopped {0}	Bloqueados {0}
+None yet	Nada todavía
+always protected	siempre protegido
+in a container	en un contenedor
+not in a container (allowed folders kept)	sin contenedor (se conservan las carpetas permitidas)
+wears the mask	lleva máscara
+Undo 🛡	Deshacer 🛡
+Undo	Deshacer
+Undo returns a program to the default: no container, no mask, not always protected.	Deshacer devuelve un programa a lo predeterminado: sin contenedor, sin máscara, sin Siempre protegido.
+Made-up data: the programs and records below are invented.	Datos de ejemplo: los programas y registros de abajo son inventados.
+Start	Iniciar
+PrismGuard isn't running in the tray: nothing is recorded.	PrismGuard no se está ejecutando en el área de notificación: no se registra nada.
+Flare is off: nothing is recorded.	Bengala desactivada: no se registra nada.
+Sites aren't recorded: install the Flare service below.	No se registran los sitios: instala abajo el servicio de Bengala.
+No protected folders yet: the service records no files.	Todavía no hay carpetas protegidas: el servicio no registra archivos.
+Add protected folders	Agregar carpetas protegidas
+Can't reach the service	No se puede conectar con el servicio
+Installed · paused	Instalado · en pausa
+Installed · running	Instalado · en ejecución
+Not installed	No instalado
+Starting or stopping…	Iniciando o deteniendo…
+Installed · waiting for a reply…	Instalado · esperando respuesta…
+Installed · not running	Instalado · detenido
+Installed · state unknown	Instalado · estado desconocido
+Made-up data: the buttons don't change the service.	Datos de ejemplo: los botones no cambian el servicio.
+Install the service	Instalar el servicio
+Installing the service…	Instalando el servicio…
+The Flare service is installed and running.	El servicio de Bengala está instalado y en ejecución.
+The service wasn't installed	No se instaló el servicio
+Windows is starting or stopping the service…	Windows está iniciando o deteniendo el servicio…
+Resume recording	Reanudar el registro
+Recording resumed.	Registro reanudado.
+The service refused.	El servicio se negó.
+Pause recording	Pausar el registro
+Pausing…	Pausando…
+The Flare service paused recording.	El servicio de Bengala pausó el registro.
+Not paused	No se pausó
+Stop the service	Detener el servicio
+Stopping the service…	Deteniendo el servicio…
+The Flare service has stopped; click "Start the service" to resume.	El servicio de Bengala se detuvo; haz clic en "Iniciar el servicio" para reanudar.
+The service didn't stop	No se detuvo el servicio
+Start the service	Iniciar el servicio
+Starting the service…	Iniciando el servicio…
+The Flare service is running.	El servicio de Bengala está en ejecución.
+The service didn't start	No se inició el servicio
+Update the service	Actualizar el servicio
+Updating the service: confirm in the UAC window…	Actualizando el servicio: confirma en la ventana de UAC…
+Remove the service	Quitar el servicio
+Uninstalling the service…	Quitando el servicio…
+The Flare service was removed, along with its cut-offs.	Se quitó el servicio de Bengala, junto con sus desconexiones.
+The service wasn't removed	No se quitó el servicio
+Records who opens, changes or deletes files in protected folders, and which servers programs connect to.	Registra quién abre, modifica o elimina archivos en carpetas protegidas y a qué servidores se conectan los programas.
+Optional. Records which files in protected folders programs touch and which servers they reach; can also cut programs off the network.	Opcional. Registra qué archivos de carpetas protegidas tocan los programas y a qué servidores llegan; también puede desconectar programas de la red.
+Installed but not running: files and network aren't recorded.	Instalado pero detenido: no se registran archivos ni red.
+Details	Detalles
+update available	actualización disponible
+The Flare service	El servicio de Bengala
+Status	Estado
+The service in Program Files doesn't match this version: click "Update the service".	El servicio en Program Files no coincide con esta versión: haz clic en "Actualizar el servicio".
+Optional. Records which files in protected folders programs touch, which servers they reach, whether one listens to the keyboard; can also cut programs off the network.	Opcional. Registra qué archivos de carpetas protegidas tocan los programas, a qué servidores llegan y si alguno escucha el teclado; también puede desconectar programas de la red.
+Runs in the background from start-up, before you sign in.	Se ejecuta en segundo plano desde el arranque, antes de iniciar sesión.
+What PrismGuard keeps outside its folder	Lo que PrismGuard guarda fuera de su carpeta
+PrismGuard was installed with its installer: uninstalling it in Windows Settings → Apps → Installed apps also removes what is listed below (UAC confirmation needed).	PrismGuard se instaló con su instalador: al desinstalarlo en Configuración de Windows → Aplicaciones → Aplicaciones instaladas también se quita lo que aparece abajo (requiere confirmación de UAC).
+What the features you turned on left in Windows. Remove it all in one go.	Lo que dejaron en Windows las funciones que activaste. Quítalo todo de una vez.
+1 always-protected program	1 programa siempre protegido
+the Flare service	el servicio de Bengala
+Now: nothing that needs an administrator to remove.	Ahora: nada que requiera un administrador para quitarse.
+Remove all of it 🛡	Quitar todo 🛡
+All removed.	Se quitó todo.
+All removed; PrismGuard's folder can now be deleted.	Se quitó todo; ya se puede eliminar la carpeta de PrismGuard.
+Not everything was removed	No se quitó todo
+Language	Idioma
+In the tray · Flare is on, recording	En el área de notificación · Bengala activada, registrando
+In the tray · Flare is off, not recording	En el área de notificación · Bengala desactivada, sin registrar
+Not running	No se está ejecutando
+None: only its own folder and its records folder	Nada: solo su propia carpeta y su carpeta de registros
+Encrypted on this computer; server names 7 days, the rest 30; can all be deleted	Cifrados en este equipo; nombres de servidor 7 días, el resto 30; se pueden eliminar todos
+Checking…	Comprobando…
+Installing the new version; PrismGuard opens again by itself	Instalando la nueva versión; PrismGuard se volverá a abrir solo
+Updates	Actualizaciones
+Check for updates	Buscar actualizaciones
+Check once a day by itself	Comprobar automáticamente una vez al día
+Closing the window leaves PrismGuard recording in the tray.	Al cerrar la ventana, PrismGuard sigue registrando en el área de notificación.
+PrismGuard isn't running in the tray	PrismGuard no se está ejecutando en el área de notificación
+Quit PrismGuard	Salir de PrismGuard
+Start when you sign in to Windows (only for you)	Abrir al iniciar sesión en Windows (solo para ti)
+Couldn't change starting with Windows.	No se pudo cambiar el inicio con Windows.
+Put PrismGuard in the Start menu	Poner PrismGuard en el menú Inicio
+Notify when a program first reads the clipboard, uses a device or starts with Windows	Notificar cuando un programa lea el Portapapeles, use un dispositivo o se inicie con Windows por primera vez
+Click again: delete every record; can't be undone	Haz clic otra vez: se eliminan todos los registros; no se puede deshacer
+Delete all records (settings and rules stay)	Eliminar todos los registros (se conservan la configuración y las reglas)
+Stored encrypted on this computer; server names are kept 7 days, the rest 30 days; never uploaded.	Se guardan cifrados en este equipo; los nombres de servidor 7 días y el resto 30; nunca se suben.
+Open folder	Abrir carpeta
+Every record was deleted.	Se eliminaron todos los registros.
+Every record was deleted, including the Flare service's.	Se eliminaron todos los registros, incluidos los del servicio de Bengala.
+Your records were deleted; the Flare service's weren't (UAC wasn't confirmed).	Se eliminaron tus registros; los del servicio de Bengala no (no se confirmó UAC).
+Dark	Oscuro
+Light	Claro
+Acrylic	Acrílico
+Mica	Mica
+Opaque	Opaco
+Low	Baja
+Medium	Media
+High	Alta
+Look	Apariencia
+Colours	Colores
+Background	Fondo
+See-through	Transparencia
+Accent	Color de énfasis
+Can't open the records folder: {e}	No se puede abrir la carpeta de registros: {e}
+The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	La canalización \\\\.\\pipe\\PrismGuard no la creó el servicio de PrismGuard (creador: {o}); se omite.
+The Flare service missed {0} events; file and network records may be incomplete.	El servicio de Bengala perdió {0} eventos; los registros de archivos y red pueden estar incompletos.
+That isn't PrismGuard's service ({o}); ignored.	Ese no es el servicio de PrismGuard ({o}); se omite.
+{read} system events read · {lost} missed · {places} folders watched · recording paused	{read} eventos del sistema leídos · {lost} perdidos · {places} carpetas vigiladas · registro en pausa
+{read} system events read · {lost} missed · {places} folders watched	{read} eventos del sistema leídos · {lost} perdidos · {places} carpetas vigiladas
+{guarded} always-protected programs	{guarded} programas siempre protegidos
+{shared} shared folders opened to containers	{shared} carpetas comunes abiertas a los contenedores
+Now: {list}	Ahora: {list}
+Now: {0}	Ahora: {0}
+This is {mine}	Esta es la {mine}
+{mine} is the newest version	{mine} es la versión más reciente
+Version {0} is out	Ya está disponible la versión {0}
+The check didn't work: {w}	La comprobación no funcionó: {w}
+at sign-in	al iniciar sesión
+at start-up	al arrancar
+on a schedule or other condition	según una programación u otra condición
+at sign-in, at start-up	al iniciar sesión, al arrancar
+at sign-in, on a schedule or other condition	al iniciar sesión, según una programación u otra condición
+at start-up, on a schedule or other condition	al arrancar, según una programación u otra condición
+at sign-in, at start-up, on a schedule or other condition	al iniciar sesión, al arrancar, según una programación u otra condición
+Waiting for you to confirm…	Esperando tu confirmación…
+Starts 🛡	Se inicia 🛡
+Starts	Se inicia
+Off 🛡	Desactivado 🛡
+This entry applies to every user: an administrator must confirm in the UAC window.	Esta entrada se aplica a todos los usuarios: un administrador debe confirmar en la ventana de UAC.
+Nothing changed: not confirmed.	Sin cambios: no se confirmó.
+Starts when you sign in	Arranca al iniciar sesión
+Run when you sign in	Se ejecutan al iniciar sesión
+Run when you sign in. Those for you alone switch off at once; those for all users need an administrator.	Se ejecutan al iniciar sesión. Los que son solo para ti se desactivan al instante; los de todos los usuarios requieren un administrador.
+Startup folders	Carpetas de Inicio
+Shortcuts in the Startup folders	Accesos directos en las carpetas de Inicio
+Shortcuts that run when you sign in.	Accesos directos que se ejecutan al iniciar sesión.
+Scheduled tasks	Tareas programadas
+Run at sign-in, on a schedule or on other conditions	Se ejecutan al iniciar sesión, según una programación o con otras condiciones
+Run on a schedule or condition, mostly updaters.	Se ejecutan según una programación o condición; casi siempre son actualizadores.
+Services	Servicios
+Run in the background from start-up, without sign-in	Se ejecutan en segundo plano desde el arranque, sin iniciar sesión
+Run in the background from start-up. Switched off, programs that need one can still start it.	Se ejecutan en segundo plano desde el arranque. Si desactivas uno, los programas que lo necesiten aún pueden iniciarlo.
+Switching one off only makes Windows skip it: nothing is deleted, and it can be switched back on.	Desactivar uno solo hace que Windows lo omita: no se elimina nada y se puede volver a activar.
+None.	Ninguno.
+{name} will start by itself again.	{name} volverá a iniciarse solo.
+{name} no longer starts by itself (the entry stays and can be turned back on).	{name} ya no se inicia solo (la entrada se conserva y se puede volver a activar).
+Not changed: {e}	Sin cambios: {e}
+Not changed: {w}	Sin cambios: {w}
+{short} · none	{short} · ninguno
+{short} · {off} switched off	{short} · {off} desactivados
+Open-source programs that report nothing	Programas de código abierto que no envían nada
+Flare doesn't watch it	Bengala no lo vigila
+Flare doesn't record these programs.	Bengala no registra estos programas.
+Open source	Código abierto
+That isn't a folder.	Eso no es una carpeta.
+That isn't a program (.exe) or a shortcut to one.	Eso no es un programa (.exe) ni un acceso directo a uno.
+Choose a folder	Elige una carpeta
+Choose a program	Elige un programa
+Start menu	Menú Inicio
+Running	En ejecución
+Browse folders	Examinar carpetas
+Nothing found. Try other words, look in Browse folders, or drag the program here.	No se encontró nada. Prueba otras palabras, busca en Examinar carpetas o arrastra el programa aquí.
+No programs in the Start menu.	No hay programas en el menú Inicio.
+No running programs.	No hay programas en ejecución.
+Up one level	Subir un nivel
+Nothing found in this folder.	No se encontró nada en esta carpeta.
+Or drag a folder here.	O arrastra una carpeta aquí.
+Or drag a program or its shortcut here.	O arrastra aquí un programa o su acceso directo.
+Choose this folder	Elegir esta carpeta
+Cancel	Cancelar
+{found} found	{found} encontrados
+the service refused	el servicio se negó
+the service isn't running	el servicio no se está ejecutando
+exit code {code}	código de salida {code}
+Not PrismGuard's service ({o})	No es el servicio de PrismGuard ({o})
+couldn't reach the service (error {code})	no se pudo conectar con el servicio (error {code})
+Starts under PrismGuard protection	Se inicia con la protección de PrismGuard
+Documents	Documentos
+Desktop	Escritorio
+Pictures	Imágenes
+Downloads	Descargas
+Videos	Videos
+.ssh keys	Claves .ssh
+Chrome profile	Perfil de Chrome
+Edge profile	Perfil de Edge
+Firefox profile	Perfil de Firefox
+{name} (PrismGuard protected)	{name} (protegido por PrismGuard)
+1 hour	1 hora
+24 hours	24 horas
+Drag across the bars to choose a stretch of time; click for one hour	Arrastra sobre las barras para elegir un periodo; haz clic para una hora
+Last 7 days · {0}	Últimos 7 días · {0}
+Show {next} more ({left} left)	Mostrar {next} más (quedan {left})
+Yesterday	Ayer
+Sun	dom
+Mon	lun
+Tue	mar
+Wed	mié
+Thu	jue
+Fri	vie
+Sat	sáb
+Records each day, last 7 days: {list}	Registros por día, últimos 7 días: {list}
+Made-up data	Datos de ejemplo
+Flare off	Bengala desactivada
+Not recording	Sin registrar
+Clear search	Borrar búsqueda
+Marked 🛡: needs an administrator; Windows asks to confirm.	Marcado con 🛡: requiere un administrador; Windows pide confirmación.
+your user folder	tu carpeta de usuario
+Nothing on this page matches "{0}".	Nada en esta página coincide con "{0}".
+{head}: {body}	{head}: {body}
+Couldn't reach GitHub	No se pudo conectar con GitHub
+Nothing released yet	Aún no hay nada publicado
+Didn't work ({e})	No funcionó ({e})
+{name} (running protected) wants the microphone but isn't allowed it, so it gets only silence: in a call, nobody hears you.\n\nAllow it to use the microphone?	{name} (ejecutándose protegido) quiere el micrófono pero no tiene permiso, así que solo recibe silencio: en una llamada, nadie te oye.\n\n¿Permitir que use el micrófono?
+Allowed. {name} gets the microphone once it starts again.\n\nRestart it now? Unsaved work is lost. If you choose No, the change applies at its next protected start.	Permitido. {name} tendrá el micrófono cuando vuelva a iniciarse.\n\n¿Reiniciarlo ahora? Se perderá el trabajo no guardado. Si eliges No, el cambio se aplicará en su próximo inicio protegido.
+itself	sí mismo
+an unknown program	un programa desconocido
+PrismGuard can't open its records: {e}	PrismGuard no puede abrir sus registros: {e}
+PrismGuard: First time	PrismGuard: Primera vez
+{first}; 1 more program had a first time too: see PrismGuard	{first}; 1 programa más también tuvo una primera vez: consulta PrismGuard
+{first}; {more} more programs had a first time too: see PrismGuard	{first}; {more} programas más también tuvieron una primera vez: consulta PrismGuard
+PrismGuard: camera or microphone in use	PrismGuard: cámara o micrófono en uso
+PrismGuard: Flare off, not recording	PrismGuard: Bengala desactivada, sin registrar
+PrismGuard: recording	PrismGuard: registrando
+Open PrismGuard	Abrir PrismGuard
+Turn Flare on (start recording)	Activar Bengala (empezar a registrar)
+Turn Flare off (pause recording)	Desactivar Bengala (pausar el registro)
+the mask library couldn't replace the Windows functions it needs	la biblioteca de la máscara no pudo reemplazar las funciones de Windows que necesita
+PrismGuardRun <program.exe> [arguments]	PrismGuardRun <programa.exe> [argumentos]
+{exe} couldn't be started: {e}	No se pudo iniciar {exe}: {e}
+{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	No se inició {app}: no se pudo poner la máscara ({why}). Para iniciarlo, desactiva su máscara en PrismGuard.
+{app} was not started: it couldn't be started protected ({why}).	No se inició {app}: no se pudo iniciar protegido ({why}).
+error {code}	error {code}
+debug flag: {r}	marca de depuración: {r}
+Windows started {image} in its place	Windows inició {image} en su lugar
+it couldn't be limited to its own windows (error {code})	no se pudo limitar a sus propias ventanas (error {code})
+{exe} was not started: PrismGuard can't open its records ({e}).	No se inició {exe}: PrismGuard no puede abrir sus registros ({e}).
+{app} is already running protected; its icon may be in the tray.	{app} ya se está ejecutando protegido; su icono puede estar en el área de notificación.
+{app} is already running unprotected (maybe in the tray), so no second copy was started. To protect it, quit it first, then start it protected.	{app} ya se está ejecutando sin protección (quizá en el área de notificación), así que no se inició una segunda copia. Para protegerlo, ciérralo primero y luego inícialo protegido.
+{app} was not started: this computer can't make a container ({reason}). To start it normally, turn off its protection in PrismGuard first.	No se inició {app}: este equipo no puede crear un contenedor ({reason}). Para iniciarlo normalmente, desactiva primero su protección en PrismGuard.
+PrismGuard Setup	Instalación de PrismGuard
+This installer contains no PrismGuard files	Este instalador no contiene archivos de PrismGuard
+This is a development build. Download the installer from PrismGuard's Releases page.	Esta es una versión de desarrollo. Descarga el instalador desde la página Releases de PrismGuard.
+Close	Cerrar
+Install	Instalar
+Create a desktop shortcut	Crear un acceso directo en el escritorio
+PrismGuard is running	PrismGuard se está ejecutando
+It has to be closed before installing (tray icon and window). Settings, records and programs running protected are not affected.	Hay que cerrarlo antes de instalar (icono del área de notificación y ventana). La configuración, los registros y los programas que se ejecutan protegidos no se ven afectados.
+Close and continue	Cerrar y continuar
+PrismGuard couldn't be closed	No se pudo cerrar PrismGuard
+Right-click the PrismGuard icon in the tray at the bottom right of the taskbar, click "Quit PrismGuard", then click Retry.	Haz clic con el botón derecho en el icono de PrismGuard en el área de notificación (abajo a la derecha de la barra de tareas), haz clic en "Salir de PrismGuard" y luego en Reintentar.
+Retry	Reintentar
+Installation failed	Error en la instalación
+PrismGuard is in the Start menu and on the desktop. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard está en el menú Inicio y en el escritorio. Una vez abierto, se ejecuta en el área de notificación, abajo a la derecha de la barra de tareas.
+PrismGuard is in the Start menu. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard está en el menú Inicio. Una vez abierto, se ejecuta en el área de notificación, abajo a la derecha de la barra de tareas.
+PrismGuard is installed	PrismGuard está instalado
+Done	Listo
+Open PrismGuard now	Abrir PrismGuard ahora
+Uninstall PrismGuard	Desinstalar PrismGuard
+Uninstall PrismGuard?	¿Desinstalar PrismGuard?
+Uninstall	Desinstalar
+Also delete settings and records (can't be undone)	Eliminar también la configuración y los registros (no se puede deshacer)
+Nothing was removed. Click "Quit PrismGuard" in its tray menu, then uninstall again.	No se quitó nada. Haz clic en "Salir de PrismGuard" en su menú del área de notificación y vuelve a desinstalar.
+What PrismGuard put into Windows wasn't removed	No se quitó lo que PrismGuard puso en Windows
+Uninstall anyway	Desinstalar de todos modos
+Settings and records were deleted too.	También se eliminaron la configuración y los registros.
+PrismGuard was uninstalled	PrismGuard se desinstaló
+{name}: this file in the installer is damaged	{name}: este archivo del instalador está dañado
+{n} always-protected programs	{n} programas siempre protegidos
+Reinstall PrismGuard {VERSION}	Reinstalar PrismGuard {VERSION}
+Update PrismGuard from {v} to {VERSION}	Actualizar PrismGuard de {v} a {VERSION}
+Install PrismGuard {VERSION}	Instalar PrismGuard {VERSION}
+Installs to:\n{dir}\n\nFor you only; no administrator needed. To uninstall: Windows Settings → Apps → Installed apps.\n\nExisting settings and records are kept.	Se instalará en:\n{dir}\n\nSolo para ti; no requiere administrador. Para desinstalar: Configuración de Windows → Aplicaciones → Aplicaciones instaladas.\n\nSe conservan la configuración y los registros existentes.
+{e}\n\nSettings and records were not changed.	{e}\n\nNo se cambiaron la configuración ni los registros.
+Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n{dir}\n\nA running PrismGuard is closed first. Settings and records are in this folder; they are kept by default, and a new install uses them again:\n{records}	Se quitará PrismGuard de esta carpeta, junto con sus accesos directos del menú Inicio y del escritorio:\n{dir}\n\nSi PrismGuard se está ejecutando, se cerrará primero. La configuración y los registros están en esta carpeta; se conservan de forma predeterminada y una nueva instalación los volverá a usar:\n{records}
+What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Lo que PrismGuard puso en Windows también se quita (se te pedirá confirmación):\n{list}
+UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	No se confirmó UAC o no se pudo quitar.\n\nCancela para intentarlo más tarde. Si desinstalas de todos modos, los programas siempre protegidos seguirán iniciándose mediante el iniciador de Program Files\\PrismGuard y el servicio de Bengala seguirá instalado; para quitarlos más tarde, abre la versión portátil de PrismGuard y haz clic en "Quitar todo" en Configuración.
+Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	La configuración y los registros se quedan en esta carpeta para una nueva instalación; elimínala si no los necesitas:\n{records}
+ {n} times	 ({n} veces)
+files	archivos
+{a} and {b}	{a} y {b}
+{names} and other files	{names} y otros archivos
+more than {n} files ({names}, …)	más de {n} archivos ({names}, …)
+{n} files ({names}, …)	{n} archivos ({names}, …)
+opened {files} in {t}	abrió {files} en «{t}»
+open {files} in {t}	abrir {files} en «{t}»
+read {files} in {t}	leyó {files} en «{t}»
+read {files} from {t}	leer {files} de «{t}»
+changed {files} in {t}	modificó {files} en «{t}»
+change {files} in {t}	modificar {files} en «{t}»
+deleted {files} in {t}	eliminó {files} en «{t}»
+delete {files} in {t}	eliminar {files} en «{t}»
+read the clipboard (copied from {t})	leyó el Portapapeles (copiado de {t})
+read the clipboard	leer el Portapapeles
+went online	se conectó a la red
+go online	conectarse a la red
+connected to {t}	se conectó a {t}
+connect to {t}	conectarse a {t}
+started {t}	inició {t}
+start {t}	iniciar {t}
+is watching every key pressed	está vigilando todas las teclas pulsadas
+watch every key pressed	vigilar todas las teclas pulsadas
+used the camera	usó la cámara
+use the camera	usar la cámara
+used the microphone	usó el micrófono
+use the microphone	usar el micrófono
+asked for the location	obtuvo la ubicación
+get the location	obtener la ubicación
+looked up {t}	consultó el nombre de servidor {t}
+look up {t}	consultar el nombre de servidor {t}
+was set to start with Windows ({t})	se configuró para iniciarse con Windows ({t})
+start with Windows	iniciarse con Windows
+was started under protection (only allowed folders)	se inició con protección (solo carpetas permitidas)
+start	iniciarse
+was started wearing the mask (stand-ins and made-up data)	se inició con la Máscara (sustitutos y datos ficticios)
+{app} {did}{times}	{app} {did}{times}
+Stopped: {app} started without PrismGuard and was started again under protection{times}	Detenido: {app} se inició sin PrismGuard y se reinició con protección{times}
+Blocked: {app} tried to {want}{times}	Bloqueado: {app} intentó {want}{times}
+{app} {did}{times} and got made-up data	{app} {did}{times} y recibió datos ficticios
+Unidentified program (process {n})	Programa no identificado (proceso {n})
+At sign-in (you)	Al iniciar sesión (tú)
+At sign-in (all users)	Al iniciar sesión (todos los usuarios)
+System service	Servicio del sistema
+Scheduled task	Tarea programada
+unins0	unins0

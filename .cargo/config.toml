@@ -1,0 +1,6 @@
+# mxc-sdk release builds on Windows embed Microsoft's telemetry routing unless this
+# variable is set and empty. Cargo reads this file only
+# when it runs from inside the repository, so every crate that uses mxc-sdk also
+# checks the variable in its build script.
+[env]
+MXC_TELEMETRY_COMPONENT_PATH = { value = "", force = true }

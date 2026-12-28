@@ -1,0 +1,800 @@
+PrismGuard's own programs can't be always protected.	Для программ самого PrismGuard нельзя включить «Всегда под защитой».
+Click Yes in the window Windows shows.	Нажмите «Да» в окне Windows.
+not confirmed	нет подтверждения
+the entry isn't in Windows	этой записи нет в Windows
+It's always protected, so it always runs in a container.	Программа всегда под защитой, поэтому всегда работает в контейнере.
+Stopping records for this folder needs an administrator: confirm in the UAC window.	Чтобы остановить запись для этой папки, нужны права администратора: подтвердите в окне UAC.
+The Flare service no longer records this folder.	Служба Вспышки больше не записывает эту папку.
+Nothing changed; still recording.	Ничего не изменено; запись продолжается.
+{name} is now always protected: it runs under protection however it is started.	{name} теперь всегда под защитой: работает под защитой при любом способе запуска.
+{name} is no longer always protected.	Для {name} выключено «Всегда под защитой».
+{name} was not made always protected: {why}	Не удалось включить «Всегда под защитой» для {name}: {why}
+{name} is still always protected: {why}	Для {name} по-прежнему включено «Всегда под защитой»: {why}
+{not_done} (not confirmed)	{not_done} (нет подтверждения)
+{not_done} ({w})	{not_done} ({w})
+{name} is cut off: it can't reach the network however it is started.	{name}: доступ к сети закрыт при любом способе запуска.
+Not cut off: {e}	Не отключено от сети: {e}
+{name} is in a container and can use only the folders you allow.	{name} в контейнере и может использовать только разрешенные вами папки.
+{name} is in a container; it can go online and use Downloads and its chats.	{name} в контейнере; может выходить в интернет и использовать «Загрузки» и свои чаты.
+{name} is in a container; it can go online and use its chats.	{name} в контейнере; может выходить в интернет и использовать свои чаты.
+{name} is now in a container. It may use the network, its chat history ({en_list}) and Downloads. To paste into it, turn on "May read the clipboard".	{name} теперь в контейнере. Доступны сеть, история чатов ({en_list}) и «Загрузки». Чтобы вставлять в программу, включите «Может читать буфер обмена».
+{name} is now in a container. It may use the network and its chat history ({en_list}). To paste into it, turn on "May read the clipboard".	{name} теперь в контейнере. Доступны сеть и история чатов ({en_list}). Чтобы вставлять в программу, включите «Может читать буфер обмена».
+{name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Чатов {name} нет в «Документы\\{first}». Если вы их перенесли, добавьте ту папку в разрешенные.
+{name} may now use {0}, from its next protected start (close it first if it is open).	Программе {name} разрешено использовать {0} со следующего запуска под защитой (если она открыта, сначала закройте ее).
+IMG_2042.jpg	IMG_2042.jpg
+desktop.ini	desktop.ini
+IMG_2041.jpg	IMG_2041.jpg
+Rules	Правила
+Every decision you made; each can be undone	Все ваши решения; любое можно отменить
+Settings	Параметры
+Language, recording, notifications and data	Язык, запись, уведомления и данные
+Search this page: programs, records, start-up…	Поиск на странице: программы, записи, автозагрузка…
+Search by name or path	Поиск по имени или пути
+Overview	Обзор
+Flare	Вспышка
+Net	Барьер
+Mask	Маска
+Programs	Программы
+Windows components and unidentified programs	Компоненты Windows и неопознанные программы
+Programs that start by themselves	Программы в автозагрузке
+Camera, microphone, location	Камера, микрофон, местоположение
+Network	Сеть
+Clipboard	Буфер обмена
+Protected folders	Защищенные папки
+Server names and servers	Адреса и серверы
+What was stopped	Что заблокировано
+Folders it may use	Разрешенные папки
+All records	Все записи
+Programs not watched	Неотслеживаемые программы
+File records	Записи о файлах
+Clipboard records	Записи о буфере обмена
+Records	Записи
+First times	Впервые
+Today	Сегодня
+How the protections differ	Чем отличаются виды защиты
+Programs you set up	Настроенные программы
+Programs cut off the network	Программы без доступа к сети
+Every stop	Все блокировки
+PrismGuard in the tray	PrismGuard в области уведомлений
+Flare service	Служба Вспышки
+What PrismGuard keeps elsewhere	Что PrismGuard хранит в других местах
+Keeping the records	Хранение записей
+Back	Назад
+Files in {place}	Файлы в «{place}»
+Camera	Камера
+Microphone	Микрофон
+Location	Местоположение
+in use	используется
+Last 30 days; red means in use now.	Последние 30 дней; красный — используется сейчас.
+No program used them in the last 30 days.	За последние 30 дней программы их не использовали.
+none	нет
+Device use, last 7 days	Использование устройств за 7 дней
+Each dot is one use (one program within a few minutes counts once). Point at a dot for the program; click to open it.	Каждая точка — одно использование (одна программа за несколько минут считается один раз). Наведите указатель на точку, чтобы увидеть программу; щелкните, чтобы открыть ее.
+in use since {0}	используется с {0}
+started {0}	начало: {0}
+{0}× · {1} programs	{0} раз(а) · программ: {1}
+Flare is off; nothing is recorded.	Вспышка выключена; ничего не записывается.
+Flare is off; the service paused recording.	Вспышка выключена; служба приостановила запись.
+Flare is off, but the service still records (not confirmed).	Вспышка выключена, но служба все еще записывает (нет подтверждения).
+Flare is off: PrismGuard stays in the tray and records nothing.	Вспышка выключена: PrismGuard остается в области уведомлений и ничего не записывает.
+now starts with Windows	теперь в автозагрузке
+watches the keyboard	следит за клавиатурой
+no records	нет записей
+container	контейнер
+always	всегда
+mask	маска
+Records programs' use of the clipboard, network, camera, microphone, location and protected folders, and what starts with Windows	Записывает, как программы используют буфер обмена, сеть, камеру, микрофон, местоположение и защищенные папки, а также автозагрузку
+Recording	Идет запись
+Off	Выкл.
+Nothing recorded in the last 7 days	За последние 7 дней записей нет
+None (or not read yet)	Нет (или еще не прочитано)
+No program used them in the last 30 days	За последние 30 дней программы их не использовали
+None yet. Flare records files only in these folders; Net keeps them closed	Пока нет. Вспышка записывает файлы только в этих папках; Барьер держит их закрытыми
+service off: files not recorded	служба не работает: файлы не записываются
+Flare's records	Записи Вспышки
+Add a program	Добавить программу
+Windows' own programs, and programs that ended before being identified (only a process number).	Встроенные программы Windows и программы, завершившиеся до опознания (известен только номер процесса).
+Programs recorded in the last 7 days, latest first. Open one to see what it did or to protect it.	Программы с записями за последние 7 дней, новые сверху. Откройте программу, чтобы посмотреть ее действия или защитить ее.
+Nothing recorded in the last 7 days.	За последние 7 дней записей нет.
+Windows' own, and those that ended before being identified	Встроенные в Windows и завершившиеся до опознания
+Click a tile for all records of its kind	Щелкните плитку, чтобы увидеть все записи этого типа
+Nothing recorded in the last 7 days. While Flare is on, this page shows what programs do.	За последние 7 дней записей нет. Пока Вспышка включена, здесь видно, что делают программы.
+Where programs went online	Куда подключались программы
+Whose files programs used	Какие файлы использовали программы
+Most active programs	Самые активные программы
+sites	сайт(ов)
+No program went online today	Сегодня программы не выходили в сеть
+times	раз(а)
+Flare service not running: files aren't recorded	Служба Вспышки не запущена: файлы не записываются
+No program touched files in your protected folders today	Сегодня ни одна программа не трогала файлы в защищенных папках
+No program read the clipboard today	Сегодня программы не читали буфер обмена
+No camera, microphone or location today	Сегодня камера, микрофон и местоположение не использовались
+programs	прогр.
+Start with Windows; none new today	В автозагрузке; новых сегодня нет
+7 days ago	7 дней назад
+today	сегодня
+nothing	нет записей
+Live	В реальном времени
+Last hour	Последний час
+No records	Нет записей
+60 min ago	60 мин назад
+now	сейчас
+Wider waves and bigger dots mean more.	Чем шире волна и крупнее точка, тем больше.
+All	Все
+7 days	7 дней
+Nothing recorded today.	Сегодня записей нет.
+Click a row for its records. Numbers are record counts.	Щелкните строку, чтобы увидеть ее записи. Числа — количество записей.
+records · 7 days	записей · 7 дней
+records · today	записей · сегодня
+Each program's share	Доля каждой программы
+No program went online yet.	Программы еще не выходили в сеть.
+Last 7 days: the 5 programs online most and their top sites. One domain counts as one site.	За 7 дней: 5 программ, чаще всего выходивших в сеть, и их основные сайты. Один домен — один сайт.
+Today: the 5 programs online most and their top sites. One domain counts as one site.	Сегодня: 5 программ, чаще всего выходивших в сеть, и их основные сайты. Один домен — один сайт.
+No program used files in the protected folders in the last 7 days.	За последние 7 дней ни одна программа не использовала файлы в защищенных папках.
+Last 7 days: which programs opened, changed or deleted files in the protected folders.	За 7 дней: какие программы открывали, изменяли или удаляли файлы в защищенных папках.
+Today: which programs opened, changed or deleted files in the protected folders.	Сегодня: какие программы открывали, изменяли или удаляли файлы в защищенных папках.
+Which sites each program reached. Addresses of one site count as one.	Какие сайты посещала каждая программа. Адреса одного сайта считаются за один.
+Times online each hour, last 7 days	Выходы в сеть по часам за 7 дней
+None yet.	Пока нет.
+Programs online most	Чаще всего в сети
+Which program read the clipboard, and where the content came from.	Какая программа прочитала буфер обмена и откуда скопировано содержимое.
+Clipboard reads each day	Чтение буфера обмена по дням
+Copied from → read by (7 days)	Откуда скопировано → кто прочитал (7 дней)
+No program read the clipboard in the last 7 days.	За последние 7 дней программы не читали буфер обмена.
+copied from itself	копирование внутри себя
+Files	Файлы
+Devices	Устройства
+Start-up	Автозагрузка
+clipboard {0}×	буфер обмена: {0} раз(а)
+{0} server names	адресов: {0}
+devices {dev}×	устройства: {dev} раз(а)
+{places} protected folders, more than {n} files	защищенных папок: {places}, файлов: более {n}
+{places} protected folders, {n} files	защищенных папок: {places}, файлов: {n}
+{places} protected folders, {n} files, {older}× (older records)	защищенных папок: {places}, файлов: {n}, {older} раз(а) (старые записи)
+{0} servers	серверов: {0}
+stopped {blocked}×	заблокировано: {blocked} раз(а)
+{0} programs in the last 7 days, latest: {1}	Программ за последние 7 дней: {0}, последняя: {1}
+{0}, {off} switched off	{0}, отключено: {off}
+{0} programs	Программ: {0}
+{n} is using the camera	{n} использует камеру
+{n} is using the microphone	{n} использует микрофон
+{n} is using location	{n} использует местоположение
+{0} in the last 30 days, latest: {1}	За последние 30 дней: {0}, последнее: {1}
+{n}: {en_names} · Flare records files only in these folders	{n}: {en_names} · Вспышка записывает файлы только в этих папках
+Programs ({0})	Программы ({0})
+Programs that start by themselves ({0})	Программы в автозагрузке ({0})
+{0} programs, {1} times online	Программ: {0}, выходов в сеть: {1}
+{0} programs touched files in your protected folders	Программ, тронувших файлы в защищенных папках: {0}
+{base} (not counted: {who} using own chat records, {0}×)	{base} (без учета работы {who} со своими чатами: {0} раз(а))
+{0} programs read the clipboard	Программ, читавших буфер обмена: {0}
+{0} programs used the camera, microphone, location or keyboard	Программ, использовавших камеру, микрофон, местоположение или клавиатуру: {0}
+Start with Windows; {0} new today	В автозагрузке; новых сегодня: {0}
+{dn}: {n} times	{dn}: {n} раз(а)
+{kind}: {n} {unit}, {line}	{kind}: {n} {unit}, {line}
+{0} records · point at the chart for each minute	Записей: {0} · наведите указатель на график, чтобы увидеть каждую минуту
+{what}: nothing recorded today.	{what}: сегодня записей нет.
+{what}: nothing recorded in the last 7 days.	{what}: за последние 7 дней записей нет.
+{list}; {0} sites	{list}; сайтов: {0}
+{n} other programs	Другие программы: {n}
+{n} other sites	Другие сайты: {n}
+{n} other places	Другие папки: {n}
+Sites reached most (7 days, {0} in all)	Самые посещаемые сайты (7 дней, всего {0})
+{0} sites, {1} times online	Сайтов: {0}, выходов в сеть: {1}
+{0} times · last {1}	{0} раз(а) · последний: {1}
+Allow	Разрешить
+If Windows says you have no access while you choose a file, click Cancel, not Continue.	Если при выборе файла Windows сообщит, что у вас нет доступа, нажмите «Отмена», а не «Продолжить».
+Allowed without asking	Разрешено автоматически
+read and write	чтение и запись
+read only	только чтение
+closed	закрыто
+No records of this program.	Нет записей об этой программе.
+Container	Контейнер
+In its container it can use only these folders.	В контейнере программа может использовать только эти папки.
+Add a folder	Добавить папку
+Remove	Удалить
+Refused folders	Закрытые папки
+Closed to programs in a container unless one of them, or a folder inside, is allowed here on its own	Закрыты для программ в контейнере, если только сама папка или вложенная в нее не разрешена здесь отдельно
+Shared folders only an administrator can open	Общие папки, которые может разрешить только администратор
+Folders all users of this computer share. Once opened, protected programs can read them, not change them.	Папки, общие для всех пользователей этого компьютера. После разрешения защищенные программы смогут их читать, но не изменять.
+Open (read only) 🛡	Разрешить (только чтение) 🛡
+Opened: protected programs can read these folders from their next start.	Разрешено: защищенные программы смогут читать эти папки после следующего запуска.
+Not opened	Не разрешено
+Opened by PrismGuard itself	Разрешено самим PrismGuard
+Its own data, opened by PrismGuard automatically.	Собственные данные программы, PrismGuard разрешил их автоматически.
+Take back	Отозвать
+{name} keeps its chats in its own settings folder {0}, allowed automatically.	{name} хранит чаты в своей папке параметров {0}; она разрешена автоматически.
+{name} may use its chat history folder {0}.	{name} может использовать папку истории чатов {0}.
+{name}'s chat history is in {0}, not allowed yet: in its container it sees no chats.	История чатов {name} находится в {0} и еще не разрешена: в контейнере программа не видит чатов.
+Picking or saving a file in {name}	Выбор или сохранение файла в {name}
+In {name}'s Open and Save windows, too, only the folders above can be used.	В окнах «Открыть» и «Сохранить как» программы {name} тоже доступны только папки выше.
+The closed one holds {name}'s downloaded updates. To update, install it from its website.	В закрытой папке — обновления, скачанные {name}. Чтобы обновить, установите программу с ее сайта.
+{name} finds its settings and sign-in in its container.	{name} находит в контейнере свои параметры и данные входа.
+{name} is set up for its container.	Программа {name} настроена для контейнера.
+{name} isn't in a container: these folders apply only once it is.	{name} не в контейнере: эти папки начнут действовать, когда программа будет в контейнере.
+Allowed folders ({0})	Разрешенные папки ({0})
+refused {n}×	отказано {n} раз(а)
+{0} wanted to read it	Запрос на чтение: {0}
+No protected folders yet	Защищенных папок пока нет
+Manage	Управлять
+No records in the last 7 days.	За последние 7 дней записей нет.
+No records in the chosen time.	За выбранный период записей нет.
+Nothing found.	Ничего не найдено.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	Сегодня: {today}, за последние 7 дней: {total_n}. Программ, которые открыли, изменили или удалили файлы в защищенных папках: {progs}.
+{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	Сегодня: {today}, за последние 7 дней: {total_n}. Программ, читавших буфер обмена: {progs}.
+Your protected folders: {places}	Ваши защищенные папки: {places}
+first time	впервые
+What programs did for the first time today, such as reading the clipboard, using the camera or touching a folder.	Что программы сделали сегодня впервые, например прочитали буфер обмена, включили камеру или обратились к папке.
+Today's records, newest first.	Записи за сегодня, новые сверху.
+Windows' own programs, and programs that ended before being identified.	Встроенные программы Windows и программы, завершившиеся до опознания.
+Nothing.	Ничего.
+{0} earlier lines not shown; use the search box.	Более ранние строки не показаны ({0}); воспользуйтесь поиском.
+Stand-in user folders: its Documents, Desktop, Downloads, Pictures and settings location are stand-ins	Подставные папки пользователя: «Документы», «Рабочий стол», «Загрузки», «Изображения» и папка параметров для программы подменяются
+Replace inside the program (more thorough, risky): made-up device ids; stand-ins even for full paths	Подмена внутри программы (надежнее, но рискованно): фиктивные идентификаторы устройства; подставные папки даже по полным путям
+It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	Программа видит фиктивные идентификаторы компьютера. Некоторые программы с этим не запускаются или просят войти снова; антивирус может предупредить.
+It sees only its own windows (may break drag and drop and tray icons)	Видит только свои окна (может нарушить перетаскивание и значки в области уведомлений)
+Open the stand-in folder (it sees what you put there)	Открыть подставную папку (программа видит то, что вы туда положите)
+Off unless turned on; works when started from PrismGuard.	По умолчанию выключена; работает при запуске из PrismGuard.
+Shows programs stand-in folders and made-up computer IDs	Показывает программам подставные папки и фиктивные идентификаторы компьютера
+On	Вкл.
+Mask is off: programs start without it.	Маска выключена: программы запускаются без нее.
+None yet. Click "Add a program".	Пока нет. Нажмите «Добавить программу».
+stand-in folders	подставные папки
+replaced inside	подмена внутри
+no other windows	без чужих окон
+The mask works only when started from PrismGuard. To really keep folders closed, use the container.	Маска работает только при запуске из PrismGuard. Чтобы действительно закрыть папки, используйте контейнер.
+Mask is off: these settings apply only once it is on.	Маска выключена: эти параметры начнут действовать, когда она будет включена.
+{ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	Рядом с этой программой находится {ac}: античиты считают подмену внутри программы читерством и могут заблокировать аккаунт.
+Programs wearing the mask ({0})	Программы в маске ({0})
+Net is off: cut-offs are paused; the list is kept. Always-protected programs stay protected.	Барьер выключен: блокировки сети приостановлены, список сохранен. Программы «Всегда под защитой» остаются под защитой.
+Net is off, but cut-offs still apply	Барьер выключен, но блокировки сети действуют
+Net is on.	Барьер включен.
+Net is on, but the service didn't answer.	Барьер включен, но служба не ответила.
+Puts programs in a container with only the folders you allow; can also keep them always protected or offline	Помещает программы в контейнер только с разрешенными вами папками; может также держать их всегда под защитой или без сети
+Net is off: protected programs start as usual, not in a container.	Барьер выключен: защищенные программы запускаются как обычно, не в контейнере.
+Net is off: cut-offs and always-protected are paused.	Барьер выключен: блокировки сети и «Всегда под защитой» приостановлены.
+Protected programs	Защищенные программы
+chats not allowed	чаты не разрешены
+Always	Всегда
+Update 🛡	Обновить 🛡
+Updated: always-protected programs now start with the new version.	Обновлено: программы «Всегда под защитой» теперь запускаются в новой версии.
+Not updated	Не обновлено
+The PrismGuardRun that always-protected programs start through doesn't match this version.	PrismGuardRun, через который запускаются программы «Всегда под защитой», не соответствует этой версии.
+"Always protected" works however it is started	«Всегда под защитой» действует при любом способе запуска
+allowed online for this run	сеть разрешена на этот запуск
+refused by Windows	отклонено Windows
+Allow online 🛡	Разрешить сеть 🛡
+It may use the network again.	Доступ к сети снова разрешен.
+Nothing changed: not confirmed, or the service didn't take it.	Ничего не изменено: нет подтверждения или служба не приняла изменение.
+Cut off the network everywhere	Отключить от сети везде
+However it is started, it can't reach the network. Needs the Flare service.	При любом запуске программа не получит доступа к сети. Нужна служба Вспышки.
+In a container	В контейнере
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	При запуске из PrismGuard программа может использовать только разрешенные вами папки; ей также можно закрыть сеть и буфер обмена.
+Always protected	Всегда под защитой
+However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	При любом запуске программа сначала проходит через PrismGuard. Работает даже при закрытом PrismGuard.
+What it can't cover	Что не охватывается
+A copied or renamed program isn't recognised.	Скопированная или переименованная программа не распознается.
+Before deleting PrismGuard	Перед удалением PrismGuard
+Uninstall PrismGuard in Windows Settings to remove all of it	Удалите PrismGuard в «Параметрах Windows», чтобы убрать все
+First click "Remove all" here	Сначала нажмите здесь «Удалить все»
+Offline however they are started. Letting one back online needs an administrator.	Без сети при любом запуске. Чтобы вернуть доступ к сети, нужны права администратора.
+None. Turn on "Cut off the network everywhere" on a program's page.	Нет. Включите «Отключить от сети везде» на странице программы.
+Allow all online 🛡	Разрешить сеть всем 🛡
+All may use the network again.	Всем снова разрешен доступ к сети.
+Other folders	Другие папки
+Going online	Выход в сеть
+Starts without protection	Запуски без защиты
+Picture: the chosen time	Схема за выбранный период
+Picture: last 7 days	Схема за 7 дней
+In the chosen time	За выбранный период
+In the last 24 hours	За последние 24 часа
+Nothing was stopped in the chosen time.	За выбранный период ничего не заблокировано.
+Nothing stopped in the last 7 days.	За последние 7 дней ничего не заблокировано.
+Stops show here once a program is in a container or always protected.	Блокировки появятся здесь, когда программа будет в контейнере или всегда под защитой.
+Each program's share of the stops	Доля блокировок по программам
+Left: programs stopped. Right: what they wanted. Thicker means more often.	Слева — заблокированные программы, справа — что они пытались получить. Чем толще полоса, тем чаще.
+Stopped	Заблокировано
+Every stop. If a program doesn't work because of one, allow it that folder on its page.	Все блокировки. Если программа из-за блокировки не работает, разрешите ей эту папку на ее странице.
+Nothing was stopped in the last 7 days.	За последние 7 дней ничего не заблокировано.
+None in the last 7 days	За последние 7 дней нет
+{said} To protect it however it starts, turn on "Always protected".	{said} Чтобы защищать программу при любом запуске, включите «Всегда под защитой».
+Protected programs ({0})	Защищенные программы ({0})
+{0} · its always-protected entry is gone from Windows; turn the switch on to set it again	{0} · запись «Всегда под защитой» пропала из Windows; включите переключатель, чтобы создать ее заново
+Other accounts on this computer cut off {0} more program(s) (not shown which).	Другие учетные записи на этом компьютере отключили от сети еще программы ({0}); какие — не показывается.
+{0} in 7 days	За 7 дней: {0}
+{lrest} other programs	Другие программы: {lrest}
+{rrest} other things	Другое: {rrest}
+{n}×	{n} раз(а)
+Allow {0}	Разрешить «{0}»
+{0}× in 7 days	{0} раз(а) за 7 дней
+All {0}	Все ({0})
+{n} in the last 7 days	За последние 7 дней: {n}
+things	раз(а)
+seen in the last 24 hours	замечено за последние 24 часа
+stopped in the last 24 hours	заблокировано за последние 24 часа
+started masked in the last 24 hours	запущено в маске за последние 24 часа
+Each program's details	Подробности по каждой программе
+Nothing recorded today yet.	Сегодня записей пока нет.
+Today's timeline	Хронология за сегодня
+Stop	Остановить
+Start protected	Запустить под защитой
+Protected only when started here or from a protected shortcut	Под защитой только при запуске отсюда или с защищенного ярлыка
+Update	Обновить
+Installing the new version; PrismGuard opens again by itself.	Устанавливается новая версия; PrismGuard откроется сам.
+Try again	Повторить
+The Flare service and always-protected need updating once.	Службу Вспышки и «Всегда под защитой» нужно один раз обновить.
+PrismGuard was updated, but the Flare service is still old; update it once.	PrismGuard обновлен, но служба Вспышки осталась старой; обновите ее один раз.
+Always-protected needs updating once.	«Всегда под защитой» нужно один раз обновить.
+Update the service 🛡	Обновить службу 🛡
+Updating the service…	Обновление службы…
+The Flare service was updated and restarted.	Служба Вспышки обновлена и перезапущена.
+The service wasn't updated	Служба не обновлена
+Update the starter 🛡	Обновить модуль запуска 🛡
+The starter was updated.	Модуль запуска обновлен.
+Today {apps} programs looked up {names} server names.	Сегодня программы ({apps}) запросили адреса сайтов ({names}).
+Today {apps} programs connected to {servers} servers.	Сегодня программы ({apps}) подключались к серверам ({servers}).
+All {0} first times	Показать все ({0})
+{0} lines	Строк: {0}
+All {0} lines today	Все строки за сегодня ({0})
+{0} lines today	Сегодня строк: {0}
+PrismGuard {0} is out.	Вышла PrismGuard {0}.
+Downloading the new version… {p}%	Загрузка новой версии… {p}%
+The update didn't work: {w}	Обновить не удалось: {w}
+recorded by the Flare service	записывается службой Вспышки
+This folder couldn't be added	Не удалось добавить эту папку
+untouched in the last 7 days	за 7 дней никто не трогал
+The Flare service is recording files opened, changed or deleted in these folders.	Служба Вспышки записывает открытие, изменение и удаление файлов в этих папках.
+The Flare service isn't installed: files in these folders aren't recorded (Net still keeps them closed).	Служба Вспышки не установлена: файлы в этих папках не записываются (Барьер по-прежнему держит их закрытыми).
+The Flare service is installed but not running: files in these folders aren't recorded now.	Служба Вспышки установлена, но не работает: файлы в этих папках сейчас не записываются.
+What these folders do	Зачем нужны эти папки
+Flare: records who touched files in these folders.	Вспышка: записывает, кто трогал файлы в этих папках.
+Net: programs in a container can't touch these folders.	Барьер: программы в контейнере не могут трогать эти папки.
+Add the usual folders	Добавить стандартные папки
+None yet. Click "Add a folder" or "Add the usual folders".	Пока нет. Нажмите «Добавить папку» или «Добавить стандартные папки».
+Stop recording 🛡	Остановить запись 🛡
+A folder inside can be allowed to one program on its own.	Вложенную папку можно разрешить отдельной программе.
+This folder is no longer protected.	Эта папка больше не защищена.
+Stop protecting	Снять защиту
+No program touched files here in the last 7 days.	За последние 7 дней программы не трогали файлы здесь.
+Files here aren't recorded while the service isn't running.	Пока служба не работает, файлы здесь не записываются.
+Stopped (programs in a container)	Заблокировано (программы в контейнере)
+None yet. Programs in a container can't touch these; Flare records files only in these	Пока нет. Программы в контейнере не могут их трогать; Вспышка записывает файлы только в них
+opened	открыто
+changed	изменено
+deleted	удалено
+Programs using it most	Чаще всего используют
+{apps} programs touched {files} files	Программ: {apps}, затронуто файлов: {files}
+{refused} stopped	заблокировано {refused} раз(а)
+Protected folders ({0})	Защищенные папки ({0})
+{0} · no longer protected, but the Flare service still records it	{0} · больше не защищена, но служба Вспышки еще записывает ее
+Programs that touched files here in the last 7 days ({0})	Программы, трогавшие файлы здесь за 7 дней ({0})
+stopped {n}×	заблокировано {n} раз(а)
+{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · закрыты для программ в контейнере; Вспышка записывает файлы только в них
+Not counted: chat programs using their own chat records ({0}×); see each program's page.	Не учтено: работа чат-программ со своими чатами ({0} раз(а)); подробнее — на странице каждой программы.
+Files here were used {0} times in the last 7 days	За последние 7 дней файлы здесь использовались {0} раз(а)
+read	прочитано
+More files, not all kept by name.	Есть и другие файлы, не все записаны по имени.
+Last 7 days, most often first. Looked up doesn't mean connected.	Последние 7 дней, частые сверху. Запрос адреса не означает подключения.
+None (or not recorded).	Нет (или не записывалось).
+Recorded by the Flare service, last 7 days.	Записано службой Вспышки за последние 7 дней.
+What was refused in the last 7 days. Allow it here if the program needs it.	Что было запрещено за последние 7 дней. Если программе это нужно, разрешите здесь.
+Start with the mask	Запустить в маске
+Show its window	Показать окно
+End it? Click again	Завершить? Нажмите еще раз
+End it	Завершить
+Closes it at once; unsaved work is lost.	Сразу закрывает программу; несохраненные данные будут потеряны.
+Closing its window may leave it running (e.g. in the notification area): "Show its window" brings it back.	После закрытия окна программа может продолжать работать (например, в области уведомлений): «Показать окно» вернет его.
+Desktop shortcut	Ярлык на рабочем столе
+Made-up data: no shortcut was made.	Демо-данные: ярлык не создан.
+What it did (last 7 days)	Действия программы (последние 7 дней)
+Clipboard: not read	Буфер обмена: не читался
+Network: no server names looked up (or not recorded)	Сеть: адреса не запрашивались (или не записывались)
+Devices: no camera, microphone or location use	Устройства: камера, микрофон и местоположение не использовались
+Its program file is unknown (it had ended), so it can't be protected.	Файл программы неизвестен (она уже завершилась), поэтому ее нельзя защитить.
+Protection	Защита
+Cut off the network everywhere: offline however it is started	Отключить от сети везде: без сети при любом запуске
+Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Ничего не изменено: нет подтверждения или служба не приняла изменение. Доступ к сети по-прежнему закрыт.
+Needs the Flare service installed:	Нужна установленная служба Вспышки:
+Allowed online for this run: cut off again once its last copy ends.	Сеть разрешена на этот запуск: доступ закроется снова, когда завершится последняя копия.
+Allow online this time 🛡	Разрешить сеть на этот раз 🛡
+In a container: started from PrismGuard, it may only use the folders you allow	В контейнере: при запуске из PrismGuard доступны только разрешенные вами папки
+Net is off: it starts as usual now, not in a container.	Барьер выключен: сейчас программа запускается как обычно, не в контейнере.
+Always protected 🛡: however it is started, it goes through PrismGuard	Всегда под защитой 🛡: при любом запуске проходит через PrismGuard
+In its container:	В контейнере:
+May use the network	Может выходить в сеть
+May read the clipboard (needed to paste into it; copying out always works)	Может читать буфер обмена (нужно для вставки в программу; копировать из нее можно всегда)
+May use the microphone (for calls; while off, you're asked first)	Может использовать микрофон (для звонков; если выключено, сначала спросят вас)
+Show its tray icon (turn off if it won't start)	Показывать ее значок в области уведомлений (выключите, если программа не запускается)
+None: only its own folders	Нет: только ее собственные папки
+None (applies only in a container)	Нет (действует только в контейнере)
+Off: it can be shown stand-in folders and made-up device ids	Выключена: программе можно показывать подставные папки и фиктивные идентификаторы устройства
+How these protections differ	Чем отличаются эти виды защиты
+What cut-off, container and always-protected each do, and don't	Что делают и чего не делают отключение от сети, контейнер и «Всегда под защитой»
+times · 7 days	раз(а) · 7 дней
+Each day	По дням
+Activity, last 7 days	Активность за 7 дней
+Hours of activity	Часы активности
+Sites reached	Посещенные сайты
+Protected folders it touched	Затронутые защищенные папки
+Sites and folders	Сайты и папки
+{w} {0}×	{w} {0} раз(а)
+{w} more than {n} files	{w} файлов: более {n}
+{w} {n} files	{w} файлов: {n}
+{0}, last 7 days; paths start inside {place}.	{0}, последние 7 дней; пути указаны относительно «{place}».
+Files {w} ({0})	Файлы: {w} ({0})
+Older records have no file names: {0} times.	В старых записях нет имен файлов: {0} раз(а).
+Server names looked up ({0})	Запрошенные адреса ({0})
+Servers connected to ({0})	Подключения к серверам ({0})
+Made-up data: {name} is made up and wasn't started.	Демо-данные: {name} — вымышленная программа, она не запускалась.
+{name} is already running protected; its window is in front now.	{name} уже работает под защитой; окно выведено на передний план.
+{name} is already running protected. Its window may be in the notification area at the bottom right: click its icon there.	{name} уже работает под защитой. Окно программы может быть в области уведомлений в правом нижнем углу: щелкните там ее значок.
+{name} is already running unprotected (maybe in the notification area at the bottom right). Quit it first, then start it protected.	{name} уже работает без защиты (возможно, в области уведомлений в правом нижнем углу). Сначала выйдите из программы, затем запустите ее под защитой.
+Starting {name} protected; its window may take a few seconds.	Запуск {name} под защитой; окно может появиться через несколько секунд.
+{name} couldn't be started: {e}	Не удалось запустить {name}: {e}
+Running protected ({n} parts, about {mb} MB)	Работает под защитой (частей: {n}, около {mb} МБ)
+Made-up data: {name} is made up and has no window.	Демо-данные: {name} — вымышленная программа, у нее нет окна.
+{name}'s window is in front now.	Окно {name} выведено на передний план.
+No window of {name} was found: it may still be starting, or have none.	Окно {name} не найдено: программа может еще запускаться или не иметь окна.
+Made-up data: {name} isn't real; nothing was closed.	Демо-данные: {name} — вымышленная программа; ничего не закрыто.
+Closed {name} ({n} parts).	Программа {name} закрыта (частей: {n}).
+Ended {n} of {name}'s processes; {0} couldn't be (they may have ended by themselves).	Завершено процессов {name}: {n}; не удалось завершить: {0} (возможно, они уже завершились сами).
+{0} of {name}'s processes couldn't be stopped.	Не удалось остановить процессы {name} ({0}).
+Put "{f}" on the desktop: double-click it to start {n7} protected.	На рабочем столе создан ярлык «{f}»: дважды щелкните его, чтобы запустить {n7} под защитой.
+{n} has a new version {got} (now {have}) that can't install while protected: install it from its website.	Вышла новая версия {n}: {got} (сейчас {have}). Под защитой она не установится — установите ее с сайта программы.
+Clipboard: read {0} times, content from {1}	Буфер обмена: прочитан {0} раз(а), источник: {1}
+Network: looked up {d} server names	Сеть: запрошены адреса ({d})
+Network: looked up {d} server names, connected to {s} servers	Сеть: запрошены адреса ({d}), подключения к серверам ({s})
+Devices: {0}	Устройства: {0}
+Starts with Windows: {0}	Автозагрузка: {0}
+Its own chats: used {0} times (Documents\\{folders}, counted separately)	Свои чаты: {0} раз(а) (Документы\\{folders}, считаются отдельно)
+Keyboard: watched every key pressed (started {0} times; Windows doesn't show what it kept)	Клавиатура: отслеживание всех нажатий (запусков: {0}; Windows не показывает, что было сохранено)
+Most: {0}	Чаще всего: {0}
+Files in {p}	Файлы в «{p}»
+{nc} may use the network again.	{nc}: доступ к сети снова разрешен.
+Windows refused it (error {code}; the program file may be gone).	Windows отклонила запрос (ошибка {code}; возможно, файла программы больше нет).
+{no} may go online this time; cut off again once all its copies end.	{no}: сеть разрешена на этот раз; доступ закроется снова, когда завершатся все копии.
+{ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	Рядом с этой программой находится {ac}: античит может счесть работу в контейнере читерством и заблокировать аккаунт.
+{list} (applies only in a container)	{list} (действует только в контейнере)
+{n} times (7 days)	{n} раз(а) за 7 дней
+Active only at a few hours, most around {peak}:00.	Активность лишь в отдельные часы, больше всего около {peak}:00.
+Most active around {peak}:00; idle in {quiet} hours.	Пик активности около {peak}:00; часов без активности: {quiet}.
+Sites reached most ({0} in all)	Самые посещаемые сайты (всего {0})
+Its own chats	Свои чаты
+Every key	Все нажатия клавиш
+Starts with Windows	Автозагрузка
+Where its records went (last 7 days)	Куда ведут ее записи (последние 7 дней)
+Click an item on the right for those records.	Щелкните элемент справа, чтобы увидеть эти записи.
+No records in the last 7 days	За последние 7 дней записей нет
+Listed by time; drag on the time line to choose a stretch	Сортировка по времени; проведите по шкале времени, чтобы выбрать период
+{more} other sites	Другие сайты: {more}
+{more} other places	Другие папки: {more}
+Every record of {name} in the last 7 days, latest first.	Все записи программы {name} за последние 7 дней, новые сверху.
+Stopped {0}	Заблокировано {0}
+None yet	Пока нет
+always protected	всегда под защитой
+in a container	в контейнере
+not in a container (allowed folders kept)	не в контейнере (разрешенные папки сохранены)
+wears the mask	в маске
+Undo 🛡	Отменить 🛡
+Undo	Отменить
+Undo returns a program to the default: no container, no mask, not always protected.	«Отменить» возвращает программе настройки по умолчанию: без контейнера, без маски, без «Всегда под защитой».
+Made-up data: the programs and records below are invented.	Демо-данные: программы и записи ниже вымышлены.
+Start	Запустить
+PrismGuard isn't running in the tray: nothing is recorded.	PrismGuard не запущен в области уведомлений: ничего не записывается.
+Flare is off: nothing is recorded.	Вспышка выключена: ничего не записывается.
+Sites aren't recorded: install the Flare service below.	Сайты не записываются: установите службу Вспышки ниже.
+No protected folders yet: the service records no files.	Защищенных папок пока нет: служба не записывает файлы.
+Add protected folders	Добавить защищенные папки
+Can't reach the service	Служба недоступна
+Installed · paused	Установлена · приостановлена
+Installed · running	Установлена · работает
+Not installed	Не установлена
+Starting or stopping…	Запускается или останавливается…
+Installed · waiting for a reply…	Установлена · ожидание ответа…
+Installed · not running	Установлена · не работает
+Installed · state unknown	Установлена · состояние неизвестно
+Made-up data: the buttons don't change the service.	Демо-данные: кнопки не меняют службу.
+Install the service	Установить службу
+Installing the service…	Установка службы…
+The Flare service is installed and running.	Служба Вспышки установлена и работает.
+The service wasn't installed	Служба не установлена
+Windows is starting or stopping the service…	Windows запускает или останавливает службу…
+Resume recording	Возобновить запись
+Recording resumed.	Запись возобновлена.
+The service refused.	Служба отказала.
+Pause recording	Приостановить запись
+Pausing…	Приостановка…
+The Flare service paused recording.	Служба Вспышки приостановила запись.
+Not paused	Не приостановлено
+Stop the service	Остановить службу
+Stopping the service…	Остановка службы…
+The Flare service has stopped; click "Start the service" to resume.	Служба Вспышки остановлена; чтобы возобновить, нажмите «Запустить службу».
+The service didn't stop	Служба не остановлена
+Start the service	Запустить службу
+Starting the service…	Запуск службы…
+The Flare service is running.	Служба Вспышки работает.
+The service didn't start	Служба не запущена
+Update the service	Обновить службу
+Updating the service: confirm in the UAC window…	Обновление службы: подтвердите в окне UAC…
+Remove the service	Удалить службу
+Uninstalling the service…	Удаление службы…
+The Flare service was removed, along with its cut-offs.	Служба Вспышки удалена вместе с ее блокировками сети.
+The service wasn't removed	Служба не удалена
+Records who opens, changes or deletes files in protected folders, and which servers programs connect to.	Записывает, кто открывает, изменяет или удаляет файлы в защищенных папках и к каким серверам подключаются программы.
+Optional. Records which files in protected folders programs touch and which servers they reach; can also cut programs off the network.	Необязательно. Записывает, какие файлы в защищенных папках трогают программы и к каким серверам подключаются; также может отключать программы от сети.
+Installed but not running: files and network aren't recorded.	Установлена, но не работает: файлы и сеть не записываются.
+Details	Подробности
+update available	есть обновление
+The Flare service	Служба Вспышки
+Status	Состояние
+The service in Program Files doesn't match this version: click "Update the service".	Служба в Program Files не соответствует этой версии: нажмите «Обновить службу».
+Optional. Records which files in protected folders programs touch, which servers they reach, whether one listens to the keyboard; can also cut programs off the network.	Необязательно. Записывает, какие файлы в защищенных папках трогают программы, к каким серверам подключаются и не следит ли какая-то из них за клавиатурой; также может отключать программы от сети.
+Runs in the background from start-up, before you sign in.	Работает в фоне с загрузки системы, еще до входа.
+What PrismGuard keeps outside its folder	Что PrismGuard хранит вне своей папки
+PrismGuard was installed with its installer: uninstalling it in Windows Settings → Apps → Installed apps also removes what is listed below (UAC confirmation needed).	PrismGuard установлен с помощью установщика: при удалении в «Параметры Windows → Приложения → Установленные приложения» также удаляется все перечисленное ниже (нужно подтверждение UAC).
+What the features you turned on left in Windows. Remove it all in one go.	Что включенные вами функции оставили в Windows. Можно удалить все разом.
+1 always-protected program	1 программа «Всегда под защитой»
+the Flare service	служба Вспышки
+Now: nothing that needs an administrator to remove.	Сейчас: нет ничего, для удаления чего нужны права администратора.
+Remove all of it 🛡	Удалить все 🛡
+All removed.	Все удалено.
+All removed; PrismGuard's folder can now be deleted.	Все удалено; теперь папку PrismGuard можно удалить.
+Not everything was removed	Удалено не все
+Language	Язык
+In the tray · Flare is on, recording	В области уведомлений · Вспышка включена, идет запись
+In the tray · Flare is off, not recording	В области уведомлений · Вспышка выключена, запись не ведется
+Not running	Не запущен
+None: only its own folder and its records folder	Нет: только собственная папка и папка записей
+Encrypted on this computer; server names 7 days, the rest 30; can all be deleted	Зашифрованы на этом компьютере; адреса сайтов — 7 дней, остальное — 30; все можно удалить
+Checking…	Проверка…
+Installing the new version; PrismGuard opens again by itself	Устанавливается новая версия; PrismGuard откроется сам
+Updates	Обновления
+Check for updates	Проверить обновления
+Check once a day by itself	Проверять автоматически раз в день
+Closing the window leaves PrismGuard recording in the tray.	После закрытия окна PrismGuard продолжает запись в области уведомлений.
+PrismGuard isn't running in the tray	PrismGuard не запущен в области уведомлений
+Quit PrismGuard	Выйти из PrismGuard
+Start when you sign in to Windows (only for you)	Запускать при входе в Windows (только для вас)
+Couldn't change starting with Windows.	Не удалось изменить автозагрузку.
+Put PrismGuard in the Start menu	Добавить PrismGuard в меню «Пуск»
+Notify when a program first reads the clipboard, uses a device or starts with Windows	Уведомлять, когда программа впервые читает буфер обмена, использует устройство или добавляется в автозагрузку
+Click again: delete every record; can't be undone	Нажмите еще раз: все записи будут удалены без возможности восстановления
+Delete all records (settings and rules stay)	Удалить все записи (параметры и правила останутся)
+Stored encrypted on this computer; server names are kept 7 days, the rest 30 days; never uploaded.	Хранятся в зашифрованном виде на этом компьютере; имена серверов — 7 дней, остальное — 30 дней; никуда не отправляются.
+Open folder	Открыть папку
+Every record was deleted.	Все записи удалены.
+Every record was deleted, including the Flare service's.	Все записи удалены, включая записи службы Вспышки.
+Your records were deleted; the Flare service's weren't (UAC wasn't confirmed).	Ваши записи удалены, записи службы Вспышки — нет (запрос UAC не подтвержден).
+Dark	Темный
+Light	Светлый
+Acrylic	Акрил
+Mica	Слюда
+Opaque	Непрозрачный
+Low	Низкая
+Medium	Средняя
+High	Высокая
+Look	Оформление
+Colours	Цвета
+Background	Фон
+See-through	Прозрачность
+Accent	Цвет акцента
+Can't open the records folder: {e}	Не удается открыть папку записей: {e}
+The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	Канал \\\\.\\pipe\\PrismGuard создан не службой PrismGuard (создатель: {o}); он пропущен.
+The Flare service missed {0} events; file and network records may be incomplete.	Служба Вспышки пропустила события ({0}); записи файлов и сети могут быть неполными.
+That isn't PrismGuard's service ({o}); ignored.	Это не служба PrismGuard ({o}); она пропущена.
+{read} system events read · {lost} missed · {places} folders watched · recording paused	Прочитано системных событий: {read} · пропущено: {lost} · отслеживается папок: {places} · запись приостановлена
+{read} system events read · {lost} missed · {places} folders watched	Прочитано системных событий: {read} · пропущено: {lost} · отслеживается папок: {places}
+{guarded} always-protected programs	программы «Всегда под защитой»: {guarded}
+{shared} shared folders opened to containers	общие папки, открытые для контейнеров: {shared}
+Now: {list}	Сейчас: {list}
+Now: {0}	Сейчас: {0}
+This is {mine}	Сейчас установлена {mine}
+{mine} is the newest version	{mine} — самая новая версия
+Version {0} is out	Вышла версия {0}
+The check didn't work: {w}	Проверить не удалось: {w}
+at sign-in	при входе
+at start-up	при загрузке
+on a schedule or other condition	по расписанию или другому условию
+at sign-in, at start-up	при входе, при загрузке
+at sign-in, on a schedule or other condition	при входе, по расписанию или другому условию
+at start-up, on a schedule or other condition	при загрузке, по расписанию или другому условию
+at sign-in, at start-up, on a schedule or other condition	при входе, при загрузке, по расписанию или другому условию
+Waiting for you to confirm…	Ожидание вашего подтверждения…
+Starts 🛡	Запускается 🛡
+Starts	Запускается
+Off 🛡	Выкл. 🛡
+This entry applies to every user: an administrator must confirm in the UAC window.	Эта запись действует для всех пользователей: администратор должен подтвердить изменение в окне UAC.
+Nothing changed: not confirmed.	Ничего не изменено: нет подтверждения.
+Starts when you sign in	Запуск при входе
+Run when you sign in	Запускаются при входе в систему
+Run when you sign in. Those for you alone switch off at once; those for all users need an administrator.	Запускаются при входе в систему. Записи только для вас отключаются сразу, для всех пользователей — с правами администратора.
+Startup folders	Папки автозагрузки
+Shortcuts in the Startup folders	Ярлыки в папках автозагрузки
+Shortcuts that run when you sign in.	Ярлыки, которые запускаются при входе в систему.
+Scheduled tasks	Задания планировщика
+Run at sign-in, on a schedule or on other conditions	Запускаются при входе, по расписанию или по другим условиям
+Run on a schedule or condition, mostly updaters.	Запускаются по расписанию или условию; в основном это средства обновления.
+Services	Службы
+Run in the background from start-up, without sign-in	Работают в фоне с загрузки системы, без входа
+Run in the background from start-up. Switched off, programs that need one can still start it.	Работают в фоне с загрузки системы. Отключенную службу программы, которым она нужна, все равно смогут запустить.
+Switching one off only makes Windows skip it: nothing is deleted, and it can be switched back on.	Отключение лишь заставляет Windows пропускать запись: ничего не удаляется, ее можно включить снова.
+None.	Нет.
+{name} will start by itself again.	{name} снова будет запускаться автоматически.
+{name} no longer starts by itself (the entry stays and can be turned back on).	{name} больше не запускается автоматически (запись сохранена, ее можно снова включить).
+Not changed: {e}	Без изменений: {e}
+Not changed: {w}	Без изменений: {w}
+{short} · none	{short} · нет
+{short} · {off} switched off	{short} · отключено: {off}
+Open-source programs that report nothing	Программы с открытым кодом, которые ничего не передают
+Flare doesn't watch it	Вспышка ее не отслеживает
+Flare doesn't record these programs.	Вспышка не записывает эти программы.
+Open source	Открытый код
+That isn't a folder.	Это не папка.
+That isn't a program (.exe) or a shortcut to one.	Это не программа (.exe) и не ярлык программы.
+Choose a folder	Выберите папку
+Choose a program	Выберите программу
+Start menu	Меню «Пуск»
+Running	Запущенные
+Browse folders	Обзор папок
+Nothing found. Try other words, look in Browse folders, or drag the program here.	Ничего не найдено. Попробуйте другие слова, поищите в «Обзор папок» или перетащите программу сюда.
+No programs in the Start menu.	В меню «Пуск» нет программ.
+No running programs.	Нет запущенных программ.
+Up one level	На уровень вверх
+Nothing found in this folder.	В этой папке ничего не найдено.
+Or drag a folder here.	Или перетащите папку сюда.
+Or drag a program or its shortcut here.	Или перетащите сюда программу или ее ярлык.
+Choose this folder	Выбрать эту папку
+Cancel	Отмена
+{found} found	Найдено: {found}
+the service refused	служба отказала
+the service isn't running	служба не работает
+exit code {code}	код выхода {code}
+Not PrismGuard's service ({o})	Не служба PrismGuard ({o})
+couldn't reach the service (error {code})	не удалось связаться со службой (ошибка {code})
+Starts under PrismGuard protection	Запускается под защитой PrismGuard
+Documents	Документы
+Desktop	Рабочий стол
+Pictures	Изображения
+Downloads	Загрузки
+Videos	Видео
+.ssh keys	Ключи .ssh
+Chrome profile	Профиль Chrome
+Edge profile	Профиль Edge
+Firefox profile	Профиль Firefox
+{name} (PrismGuard protected)	{name} (под защитой PrismGuard)
+1 hour	1 час
+24 hours	24 часа
+Drag across the bars to choose a stretch of time; click for one hour	Проведите по столбцам, чтобы выбрать период; щелчок — один час
+Last 7 days · {0}	Последние 7 дней · {0}
+Show {next} more ({left} left)	Показать еще {next} (осталось {left})
+Yesterday	Вчера
+Sun	Вс
+Mon	Пн
+Tue	Вт
+Wed	Ср
+Thu	Чт
+Fri	Пт
+Sat	Сб
+Records each day, last 7 days: {list}	Записи по дням за 7 дней: {list}
+Made-up data	Демо-данные
+Flare off	Вспышка выкл.
+Not recording	Запись не ведется
+Clear search	Очистить поиск
+Marked 🛡: needs an administrator; Windows asks to confirm.	Отмечено 🛡: нужны права администратора; Windows попросит подтверждение.
+your user folder	папка пользователя
+Nothing on this page matches "{0}".	На этой странице ничего не найдено по запросу «{0}».
+{head}: {body}	{head}: {body}
+Couldn't reach GitHub	Не удаётся связаться с GitHub
+Nothing released yet	Пока ничего не выпущено
+Didn't work ({e})	Не получилось ({e})
+{name} (running protected) wants the microphone but isn't allowed it, so it gets only silence: in a call, nobody hears you.\n\nAllow it to use the microphone?	{name} (работает под защитой) запрашивает микрофон, но доступ не разрешен, поэтому программа получает только тишину: в звонке вас никто не слышит.\n\nРазрешить программе использовать микрофон?
+Allowed. {name} gets the microphone once it starts again.\n\nRestart it now? Unsaved work is lost. If you choose No, the change applies at its next protected start.	Разрешено. {name} получит доступ к микрофону после перезапуска.\n\nПерезапустить программу сейчас? Несохраненные данные будут потеряны. Если выбрать «Нет», изменение вступит в силу при следующем запуске под защитой.
+itself	сама программа
+an unknown program	неизвестная программа
+PrismGuard can't open its records: {e}	PrismGuard не удается открыть свои записи: {e}
+PrismGuard: First time	PrismGuard: впервые
+{first}; 1 more program had a first time too: see PrismGuard	{first}; еще 1 программа сделала что-то впервые: см. PrismGuard
+{first}; {more} more programs had a first time too: see PrismGuard	{first}; еще программ, сделавших что-то впервые: {more}; см. PrismGuard
+PrismGuard: camera or microphone in use	PrismGuard: используется камера или микрофон
+PrismGuard: Flare off, not recording	PrismGuard: Вспышка выключена, запись не ведется
+PrismGuard: recording	PrismGuard: идет запись
+Open PrismGuard	Открыть PrismGuard
+Turn Flare on (start recording)	Включить Вспышку (начать запись)
+Turn Flare off (pause recording)	Выключить Вспышку (приостановить запись)
+the mask library couldn't replace the Windows functions it needs	библиотеке маски не удалось подменить нужные функции Windows
+PrismGuardRun <program.exe> [arguments]	PrismGuardRun <программа.exe> [аргументы]
+{exe} couldn't be started: {e}	Не удалось запустить {exe}: {e}
+{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	Запуск {app} отменен: не удалось надеть маску ({why}). Чтобы запустить программу, отключите для нее маску в PrismGuard.
+{app} was not started: it couldn't be started protected ({why}).	Запуск {app} отменен: не удалось запустить программу под защитой ({why}).
+error {code}	ошибка {code}
+debug flag: {r}	флаг отладки: {r}
+Windows started {image} in its place	Windows запустила {image} вместо этой программы
+it couldn't be limited to its own windows (error {code})	не удалось ограничить программу ее собственными окнами (ошибка {code})
+{exe} was not started: PrismGuard can't open its records ({e}).	Запуск {exe} отменен: PrismGuard не удается открыть свои записи ({e}).
+{app} is already running protected; its icon may be in the tray.	{app} уже работает под защитой; значок программы может быть в области уведомлений.
+{app} is already running unprotected (maybe in the tray), so no second copy was started. To protect it, quit it first, then start it protected.	{app} уже работает без защиты (возможно, в области уведомлений), поэтому вторая копия не запущена. Чтобы защитить программу, сначала выйдите из нее, затем запустите ее под защитой.
+{app} was not started: this computer can't make a container ({reason}). To start it normally, turn off its protection in PrismGuard first.	Программа {app} не запущена: этот компьютер не может создать контейнер ({reason}). Чтобы запустить ее как обычно, сначала выключите ее защиту в PrismGuard.
+PrismGuard Setup	Установка PrismGuard
+This installer contains no PrismGuard files	В этом установщике нет файлов PrismGuard
+This is a development build. Download the installer from PrismGuard's Releases page.	Это сборка для разработки. Скачайте установщик на странице Releases проекта PrismGuard.
+Close	Закрыть
+Install	Установить
+Create a desktop shortcut	Создать ярлык на рабочем столе
+PrismGuard is running	PrismGuard запущен
+It has to be closed before installing (tray icon and window). Settings, records and programs running protected are not affected.	Перед установкой его нужно закрыть (значок в области уведомлений и окно). Параметры, записи и программы, работающие под защитой, не затрагиваются.
+Close and continue	Закрыть и продолжить
+PrismGuard couldn't be closed	Не удалось закрыть PrismGuard
+Right-click the PrismGuard icon in the tray at the bottom right of the taskbar, click "Quit PrismGuard", then click Retry.	Щелкните правой кнопкой мыши значок PrismGuard в области уведомлений в правом нижнем углу панели задач, выберите «Выйти из PrismGuard», затем нажмите «Повторить».
+Retry	Повторить
+Installation failed	Сбой установки
+PrismGuard is in the Start menu and on the desktop. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard есть в меню «Пуск» и на рабочем столе. После запуска он работает в области уведомлений в правом нижнем углу панели задач.
+PrismGuard is in the Start menu. Once opened, it runs in the tray at the bottom right of the taskbar.	PrismGuard есть в меню «Пуск». После запуска он работает в области уведомлений в правом нижнем углу панели задач.
+PrismGuard is installed	PrismGuard установлен
+Done	Готово
+Open PrismGuard now	Открыть PrismGuard сейчас
+Uninstall PrismGuard	Удалить PrismGuard
+Uninstall PrismGuard?	Удалить PrismGuard?
+Uninstall	Удалить
+Also delete settings and records (can't be undone)	Также удалить параметры и записи (без возможности восстановления)
+Nothing was removed. Click "Quit PrismGuard" in its tray menu, then uninstall again.	Ничего не удалено. Выберите «Выйти из PrismGuard» в меню его значка в области уведомлений, затем снова запустите удаление.
+What PrismGuard put into Windows wasn't removed	То, что PrismGuard добавил в Windows, не удалено
+Uninstall anyway	Все равно удалить
+Settings and records were deleted too.	Параметры и записи тоже удалены.
+PrismGuard was uninstalled	PrismGuard удален
+{name}: this file in the installer is damaged	{name}: этот файл в установщике поврежден
+{n} always-protected programs	программы «Всегда под защитой»: {n}
+Reinstall PrismGuard {VERSION}	Переустановить PrismGuard {VERSION}
+Update PrismGuard from {v} to {VERSION}	Обновить PrismGuard с {v} до {VERSION}
+Install PrismGuard {VERSION}	Установить PrismGuard {VERSION}
+Installs to:\n{dir}\n\nFor you only; no administrator needed. To uninstall: Windows Settings → Apps → Installed apps.\n\nExisting settings and records are kept.	Папка установки:\n{dir}\n\nТолько для вас; права администратора не нужны. Удаление: Параметры Windows → Приложения → Установленные приложения.\n\nИмеющиеся параметры и записи сохранятся.
+{e}\n\nSettings and records were not changed.	{e}\n\nПараметры и записи не изменены.
+Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n{dir}\n\nA running PrismGuard is closed first. Settings and records are in this folder; they are kept by default, and a new install uses them again:\n{records}	Из этой папки будет удален PrismGuard, а также его ярлыки в меню «Пуск» и на рабочем столе:\n{dir}\n\nЗапущенный PrismGuard сначала будет закрыт. Параметры и записи хранятся в этой папке; по умолчанию они сохраняются и будут снова использованы при новой установке:\n{records}
+What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Будет удалено и то, что PrismGuard добавил в Windows (нужно подтверждение):\n{list}
+UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	Запрос UAC не подтвержден, или удаление не удалось.\n\nНажмите «Отмена», чтобы попробовать позже. Если все равно удалить, программы «Всегда под защитой» продолжат запускаться через модуль запуска в Program Files\\PrismGuard, а служба Вспышки останется; чтобы удалить их позже, откройте портативную версию PrismGuard и нажмите «Удалить все» в разделе «Параметры».
+Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	Параметры и записи остаются в этой папке для новой установки; удалите ее, если они не нужны:\n{records}
+ {n} times	 ({n} раз(а))
+files	файлы
+{a} and {b}	{a} и {b}
+{names} and other files	{names} и другие файлы
+more than {n} files ({names}, …)	более {n} файлов ({names}, …)
+{n} files ({names}, …)	файлы ({n}: {names}, …)
+opened {files} in {t}	открывает {files} в «{t}»
+open {files} in {t}	открыть {files} в «{t}»
+read {files} in {t}	читает {files} в «{t}»
+read {files} from {t}	прочитать {files} из «{t}»
+changed {files} in {t}	изменяет {files} в «{t}»
+change {files} in {t}	изменить {files} в «{t}»
+deleted {files} in {t}	удаляет {files} в «{t}»
+delete {files} in {t}	удалить {files} в «{t}»
+read the clipboard (copied from {t})	читает буфер обмена (скопировано из {t})
+read the clipboard	прочитать буфер обмена
+went online	выходит в сеть
+go online	выйти в сеть
+connected to {t}	подключается к {t}
+connect to {t}	подключиться к {t}
+started {t}	запускает {t}
+start {t}	запустить {t}
+is watching every key pressed	следит за всеми нажатиями клавиш
+watch every key pressed	следить за всеми нажатиями клавиш
+used the camera	использует камеру
+use the camera	использовать камеру
+used the microphone	использует микрофон
+use the microphone	использовать микрофон
+asked for the location	запрашивает местоположение
+get the location	получить местоположение
+looked up {t}	запрашивает адрес {t}
+look up {t}	запросить адрес {t}
+was set to start with Windows ({t})	добавляется в автозагрузку ({t})
+start with Windows	добавиться в автозагрузку
+was started under protection (only allowed folders)	запускается под защитой (только разрешенные папки)
+start	запуститься
+was started wearing the mask (stand-ins and made-up data)	запускается в маске (подставные папки и фиктивные данные)
+{app} {did}{times}	{app} {did}{times}
+Stopped: {app} started without PrismGuard and was started again under protection{times}	Остановлено: запуск {app} без PrismGuard; программа перезапущена под защитой{times}
+Blocked: {app} tried to {want}{times}	Заблокировано: {app} пытается {want}{times}
+{app} {did}{times} and got made-up data	{app} {did}{times} и получает фиктивные данные
+Unidentified program (process {n})	Неизвестная программа (процесс {n})
+At sign-in (you)	При входе (только вы)
+At sign-in (all users)	При входе (все пользователи)
+System service	Системная служба
+Scheduled task	Задание планировщика
+unins0	unins0
