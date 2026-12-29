@@ -280,9 +280,9 @@ impl Home {
         let etc = if places.len() > 4 { "…" } else { "" };
         let (zh_names, en_names) = (format!("{}{etc}", names.join("、")), format!("{}{etc}", names.join(pg_core::i18n::sep())));
         let what = if places.is_empty() {
-            self.tr("还没有。容器里的程序碰不到这些文件夹；照明弹只记这些文件夹里的文件", "None yet. Programs in a container can't touch these; Flare records files only in these")
+            self.tr("还没有。容器里的程序碰不到这些文件夹；照明弹记这些文件夹里的文件", "None yet. Programs in a container can't touch these; Flare records files in these")
         } else {
-            self.tr(&format!("{zh_names} · 容器里的程序碰不到；照明弹只记这些文件夹里的文件"), &format!("{en_names} · closed to programs in a container; Flare records files only in these"))
+            self.tr(&format!("{zh_names} · 容器里的程序碰不到；照明弹记这些文件夹里的文件"), &format!("{en_names} · closed to programs in a container; Flare records files in these"))
         };
         self.menu_row("m-net-places", "folder", c(FLARE), self.tr("受保护的文件夹", "Protected folders"), what, Some(self.count(places.len().to_string())), Page::Sub(Sub::Places), cx)
     }

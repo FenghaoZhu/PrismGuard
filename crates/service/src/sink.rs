@@ -39,6 +39,8 @@ pub struct Sink {
     places: RwLock<HashMap<String, Vec<Place>>>,
     /// The places of all users in the kernel's path form; rebuilt when a list changes
     pub compiled: RwLock<Arc<Places>>,
+    /// Programs each user wants followed everywhere (rebuilt with `generation` too)
+    pub follows: RwLock<Arc<HashMap<String, Follow>>>,
     pub generation: std::sync::atomic::AtomicU64,
     pending: Mutex<HashMap<Key, Pending>>,
     /// (owner, program, kind, place) → (last file at, files recorded in this burst)
@@ -46,6 +48,35 @@ pub struct Sink {
     seen: Mutex<HashMap<String, HashSet<String>>>,
     /// Bumped on every record written; clients waiting for news wait on it
     pub news: (Mutex<u64>, Condvar),
+}
+
+/// What a user wants followed everywhere: programs by file name ("claude.exe", in any folder) or by path (lower case),
+/// and the name their records give the files outside the protected folders ("其他位置")
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Follow {
+    pub name: String,
+    pub programs: Vec<String>,
+}
+
+impl Follow {
+    pub const MOST: usize = 64;
+
+    /// Whether a program (its path, lower case) is followed
+    pub fn has(&self, exe: &str) -> bool {
+        let file = exe.rsplit('\\').next().unwrap_or(exe);
+        self.programs.iter().any(|p| if p.contains('\\') { p == exe } else { p == file })
+    }
+
+    fn text(&self) -> String {
+        std::iter::once(self.name.as_str()).chain(self.programs.iter().map(String::as_str)).collect::<Vec<_>>().join("\n")
+    }
+
+    fn parse(b: &[u8]) -> Option<Follow> {
+        let t = String::from_utf8_lossy(b);
+        let mut l = t.lines();
+        let name = l.next().filter(|n| !n.is_empty())?.to_string();
+        Some(Follow { name, programs: l.filter(|p| !p.is_empty()).map(str::to_lowercase).collect() })
+    }
 }
 
 /// A SID made only of what SIDs are made of, so that it can't name another folder
@@ -60,6 +91,7 @@ impl Sink {
             stores: Mutex::new(HashMap::new()),
             places: RwLock::new(HashMap::new()),
             compiled: RwLock::new(Arc::new(Places::default())),
+            follows: RwLock::new(Arc::new(HashMap::new())),
             generation: 0.into(),
             pending: Mutex::new(HashMap::new()),
             burst_files: Mutex::new(HashMap::new()),
@@ -75,6 +107,9 @@ impl Sink {
                 }
                 if let Some(st) = s.store(&sid) {
                     let list = Self::parse_places(&st.load_blob("places").unwrap_or_default());
+                    if let Some(f) = Follow::parse(&st.load_blob("follow").unwrap_or_default()) {
+                        Arc::make_mut(&mut *s.follows.write().unwrap()).insert(sid.clone(), f);
+                    }
                     if !list.is_empty() {
                         s.places.write().unwrap().insert(sid, list);
                     }
@@ -134,6 +169,17 @@ impl Sink {
         }
         self.places.write().unwrap().insert(sid.to_string(), list);
         self.recompile();
+        true
+    }
+
+    /// Sets the programs a user wants followed everywhere; returns false when it couldn't be kept
+    pub fn set_follow(&self, sid: &str, f: Follow) -> bool {
+        let Some(st) = self.store(sid) else { return false };
+        if st.save_blob("follow", f.text().as_bytes()).is_err() {
+            return false;
+        }
+        Arc::make_mut(&mut *self.follows.write().unwrap()).insert(sid.to_string(), f);
+        self.generation.fetch_add(1, std::sync::atomic::Ordering::Release);
         true
     }
 

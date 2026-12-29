@@ -22,6 +22,7 @@ Not cut off: {e}	Non coupé : {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Les conversations de {name} ne sont pas dans Documents\\{first}. Si vous les avez déplacées, ajoutez ce dossier à ses dossiers autorisés.
 {name} may now use {0}, from its next protected start (close it first if it is open).	{name} peut désormais utiliser {0}, dès son prochain lancement protégé (fermez-le d'abord s'il est ouvert).
 IMG_2042.jpg	IMG_2042.jpg
+Other places	Autres emplacements
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	Règles
@@ -89,7 +90,7 @@ Off	Désactivé
 Nothing recorded in the last 7 days	Rien d'enregistré ces 7 derniers jours
 None (or not read yet)	Aucun (ou pas encore lu)
 No program used them in the last 30 days	Aucun programme ne les a utilisés ces 30 derniers jours
-None yet. Flare records files only in these folders; Net keeps them closed	Aucun pour l'instant. La Fusée éclairante n'enregistre les fichiers que dans ces dossiers ; le Filet les garde fermés
+None yet. Flare records files in these folders; Net keeps them closed	Aucun pour l'instant. La Fusée éclairante enregistre les fichiers de ces dossiers ; le Filet les garde fermés
 service off: files not recorded	service arrêté : fichiers non enregistrés
 Flare's records	Enregistrements de la Fusée éclairante
 Add a program	Ajouter un programme
@@ -160,7 +161,7 @@ stopped {blocked}×	bloqué {blocked} fois
 {n} is using the microphone	{n} utilise le microphone
 {n} is using location	{n} utilise la localisation
 {0} in the last 30 days, latest: {1}	{0} ces 30 derniers jours, dernière : {1}
-{n}: {en_names} · Flare records files only in these folders	{n} : {en_names} · la Fusée éclairante n'enregistre les fichiers que dans ces dossiers
+{n}: {en_names} · Flare records files in these folders	{n} : {en_names} · la Fusée éclairante enregistre les fichiers de ces dossiers
 Programs ({0})	Programmes ({0})
 Programs that start by themselves ({0})	Programmes à démarrage automatique ({0})
 {0} programs, {1} times online	{0} programmes, {1} connexions
@@ -219,7 +220,7 @@ Manage	Gérer
 No records in the last 7 days.	Aucun enregistrement ces 7 derniers jours.
 No records in the chosen time.	Aucun enregistrement sur la période choisie.
 Nothing found.	Aucun résultat.
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	{today} aujourd'hui, {total_n} ces 7 derniers jours : {progs} programmes ont ouvert, modifié ou supprimé des fichiers de vos dossiers protégés.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	{today} aujourd'hui, {total_n} ces 7 derniers jours : {progs} programmes ont ouvert, modifié ou supprimé des fichiers.
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	{today} aujourd'hui, {total_n} ces 7 derniers jours : {progs} programmes ont lu le presse-papiers.
 Your protected folders: {places}	Vos dossiers protégés : {places}
 first time	première fois
@@ -357,7 +358,7 @@ Stop protecting	Ne plus protéger
 No program touched files here in the last 7 days.	Aucun programme n'a touché aux fichiers d'ici ces 7 derniers jours.
 Files here aren't recorded while the service isn't running.	Les fichiers d'ici ne sont pas enregistrés tant que le service est arrêté.
 Stopped (programs in a container)	Bloqués (programmes en conteneur)
-None yet. Programs in a container can't touch these; Flare records files only in these	Aucun pour l'instant. Les programmes en conteneur ne peuvent pas y toucher ; la Fusée éclairante n'enregistre les fichiers que dans ceux-ci
+None yet. Programs in a container can't touch these; Flare records files in these	Aucun pour l'instant. Les programmes en conteneur ne peuvent pas y toucher ; la Fusée éclairante enregistre les fichiers de ceux-ci
 opened	ouverts
 changed	modifiés
 deleted	supprimés
@@ -368,7 +369,7 @@ Protected folders ({0})	Dossiers protégés ({0})
 {0} · no longer protected, but the Flare service still records it	{0} · plus protégé, mais toujours enregistré par le service Fusée éclairante
 Programs that touched files here in the last 7 days ({0})	Programmes ayant touché aux fichiers d'ici ces 7 derniers jours ({0})
 stopped {n}×	bloqué {n} fois
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · fermés aux programmes en conteneur ; la Fusée éclairante n'enregistre les fichiers que dans ceux-ci
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · fermés aux programmes en conteneur ; la Fusée éclairante enregistre les fichiers de ceux-ci
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	Non compté : {0} accès des messageries à leurs propres conversations ; voir la page de chaque programme.
 Files here were used {0} times in the last 7 days	Les fichiers d'ici ont été utilisés {0} fois ces 7 derniers jours
 read	lus
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	Réseau : aucun nom de serv
 Devices: no camera, microphone or location use	Appareils : aucune utilisation de la caméra, du microphone ou de la localisation
 Its program file is unknown (it had ended), so it can't be protected.	Son fichier de programme est inconnu (il s'était terminé) : il ne peut pas être protégé.
 Protection	Protection
+Flare records the files it touches anywhere	La Fusée éclairante enregistre les fichiers qu'il touche, où qu'ils soient
 Cut off the network everywhere: offline however it is started	Couper le réseau partout : hors ligne quel que soit son mode de lancement
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Rien n'a changé : non confirmé, ou non pris en compte par le service. Il reste coupé du réseau.
 Needs the Flare service installed:	Nécessite l'installation du service Fusée éclairante :
@@ -420,6 +422,7 @@ Sites and folders	Sites et dossiers
 {w} more than {n} files	plus de {n} fichiers {w}
 {w} {n} files	{n} fichiers {w}
 {0}, last 7 days; paths start inside {place}.	{0}, 7 derniers jours ; chemins à partir de {place}.
+{0}, last 7 days, outside your protected folders.	{0}, 7 derniers jours, hors de vos dossiers protégés.
 Files {w} ({0})	Fichiers {w} ({0})
 Older records have no file names: {0} times.	Les anciens enregistrements n'ont pas de nom de fichier : {0} fois.
 Server names looked up ({0})	Noms de serveur recherchés ({0})

@@ -48,7 +48,12 @@ impl Home {
         let Some(a) = self.data.app(key) else {
             return body.child(self.dimtext(tr("没有这个程序的记录。", "No records of this program.")));
         };
-        body = body.child(self.dimtext(tr(&format!("{} 最近 7 天，路径从「{place}」算起。", a.name), &format!("{}, last 7 days; paths start inside {place}.", a.name))));
+        let inside = self.data.settings.places.iter().any(|p| p.name == place);
+        body = body.child(self.dimtext(if inside {
+            tr(&format!("{} 最近 7 天，路径从「{place}」算起。", a.name), &format!("{}, last 7 days; paths start inside {place}.", a.name))
+        } else {
+            tr(&format!("{} 最近 7 天，在你保护的文件夹以外。", a.name), &format!("{}, last 7 days, outside your protected folders.", a.name))
+        }));
         let mut any = false;
         for k in [Kind::Open, Kind::Read, Kind::Write, Kind::Delete] {
             let Some(s) = a.files.get(&(k, place.to_string())) else { continue };
@@ -358,7 +363,7 @@ impl Home {
             if !a.domains.is_empty() || !a.connects.is_empty() {
                 let mut top: Vec<(&String, &u32)> = a.domains.iter().chain(a.connects.iter()).collect();
                 top.sort_by(|x, y| y.1.cmp(x.1));
-                let names: Vec<&str> = top.iter().take(3).map(|(n, _)| n.as_str()).collect();
+                let names: Vec<String> = top.iter().take(3).map(|(n, _)| pg_core::shown_target(n, self.data.settings.lang)).collect();
                 menu = menu.child(self.menu_row("m-sites", "globe", c(FLARE), tr("网址和服务器", "Server names and servers"), tr(&format!("最多的：{}", names.join("、")), &format!("Most: {}", names.join(", "))), Some(self.count((a.domains.len() + a.connects.len()).to_string())), Page::Sub(Sub::Sites(a.key.clone())), cx));
             }
             for (i, p) in places.iter().enumerate() {
@@ -375,6 +380,15 @@ impl Home {
         let name = a.name.clone();
         let mut set = self.card().child(div().font_weight(FontWeight::SEMIBOLD).child(tr("保护", "Protection")));
         set = set.child(self.trust_toggle(&exe, cx));
+        if !self.data.settings.is_trusted(&exe) {
+            let on = self.data.settings.follows(&exe);
+            let e = exe.clone();
+            set = set.child(self.toggle("follow", tr("照明弹记下它在任何位置动过的文件", "Flare records the files it touches anywhere"), on).on_click(cx.listener(move |s, _: &ClickEvent, _, cx| {
+                s.data.settings.set_follow(&e, !on);
+                s.data.save();
+                cx.notify();
+            })));
+        }
         let cut = self.data.blocked_net(&exe).cloned();
         let svc_up = self.data.svc == crate::service::State::Running;
         let (ec, nc) = (exe.clone(), name.clone());

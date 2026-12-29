@@ -22,6 +22,7 @@ Not cut off: {e}	Не отключено от сети: {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Чатов {name} нет в «Документы\\{first}». Если вы их перенесли, добавьте ту папку в разрешенные.
 {name} may now use {0}, from its next protected start (close it first if it is open).	Программе {name} разрешено использовать {0} со следующего запуска под защитой (если она открыта, сначала закройте ее).
 IMG_2042.jpg	IMG_2042.jpg
+Other places	Другие места
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	Правила
@@ -89,7 +90,7 @@ Off	Выкл.
 Nothing recorded in the last 7 days	За последние 7 дней записей нет
 None (or not read yet)	Нет (или еще не прочитано)
 No program used them in the last 30 days	За последние 30 дней программы их не использовали
-None yet. Flare records files only in these folders; Net keeps them closed	Пока нет. Вспышка записывает файлы только в этих папках; Барьер держит их закрытыми
+None yet. Flare records files in these folders; Net keeps them closed	Пока нет. Вспышка записывает файлы в этих папках; Барьер держит их закрытыми
 service off: files not recorded	служба не работает: файлы не записываются
 Flare's records	Записи Вспышки
 Add a program	Добавить программу
@@ -160,7 +161,7 @@ stopped {blocked}×	заблокировано: {blocked} раз(а)
 {n} is using the microphone	{n} использует микрофон
 {n} is using location	{n} использует местоположение
 {0} in the last 30 days, latest: {1}	За последние 30 дней: {0}, последнее: {1}
-{n}: {en_names} · Flare records files only in these folders	{n}: {en_names} · Вспышка записывает файлы только в этих папках
+{n}: {en_names} · Flare records files in these folders	{n}: {en_names} · Вспышка записывает файлы в этих папках
 Programs ({0})	Программы ({0})
 Programs that start by themselves ({0})	Программы в автозагрузке ({0})
 {0} programs, {1} times online	Программ: {0}, выходов в сеть: {1}
@@ -219,7 +220,7 @@ Manage	Управлять
 No records in the last 7 days.	За последние 7 дней записей нет.
 No records in the chosen time.	За выбранный период записей нет.
 Nothing found.	Ничего не найдено.
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	Сегодня: {today}, за последние 7 дней: {total_n}. Программ, которые открыли, изменили или удалили файлы в защищенных папках: {progs}.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	Сегодня: {today}, за последние 7 дней: {total_n}. Программ, которые открыли, изменили или удалили файлы: {progs}.
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	Сегодня: {today}, за последние 7 дней: {total_n}. Программ, читавших буфер обмена: {progs}.
 Your protected folders: {places}	Ваши защищенные папки: {places}
 first time	впервые
@@ -357,7 +358,7 @@ Stop protecting	Снять защиту
 No program touched files here in the last 7 days.	За последние 7 дней программы не трогали файлы здесь.
 Files here aren't recorded while the service isn't running.	Пока служба не работает, файлы здесь не записываются.
 Stopped (programs in a container)	Заблокировано (программы в контейнере)
-None yet. Programs in a container can't touch these; Flare records files only in these	Пока нет. Программы в контейнере не могут их трогать; Вспышка записывает файлы только в них
+None yet. Programs in a container can't touch these; Flare records files in these	Пока нет. Программы в контейнере не могут их трогать; Вспышка записывает файлы в них
 opened	открыто
 changed	изменено
 deleted	удалено
@@ -368,7 +369,7 @@ Protected folders ({0})	Защищенные папки ({0})
 {0} · no longer protected, but the Flare service still records it	{0} · больше не защищена, но служба Вспышки еще записывает ее
 Programs that touched files here in the last 7 days ({0})	Программы, трогавшие файлы здесь за 7 дней ({0})
 stopped {n}×	заблокировано {n} раз(а)
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · закрыты для программ в контейнере; Вспышка записывает файлы только в них
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · закрыты для программ в контейнере; Вспышка записывает файлы в них
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	Не учтено: работа чат-программ со своими чатами ({0} раз(а)); подробнее — на странице каждой программы.
 Files here were used {0} times in the last 7 days	За последние 7 дней файлы здесь использовались {0} раз(а)
 read	прочитано
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	Сеть: адреса не
 Devices: no camera, microphone or location use	Устройства: камера, микрофон и местоположение не использовались
 Its program file is unknown (it had ended), so it can't be protected.	Файл программы неизвестен (она уже завершилась), поэтому ее нельзя защитить.
 Protection	Защита
+Flare records the files it touches anywhere	Вспышка записывает файлы, которые программа трогает где угодно
 Cut off the network everywhere: offline however it is started	Отключить от сети везде: без сети при любом запуске
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Ничего не изменено: нет подтверждения или служба не приняла изменение. Доступ к сети по-прежнему закрыт.
 Needs the Flare service installed:	Нужна установленная служба Вспышки:
@@ -420,6 +422,7 @@ Sites and folders	Сайты и папки
 {w} more than {n} files	{w} файлов: более {n}
 {w} {n} files	{w} файлов: {n}
 {0}, last 7 days; paths start inside {place}.	{0}, последние 7 дней; пути указаны относительно «{place}».
+{0}, last 7 days, outside your protected folders.	{0}, последние 7 дней, вне ваших защищенных папок.
 Files {w} ({0})	Файлы: {w} ({0})
 Older records have no file names: {0} times.	В старых записях нет имен файлов: {0} раз(а).
 Server names looked up ({0})	Запрошенные адреса ({0})

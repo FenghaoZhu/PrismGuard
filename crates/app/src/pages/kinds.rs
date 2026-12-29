@@ -55,7 +55,7 @@ impl Home {
         let today: u32 = ev.iter().filter(|e| pg_store::local_day(e.at) == self.data.today).map(|e| e.count.max(1)).sum();
         let (today, total_n) = (num(today), num(total));
         let what = match cat {
-            Cat::Files => tr(&format!("今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序打开、修改或删除了你保护的文件夹里的文件。"), &format!("{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.")),
+            Cat::Files => tr(&format!("今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序打开、修改或删除了文件。"), &format!("{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.")),
             _ => tr(&format!("今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序读了剪贴板。"), &format!("{today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.")),
         };
         let mut body = div().flex().flex_col().gap(px(12.)).child(div().text_color(t.text).child(what));

@@ -22,6 +22,7 @@ Not cut off: {e}	遮断されませんでした: {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	{name} のチャット履歴が「ドキュメント\\{first}」にありません。移動した場合は、そのフォルダーを許可するフォルダーに追加してください。
 {name} may now use {0}, from its next protected start (close it first if it is open).	{name} に {0} の使用を許可しました。次に保護して起動したときから有効です（開いている場合は先に閉じてください）。
 IMG_2042.jpg	IMG_2042.jpg
+Other places	その他の場所
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	ルール
@@ -89,7 +90,7 @@ Off	オフ
 Nothing recorded in the last 7 days	過去 7 日間の記録なし
 None (or not read yet)	なし（またはまだ読み取っていません）
 No program used them in the last 30 days	過去 30 日間に使用したプログラムはありません
-None yet. Flare records files only in these folders; Net keeps them closed	まだありません。照明弾はこれらのフォルダー内のファイルだけを記録し、遮断網はこれらへのアクセスを禁止します
+None yet. Flare records files in these folders; Net keeps them closed	まだありません。照明弾はこれらのフォルダー内のファイルを記録し、遮断網はこれらへのアクセスを禁止します
 service off: files not recorded	サービス停止中: ファイルは記録されません
 Flare's records	照明弾の記録
 Add a program	プログラムを追加
@@ -160,7 +161,7 @@ stopped {blocked}×	ブロック {blocked} 回
 {n} is using the microphone	{n} がマイクを使用中
 {n} is using location	{n} が位置情報を使用中
 {0} in the last 30 days, latest: {1}	過去 30 日間で {0} 回、最新: {1}
-{n}: {en_names} · Flare records files only in these folders	{n} 個: {en_names} · 照明弾はこれらのフォルダー内のファイルだけを記録します
+{n}: {en_names} · Flare records files in these folders	{n} 個: {en_names} · 照明弾はこれらのフォルダー内のファイルを記録します
 Programs ({0})	プログラム（{0} 個）
 Programs that start by themselves ({0})	自動起動するプログラム（{0} 個）
 {0} programs, {1} times online	{0} 個のプログラムが {1} 回接続
@@ -219,7 +220,7 @@ Manage	管理
 No records in the last 7 days.	過去 7 日間の記録はありません。
 No records in the chosen time.	選択した期間の記録はありません。
 Nothing found.	見つかりません。
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	今日 {today} 回、過去 7 日間で {total_n} 回：{progs} 個のプログラムが保護フォルダーのファイルを開く・変更・削除しました。
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	今日 {today} 回、過去 7 日間で {total_n} 回：{progs} 個のプログラムがファイルを開く・変更・削除しました。
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	今日 {today} 回、過去 7 日間で {total_n} 回：{progs} 個のプログラムがクリップボードを読みました。
 Your protected folders: {places}	保護フォルダー：{places}
 first time	初回
@@ -357,7 +358,7 @@ Stop protecting	保護を解除
 No program touched files here in the last 7 days.	過去 7 日間に、ここのファイルにアクセスしたプログラムはありません。
 Files here aren't recorded while the service isn't running.	サービスが停止している間、ここのファイルは記録されません。
 Stopped (programs in a container)	ブロックされたもの（コンテナー内のプログラム）
-None yet. Programs in a container can't touch these; Flare records files only in these	まだありません。コンテナー内のプログラムはこれらにアクセスできません。照明弾はこれらの中のファイルだけを記録します
+None yet. Programs in a container can't touch these; Flare records files in these	まだありません。コンテナー内のプログラムはこれらにアクセスできません。照明弾はこれらの中のファイルを記録します
 opened	開いた
 changed	変更した
 deleted	削除した
@@ -368,7 +369,7 @@ Protected folders ({0})	保護フォルダー（{0} 個）
 {0} · no longer protected, but the Flare service still records it	{0} · 保護は解除済みですが、照明弾サービスはまだ記録しています
 Programs that touched files here in the last 7 days ({0})	過去 7 日間に、ここのファイルにアクセスしたプログラム（{0} 個）
 stopped {n}×	ブロック {n} 回
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · コンテナー内のプログラムはアクセス不可。照明弾はこれらの中のファイルだけを記録します
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · コンテナー内のプログラムはアクセス不可。照明弾はこれらの中のファイルを記録します
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	チャット プログラムによる自身のチャット履歴の使用（{0} 回）は含みません。各プログラムのページを参照してください。
 Files here were used {0} times in the last 7 days	過去 7 日間に、ここのファイルが {0} 回使用されました
 read	読み取った
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	ネットワーク: サー�
 Devices: no camera, microphone or location use	デバイス: カメラ、マイク、位置情報の使用なし
 Its program file is unknown (it had ended), so it can't be protected.	プログラム ファイルが不明なため（すでに終了しています）、保護を設定できません。
 Protection	保護
+Flare records the files it touches anywhere	照明弾はこのプログラムがどこで触れたファイルも記録します
 Cut off the network everywhere: offline however it is started	ネットワークを完全に遮断: どこから起動してもネットワークに接続できません
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	変更されていません: 確認されなかったか、サービスが受け付けませんでした。ネットワークは遮断されたままです。
 Needs the Flare service installed:	照明弾サービスのインストールが必要です:
@@ -420,6 +422,7 @@ Sites and folders	サイトとフォルダー
 {w} more than {n} files	{n} 個を超えるファイルを{w}
 {w} {n} files	{n} 個のファイルを{w}
 {0}, last 7 days; paths start inside {place}.	{0}、過去 7 日間。パスは「{place}」から始まります。
+{0}, last 7 days, outside your protected folders.	{0}、過去 7 日間、保護フォルダーの外。
 Files {w} ({0})	{w}ファイル（{0} 個）
 Older records have no file names: {0} times.	以前の記録にはファイル名がありません: {0} 回。
 Server names looked up ({0})	照会したサーバー名（{0} 件）

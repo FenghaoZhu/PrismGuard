@@ -148,6 +148,21 @@ fn answer(sink: &Sink, c: &Client, req: &Value) -> Value {
             })
         }
         "places" => json!({"ok": true, "places": sink.places_of(me).iter().map(|p| json!({"name": p.name, "path": p.path})).collect::<Vec<_>>()}),
+        "follow" => {
+            if !valid_sid(me) {
+                return no("unknown user");
+            }
+            // only the user's own processes are followed, into their own records: nothing they couldn't see anyway
+            let name = req["name"].as_str().unwrap_or("").trim();
+            let programs: Vec<String> = req["programs"].as_array().into_iter().flatten().filter_map(|p| p.as_str()).map(|p| p.trim().to_lowercase()).filter(|p| !p.is_empty() && p.len() < 400 && !p.contains(['\t', '\n', '\r'])).take(crate::sink::Follow::MOST).collect();
+            if name.is_empty() || name.chars().count() > 40 || name.contains(['\t', '\n', '\r']) {
+                return no("bad name");
+            }
+            if !sink.set_follow(me, crate::sink::Follow { name: name.to_string(), programs }) {
+                return no("could not keep the list");
+            }
+            json!({"ok": true})
+        }
         "watch" => {
             if !valid_sid(me) {
                 return no("unknown user");

@@ -22,6 +22,7 @@ Not cut off: {e}	차단하지 못함: {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	‘문서\\{first}’에 {name}의 채팅 기록이 없습니다. 다른 곳으로 옮겼다면 그 폴더를 허용된 폴더에 추가하세요.
 {name} may now use {0}, from its next protected start (close it first if it is open).	이제 {name}에서 {0}을(를) 사용할 수 있습니다. 다음에 보호 상태로 시작할 때부터 적용됩니다(실행 중이면 먼저 닫으세요).
 IMG_2042.jpg	IMG_2042.jpg
+Other places	기타 위치
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	규칙
@@ -89,7 +90,7 @@ Off	꺼짐
 Nothing recorded in the last 7 days	최근 7일간 기록 없음
 None (or not read yet)	없음(또는 아직 읽지 못함)
 No program used them in the last 30 days	최근 30일간 사용한 프로그램 없음
-None yet. Flare records files only in these folders; Net keeps them closed	아직 없습니다. 조명탄은 이 폴더의 파일만 기록하고, 차단망은 이 폴더를 막아 둡니다
+None yet. Flare records files in these folders; Net keeps them closed	아직 없습니다. 조명탄은 이 폴더의 파일을 기록하고, 차단망은 이 폴더를 막아 둡니다
 service off: files not recorded	서비스 꺼짐: 파일 기록 안 함
 Flare's records	조명탄 기록
 Add a program	프로그램 추가
@@ -160,7 +161,7 @@ stopped {blocked}×	{blocked}회 차단
 {n} is using the microphone	{n}에서 마이크 사용 중
 {n} is using location	{n}에서 위치 사용 중
 {0} in the last 30 days, latest: {1}	최근 30일간 {0}회, 마지막: {1}
-{n}: {en_names} · Flare records files only in these folders	{n}개: {en_names} · 조명탄은 이 폴더의 파일만 기록합니다
+{n}: {en_names} · Flare records files in these folders	{n}개: {en_names} · 조명탄은 이 폴더의 파일을 기록합니다
 Programs ({0})	프로그램({0}개)
 Programs that start by themselves ({0})	자동으로 시작되는 프로그램({0}개)
 {0} programs, {1} times online	프로그램 {0}개, 인터넷 연결 {1}회
@@ -219,7 +220,7 @@ Manage	관리
 No records in the last 7 days.	최근 7일간 기록이 없습니다.
 No records in the chosen time.	선택한 기간에 기록이 없습니다.
 Nothing found.	찾을 수 없습니다.
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	오늘 {today}회, 최근 7일 {total_n}회: 프로그램 {progs}개가 보호 폴더의 파일을 열거나 바꾸거나 지웠습니다.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	오늘 {today}회, 최근 7일 {total_n}회: 프로그램 {progs}개가 파일을 열거나 바꾸거나 지웠습니다.
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	오늘 {today}회, 최근 7일 {total_n}회: 프로그램 {progs}개가 클립보드를 읽었습니다.
 Your protected folders: {places}	보호 폴더: {places}
 first time	처음
@@ -357,7 +358,7 @@ Stop protecting	보호 해제
 No program touched files here in the last 7 days.	최근 7일간 이곳의 파일에 접근한 프로그램이 없습니다.
 Files here aren't recorded while the service isn't running.	서비스가 실행 중이 아닐 때는 이곳의 파일이 기록되지 않습니다.
 Stopped (programs in a container)	차단됨(컨테이너 안의 프로그램)
-None yet. Programs in a container can't touch these; Flare records files only in these	아직 없습니다. 컨테이너 안의 프로그램은 이 폴더에 접근할 수 없으며, 조명탄은 이 폴더의 파일만 기록합니다
+None yet. Programs in a container can't touch these; Flare records files in these	아직 없습니다. 컨테이너 안의 프로그램은 이 폴더에 접근할 수 없으며, 조명탄은 이 폴더의 파일을 기록합니다
 opened	열기
 changed	수정
 deleted	삭제
@@ -368,7 +369,7 @@ Protected folders ({0})	보호 폴더({0}개)
 {0} · no longer protected, but the Flare service still records it	{0} · 보호되지 않지만 조명탄 서비스가 계속 기록 중
 Programs that touched files here in the last 7 days ({0})	최근 7일간 이곳의 파일에 접근한 프로그램({0}개)
 stopped {n}×	{n}회 차단
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · 컨테이너 안의 프로그램에는 막혀 있으며, 조명탄은 이 폴더의 파일만 기록합니다
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · 컨테이너 안의 프로그램에는 막혀 있으며, 조명탄은 이 폴더의 파일을 기록합니다
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	채팅 프로그램이 자체 채팅 기록을 사용한 {0}회는 제외했습니다. 각 프로그램 페이지에서 확인하세요.
 Files here were used {0} times in the last 7 days	최근 7일간 이곳의 파일 사용 {0}회
 read	읽기
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	네트워크: 조회한 웹
 Devices: no camera, microphone or location use	장치: 카메라, 마이크, 위치 사용 없음
 Its program file is unknown (it had ended), so it can't be protected.	프로그램 파일을 알 수 없어(이미 종료됨) 보호할 수 없습니다.
 Protection	보호
+Flare records the files it touches anywhere	조명탄이 이 프로그램이 어디서든 건드린 파일을 기록합니다
 Cut off the network everywhere: offline however it is started	네트워크 완전 차단: 어떻게 시작하든 네트워크에 연결할 수 없음
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	변경되지 않음: 확인되지 않았거나 서비스가 받아들이지 않았습니다. 여전히 네트워크가 차단되어 있습니다.
 Needs the Flare service installed:	조명탄 서비스를 설치해야 합니다:
@@ -420,6 +422,7 @@ Sites and folders	사이트 및 폴더
 {w} more than {n} files	파일 {n}개 이상 {w}
 {w} {n} files	파일 {n}개 {w}
 {0}, last 7 days; paths start inside {place}.	{0}, 최근 7일. 경로는 ‘{place}’ 기준입니다.
+{0}, last 7 days, outside your protected folders.	{0}, 최근 7일, 보호 폴더 밖.
 Files {w} ({0})	파일 {w}({0}개)
 Older records have no file names: {0} times.	이전 기록에는 파일 이름이 없습니다: {0}회.
 Server names looked up ({0})	조회한 웹 주소({0}개)

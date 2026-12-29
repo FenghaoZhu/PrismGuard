@@ -22,6 +22,7 @@ Not cut off: {e}	Nicht vom Netz getrennt: {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Die Chats von {name} liegen nicht in Dokumente\\{first}. Falls Sie sie verschoben haben, fügen Sie den Ordner zu seinen erlaubten Ordnern hinzu.
 {name} may now use {0}, from its next protected start (close it first if it is open).	{name} darf jetzt {0} nutzen, ab dem nächsten geschützten Start (vorher schließen, falls es geöffnet ist).
 IMG_2042.jpg	IMG_2042.jpg
+Other places	Andere Orte
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	Regeln
@@ -89,7 +90,7 @@ Off	Aus
 Nothing recorded in the last 7 days	In den letzten 7 Tagen nichts aufgezeichnet
 None (or not read yet)	Keine (oder noch nicht gelesen)
 No program used them in the last 30 days	In den letzten 30 Tagen von keinem Programm genutzt
-None yet. Flare records files only in these folders; Net keeps them closed	Noch keine. Die Leuchtrakete zeichnet nur Dateien in diesen Ordnern auf; das Fangnetz hält sie verschlossen
+None yet. Flare records files in these folders; Net keeps them closed	Noch keine. Die Leuchtrakete zeichnet Dateien in diesen Ordnern auf; das Fangnetz hält sie verschlossen
 service off: files not recorded	Dienst aus: Dateien nicht aufgezeichnet
 Flare's records	Aufzeichnungen der Leuchtrakete
 Add a program	Programm hinzufügen
@@ -160,7 +161,7 @@ stopped {blocked}×	{blocked}× gestoppt
 {n} is using the microphone	{n} nutzt das Mikrofon
 {n} is using location	{n} nutzt den Standort
 {0} in the last 30 days, latest: {1}	{0} in den letzten 30 Tagen, zuletzt: {1}
-{n}: {en_names} · Flare records files only in these folders	{n}: {en_names} · Leuchtrakete zeichnet nur Dateien in diesen Ordnern auf
+{n}: {en_names} · Flare records files in these folders	{n}: {en_names} · Leuchtrakete zeichnet Dateien in diesen Ordnern auf
 Programs ({0})	Programme ({0})
 Programs that start by themselves ({0})	Automatisch startende Programme ({0})
 {0} programs, {1} times online	{0} Programme, {1}-mal online
@@ -219,7 +220,7 @@ Manage	Verwalten
 No records in the last 7 days.	Keine Aufzeichnungen in den letzten 7 Tagen.
 No records in the chosen time.	Keine Aufzeichnungen im gewählten Zeitraum.
 Nothing found.	Nichts gefunden.
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	{today} heute, {total_n} in den letzten 7 Tagen: {progs} Programme haben Dateien in Ihren geschützten Ordnern geöffnet, geändert oder gelöscht.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	{today} heute, {total_n} in den letzten 7 Tagen: {progs} Programme haben Dateien geöffnet, geändert oder gelöscht.
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	{today} heute, {total_n} in den letzten 7 Tagen: {progs} Programme haben die Zwischenablage gelesen.
 Your protected folders: {places}	Ihre geschützten Ordner: {places}
 first time	erstmals
@@ -357,7 +358,7 @@ Stop protecting	Nicht mehr schützen
 No program touched files here in the last 7 days.	In den letzten 7 Tagen hat kein Programm auf Dateien hier zugegriffen.
 Files here aren't recorded while the service isn't running.	Dateien hier werden nicht aufgezeichnet, solange der Dienst nicht läuft.
 Stopped (programs in a container)	Gestoppt (Programme im Container)
-None yet. Programs in a container can't touch these; Flare records files only in these	Noch keine. Programme im Container können nicht darauf zugreifen; die Leuchtrakete zeichnet nur Dateien darin auf
+None yet. Programs in a container can't touch these; Flare records files in these	Noch keine. Programme im Container können nicht darauf zugreifen; die Leuchtrakete zeichnet Dateien darin auf
 opened	geöffnet
 changed	geändert
 deleted	gelöscht
@@ -368,7 +369,7 @@ Protected folders ({0})	Geschützte Ordner ({0})
 {0} · no longer protected, but the Flare service still records it	{0} · nicht mehr geschützt, aber der Leuchtrakete-Dienst zeichnet ihn weiter auf
 Programs that touched files here in the last 7 days ({0})	Programme mit Zugriff auf Dateien hier, letzte 7 Tage ({0})
 stopped {n}×	{n}× gestoppt
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · für Programme im Container verschlossen; Leuchtrakete zeichnet nur Dateien darin auf
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · für Programme im Container verschlossen; Leuchtrakete zeichnet Dateien darin auf
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	Nicht gezählt: Chatprogramme mit ihren eigenen Chatdaten ({0}×); siehe die Seite des jeweiligen Programms.
 Files here were used {0} times in the last 7 days	Auf Dateien hier wurde in den letzten 7 Tagen {0}-mal zugegriffen
 read	gelesen
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	Netzwerk: keine Servernamen
 Devices: no camera, microphone or location use	Geräte: keine Nutzung von Kamera, Mikrofon oder Standort
 Its program file is unknown (it had ended), so it can't be protected.	Seine Programmdatei ist unbekannt (es war bereits beendet), daher kann es nicht geschützt werden.
 Protection	Schutz
+Flare records the files it touches anywhere	Leuchtrakete zeichnet die Dateien auf, die es irgendwo anfasst
 Cut off the network everywhere: offline however it is started	Überall vom Netz trennen: offline, egal wie es gestartet wird
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Nichts geändert: nicht bestätigt, oder der Dienst hat es nicht übernommen. Es ist weiterhin vom Netz getrennt.
 Needs the Flare service installed:	Erfordert den installierten Leuchtrakete-Dienst:
@@ -420,6 +422,7 @@ Sites and folders	Websites und Ordner
 {w} more than {n} files	mehr als {n} Dateien {w}
 {w} {n} files	{n} Dateien {w}
 {0}, last 7 days; paths start inside {place}.	{0}, letzte 7 Tage; Pfade beginnen in „{place}“.
+{0}, last 7 days, outside your protected folders.	{0}, letzte 7 Tage, außerhalb Ihrer geschützten Ordner.
 Files {w} ({0})	Dateien – {w} ({0})
 Older records have no file names: {0} times.	Ältere Aufzeichnungen ohne Dateinamen: {0}-mal.
 Server names looked up ({0})	Abgefragte Servernamen ({0})

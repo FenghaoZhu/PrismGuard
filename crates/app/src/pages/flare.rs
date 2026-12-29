@@ -189,9 +189,9 @@ impl Home {
         let etc = if places.len() > 4 { "…" } else { "" };
         let (n, zh_names, en_names) = (places.len(), format!("{}{etc}", pnames.join("、")), format!("{}{etc}", pnames.join(pg_core::i18n::sep())));
         let place_what = if places.is_empty() {
-            tr("还没有。照明弹只记这些文件夹里的文件，拦截网对它们关着", "None yet. Flare records files only in these folders; Net keeps them closed")
+            tr("还没有。照明弹记这些文件夹里的文件，拦截网对它们关着", "None yet. Flare records files in these folders; Net keeps them closed")
         } else {
-            tr(&format!("{n} 个：{zh_names} · 照明弹只记这些文件夹里的文件"), &format!("{n}: {en_names} · Flare records files only in these folders"))
+            tr(&format!("{n} 个：{zh_names} · 照明弹记这些文件夹里的文件"), &format!("{n}: {en_names} · Flare records files in these folders"))
         };
         let svc_on = self.data.svc == crate::service::State::Running;
         let place_chip = if svc_on { None } else { Some(self.chip(tr("服务没运行，不记文件", "service off: files not recorded"), tone(Outcome::Seen)).into_any_element()) };

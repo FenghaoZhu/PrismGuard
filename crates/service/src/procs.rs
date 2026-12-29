@@ -10,6 +10,8 @@ use windows_sys::Win32::System::Threading::*;
 #[derive(Debug, Default)]
 pub struct Proc {
     pub exe: String,
+    /// The path, lower case
+    pub low: String,
     name: std::sync::OnceLock<String>,
     pub pid: u32,
     /// "S-1-5-21-…"; empty when Windows wouldn't tell
@@ -100,10 +102,11 @@ impl Proc {
 }
 
 fn make(pid: u32, exe: String, sid: String) -> Proc {
-    let dir = exe.rfind('\\').map(|i| exe[..=i].to_lowercase()).unwrap_or_default();
+    let low = exe.to_lowercase();
+    let dir = low.rfind('\\').map(|i| low[..=i].to_string()).unwrap_or_default();
     // asked while the process runs (when the kernel says it started), so that a tool that ends quickly still has it
     let parent = if pg_core::is_tool(&exe) { pg_win::starter(pid) } else { None };
-    Proc { exe, name: Default::default(), pid, sid, dir, parent, actor: Default::default() }
+    Proc { exe, low, name: Default::default(), pid, sid, dir, parent, actor: Default::default() }
 }
 
 /// Whose doing a process's actions are: the program a tool works for (Claude Code's bash, an editor's git; see

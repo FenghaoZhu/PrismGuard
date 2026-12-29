@@ -148,6 +148,7 @@ impl Data {
         d.stamp = d.read_stamp();
         d.read_system(true);
         crate::service::want(&d.settings.places);
+        d.want_follow();
         crate::service::start(DAYS);
         d.read_new(true);
         d.check_agent();
@@ -162,6 +163,7 @@ impl Data {
         d.status.insert("dns".into(), "etw".into());
         // made-up decisions, so that the Net and Rules pages show something
         d.settings.places = vec![Place::new("照片", r"D:\示例\照片"), Place::new("工作文档", r"D:\示例\工作"), Place::new("SSH 密钥", r"D:\示例\.ssh")];
+        d.settings.set_follow(r"C:\Program Files\示例助手\示例助手.exe", true);
         let disk = r"C:\Program Files\示例网盘\示例网盘.exe";
         let r = d.settings.app_mut(disk, "示例网盘");
         r.contained = true;
@@ -524,8 +526,16 @@ impl Data {
             self.stamp = self.read_stamp();
             self.fresh = false;
             crate::service::want(&self.settings.places);
+            self.want_follow();
         }
         self.rebuild();
+    }
+
+    /// Tells the service which programs to follow everywhere, and what to call the files outside the protected folders
+    fn want_follow(&self) {
+        let l = self.settings.lang;
+        let name = if l == pg_core::Lang::Zh { "其他位置".to_string() } else { pg_core::i18n::te_in(l, "Other places") };
+        crate::service::want_follow(self.settings.followed(), name);
     }
 
     /// Deletes every record of this computer's PrismGuard (yours: what the tray program and PrismGuardRun wrote, and

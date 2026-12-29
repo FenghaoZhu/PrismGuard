@@ -3546,7 +3546,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pg-agent"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "pg-core",
  "pg-store",
@@ -3558,18 +3558,18 @@ dependencies = [
 
 [[package]]
 name = "pg-core"
-version = "0.0.20"
+version = "0.0.21"
 
 [[package]]
 name = "pg-inject"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "windows-sys 0.61.2",
 ]
 
 [[package]]
 name = "pg-mask"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "minhook",
  "pg-inject",
@@ -3578,7 +3578,7 @@ dependencies = [
 
 [[package]]
 name = "pg-run"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "mxc-sdk",
  "pg-core",
@@ -3591,7 +3591,7 @@ dependencies = [
 
 [[package]]
 name = "pg-service"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "pg-core",
  "pg-store",
@@ -3602,7 +3602,7 @@ dependencies = [
 
 [[package]]
 name = "pg-store"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "pg-core",
  "windows-sys 0.61.2",
@@ -3610,7 +3610,7 @@ dependencies = [
 
 [[package]]
 name = "pg-win"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "pg-core",
  "serde_json",
@@ -3759,7 +3759,7 @@ checksum = "e8cf8e6a8aa66ce33f63993ffc4ea4271eb5b0530a9002db8455ea6050c77bfa"
 
 [[package]]
 name = "prismguard"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "embed-resource",
  "gpui",
@@ -3777,7 +3777,7 @@ dependencies = [
 
 [[package]]
 name = "prismguard-setup"
-version = "0.0.20"
+version = "0.0.21"
 dependencies = [
  "embed-resource",
  "miniz_oxide 0.8.9",

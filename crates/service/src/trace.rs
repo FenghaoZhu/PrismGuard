@@ -169,6 +169,7 @@ pub fn run(sink: Arc<Sink>) -> Result<(), u32> {
 struct Local {
     generation: u64,
     places: Arc<crate::places::Places>,
+    follows: Arc<std::collections::HashMap<String, crate::sink::Follow>>,
     path: Vec<u16>,
     drives: Vec<(String, String)>,
     me: u32,
@@ -227,10 +228,10 @@ fn file(sink: &Sink, id: u16, pid: u32, data: &[u8], at: u64) {
         let mut g = cell.borrow_mut();
         let gen_now = sink.generation.load(Ordering::Acquire);
         if g.as_ref().is_none_or(|l| l.generation != gen_now) {
-            *g = Some(Local { generation: gen_now, places: sink.compiled.read().unwrap().clone(), path: Vec::with_capacity(260), drives: crate::sink::drives(), me: std::process::id() });
+            *g = Some(Local { generation: gen_now, places: sink.compiled.read().unwrap().clone(), follows: sink.follows.read().unwrap().clone(), path: Vec::with_capacity(260), drives: crate::sink::drives(), me: std::process::id() });
         }
         let l = g.as_mut().unwrap();
-        if l.places.is_empty() || pid == l.me {
+        if (l.places.is_empty() && l.follows.is_empty()) || pid == l.me {
             return;
         }
         let places = l.places.clone();
@@ -238,6 +239,10 @@ fn file(sink: &Sink, id: u16, pid: u32, data: &[u8], at: u64) {
         let mut hits: Vec<(&Watch, usize)> = Vec::new();
         places.find(path, &mut hits);
         if hits.is_empty() {
+            // outside the protected folders: only the programs followed everywhere (Claude)
+            if !l.follows.is_empty() {
+                crate::elsewhere::record(sink, &l.follows, &l.drives, pid, kind, path, at);
+            }
             return;
         }
         let p = procs::get(pid);

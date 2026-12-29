@@ -48,6 +48,12 @@ pub(crate) fn sample() -> Vec<Event> {
     for i in 0..60 {
         v.push(e(26_000 + i * 700, "示例助手", Kind::Connect, pg_core::PROXY, Outcome::Seen, i == 0));
     }
+    // and, followed everywhere, reading and changing files of a project outside the protected folders
+    let project = [r"D:\示例\项目\README.md", r"D:\示例\项目\src\main.rs", r"D:\示例\项目\src\lib.rs", r"D:\示例\项目\notes.txt"];
+    for i in 0..24u64 {
+        let kind = if i % 4 == 3 { Kind::Write } else { Kind::Open };
+        v.push(e(27_000 + i * 1500, "示例助手", kind, &pg_core::file_target("其他位置", project[i as usize % 4]), Outcome::Seen, i == 0));
+    }
     v.extend(sample_week(pg_store::now()));
     v.sort_by_key(|e| e.at);
     v

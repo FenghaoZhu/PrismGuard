@@ -64,6 +64,18 @@ pub struct Settings {
     pub look: Look,
     /// The installed PrismGuard asks GitHub once a day whether there is a new version
     pub updates: bool,
+    /// Programs whose files Flare records wherever they are, not only in the protected folders: their paths, lower case
+    pub follow: Vec<String>,
+    /// Programs followed from the start (FOLLOWED, by file name) that you don't want followed
+    pub follow_off: Vec<String>,
+}
+
+/// Programs followed from the start, by file name (lower case), whatever folder or version they are in: AI assistants,
+/// which read and write files of yours all the time (Claude's desktop app and Claude Code are both claude.exe)
+pub const FOLLOWED: [&str; 1] = ["claude.exe"];
+
+fn file_of(exe: &str) -> String {
+    exe.rsplit('\\').next().unwrap_or(exe).to_lowercase()
 }
 
 /// What is behind the window's pages
@@ -124,7 +136,7 @@ impl Look {
 /// three tools on (each program is still off until you turn it on)
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { lang: Lang::Zh, places: vec![], apps: vec![], autostart: false, notify: false, flare: true, net: true, mask: true, trusted: vec![], trust_off: vec![], look: Look::default(), updates: true }
+        Settings { lang: Lang::Zh, places: vec![], apps: vec![], autostart: false, notify: false, flare: true, net: true, mask: true, trusted: vec![], trust_off: vec![], look: Look::default(), updates: true, follow: vec![], follow_off: vec![] }
     }
 }
 
@@ -133,6 +145,32 @@ impl Settings {
     /// didn't take off
     pub fn is_trusted(&self, exe: &str) -> bool {
         !exe.is_empty() && (self.trusted.iter().any(|t| t.eq_ignore_ascii_case(exe)) || trusted_builtin(exe).is_some_and(|t| !self.trust_off.iter().any(|o| o == t.id)))
+    }
+
+    /// Whether Flare records this program's files wherever they are
+    pub fn follows(&self, exe: &str) -> bool {
+        let f = file_of(exe);
+        (FOLLOWED.contains(&f.as_str()) && !self.follow_off.contains(&f)) || self.follow.iter().any(|x| x.eq_ignore_ascii_case(exe))
+    }
+
+    pub fn set_follow(&mut self, exe: &str, on: bool) {
+        let (f, e) = (file_of(exe), exe.to_lowercase());
+        if FOLLOWED.contains(&f.as_str()) {
+            self.follow_off.retain(|x| *x != f);
+            if !on {
+                self.follow_off.push(f);
+            }
+        } else {
+            self.follow.retain(|x| *x != e);
+            if on {
+                self.follow.push(e);
+            }
+        }
+    }
+
+    /// What the service follows: file names (no '\\') of the programs followed from the start, and paths
+    pub fn followed(&self) -> Vec<String> {
+        FOLLOWED.iter().filter(|f| !self.follow_off.iter().any(|o| o == *f)).map(|f| f.to_string()).chain(self.follow.iter().cloned()).collect()
     }
 
     pub fn app(&self, exe: &str) -> Option<&AppRule> {
@@ -175,6 +213,12 @@ impl Settings {
         for t in &self.trust_off {
             s += &format!("trust-off\t{}\n", clean(t));
         }
+        for t in &self.follow {
+            s += &format!("follow\t{}\n", clean(t));
+        }
+        for t in &self.follow_off {
+            s += &format!("follow-off\t{}\n", clean(t));
+        }
         s += &self.look.to_text();
         for a in &self.apps {
             let b = |v: bool| if v { "1" } else { "0" };
@@ -202,6 +246,8 @@ impl Settings {
                 "place" if f.len() == 3 => s.places.push(Place { name: f[1].into(), path: f[2].into() }),
                 "trusted" if f.len() == 2 => s.trusted.push(f[1].to_lowercase()),
                 "trust-off" if f.len() == 2 => s.trust_off.push(f[1].into()),
+                "follow" if f.len() == 2 => s.follow.push(f[1].to_lowercase()),
+                "follow-off" if f.len() == 2 => s.follow_off.push(f[1].to_lowercase()),
                 l if l.starts_with("look ") => s.look = Look::from_text(l),
                 // the mask field came later: settings saved before have 7 fields
                 "app" if f.len() == 7 || f.len() == 8 => s.apps.push(AppRule {
@@ -258,10 +304,19 @@ mod tests {
         on.net = false;
         on.mask = false;
         on.app_mut(r"C:\Demo\rogue.exe", "示例").always = true;
+        // followed programs: Claude from the start, in any folder; others by path
+        let claude = r"C:\Users\example\AppData\Local\Demo\9.9\claude.exe";
+        assert!(on.follows(claude) && on.follows(r"C:\Program Files\WindowsApps\Demo\Claude.exe"));
+        assert!(!on.follows(r"C:\Demo\helper.exe"));
+        on.set_follow(claude, false);
+        on.set_follow(r"C:\Demo\Helper.exe", true);
+        assert!(!on.follows(r"D:\other\claude.exe") && on.follows(r"c:\demo\helper.exe"));
+        assert_eq!(on.followed(), vec![r"c:\demo\helper.exe".to_string()]);
         on.look = Look { light: true, backdrop: Backdrop::Mica, clear: 2, accent: 3 };
         on.updates = false;
         let back = Settings::from_text(&on.to_text());
         assert_eq!(back.look, on.look);
+        assert_eq!((&back.follow, &back.follow_off), (&on.follow, &on.follow_off));
         assert!(back.flare && !back.net && !back.mask && back.apps[0].always && !back.apps[0].masked());
         assert!(!back.updates && Settings::default().updates && Settings::from_text("").updates, "update checks are on unless switched off");
         assert!(Settings::default().flare && Settings::default().net && Settings::default().mask);

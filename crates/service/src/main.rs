@@ -11,6 +11,7 @@
 //!   PrismGuardService --blocks               how many of its network filters Windows holds (tests)
 //!   --data <folder>   keep the records there instead of %ProgramData%\PrismGuard (kept in the service's command line)
 //!   --pipe <name>     answer on another pipe (tests; clients then need PRISMGUARD_PIPE)
+mod elsewhere;
 mod folder;
 mod guard;
 mod pipe;

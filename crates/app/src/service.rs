@@ -46,12 +46,16 @@ pub struct Shared {
     /// Places the window wants watched (the protected folders); sent when they change
     pub wanted: Vec<Place>,
     pub wanted_changed: bool,
+    /// Programs the window wants followed everywhere, and the name of the files outside the protected folders; sent
+    /// when they change
+    pub follow: (Vec<String>, String),
+    pub follow_changed: bool,
     /// Programs cut off the network, yours; and how many others cut off
     pub blocks: Vec<Block>,
     pub other_blocks: u64,
 }
 
-pub static SHARED: Mutex<Shared> = Mutex::new(Shared { state: State::Unknown, status: Value::Null, events: 0, lost: 0, places: vec![], refused: vec![], news: vec![], wanted: vec![], wanted_changed: false, blocks: vec![], other_blocks: 0 });
+pub static SHARED: Mutex<Shared> = Mutex::new(Shared { state: State::Unknown, status: Value::Null, events: 0, lost: 0, places: vec![], refused: vec![], news: vec![], wanted: vec![], wanted_changed: false, follow: (vec![], String::new()), follow_changed: false, blocks: vec![], other_blocks: 0 });
 
 /// The service's name in Windows' service manager
 pub const SERVICE: &str = "PrismGuardService";
@@ -81,6 +85,15 @@ pub fn want(places: &[Place]) {
         if s.wanted != places {
             s.wanted = places.to_vec();
             s.wanted_changed = true;
+        }
+    });
+}
+
+pub fn want_follow(programs: Vec<String>, name: String) {
+    with(|s| {
+        if s.follow != (programs.clone(), name.clone()) {
+            s.follow = (programs, name);
+            s.follow_changed = true;
         }
     });
 }
@@ -132,6 +145,14 @@ fn follow(days: i64) {
                 if let Some(r) = c.ask(&json!({"op": "watch", "places": list})) {
                     refused = Some(r["refused"].as_array().map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default());
                 }
+            }
+            // the programs followed everywhere (a service older than 0.0.21 doesn't know them: nothing happens)
+            if let Some((programs, name)) = with(|s| (first || s.follow_changed).then(|| {
+                s.follow_changed = false;
+                s.follow.clone()
+            })) && !name.is_empty()
+            {
+                c.ask(&json!({"op": "follow", "programs": programs, "name": name}));
             }
             let places: Vec<Place> = c.ask(&json!({"op": "places"})).and_then(|r| r["places"].as_array().cloned()).unwrap_or_default().iter().filter_map(|p| Some(Place::new(p["name"].as_str()?, p["path"].as_str()?))).collect();
             let (blocks, other_blocks) = blocks_of(&c.ask(&json!({"op": "blocks"})).unwrap_or_default());

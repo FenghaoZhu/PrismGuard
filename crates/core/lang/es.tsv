@@ -22,6 +22,7 @@ Not cut off: {e}	No se desconectó: {e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	Los chats de {name} no están en Documentos\\{first}. Si los moviste, agrega esa carpeta a sus carpetas permitidas.
 {name} may now use {0}, from its next protected start (close it first if it is open).	{name} ya puede usar {0} desde su próximo inicio protegido (ciérralo antes si está abierto).
 IMG_2042.jpg	IMG_2042.jpg
+Other places	Otros lugares
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	Reglas
@@ -89,7 +90,7 @@ Off	Desactivado
 Nothing recorded in the last 7 days	Nada registrado en los últimos 7 días
 None (or not read yet)	Ninguno (o aún no se ha leído)
 No program used them in the last 30 days	Ningún programa los usó en los últimos 30 días
-None yet. Flare records files only in these folders; Net keeps them closed	Nada todavía. Bengala solo registra archivos en estas carpetas; Barrera las mantiene cerradas
+None yet. Flare records files in these folders; Net keeps them closed	Nada todavía. Bengala registra archivos en estas carpetas; Barrera las mantiene cerradas
 service off: files not recorded	servicio detenido: no se registran archivos
 Flare's records	Registros de Bengala
 Add a program	Agregar un programa
@@ -160,7 +161,7 @@ stopped {blocked}×	bloqueado {blocked} veces
 {n} is using the microphone	{n} está usando el micrófono
 {n} is using location	{n} está usando la ubicación
 {0} in the last 30 days, latest: {1}	{0} en los últimos 30 días; el último: {1}
-{n}: {en_names} · Flare records files only in these folders	{n}: {en_names} · Bengala solo registra archivos en estas carpetas
+{n}: {en_names} · Flare records files in these folders	{n}: {en_names} · Bengala registra archivos en estas carpetas
 Programs ({0})	Programas ({0})
 Programs that start by themselves ({0})	Programas que se inician solos ({0})
 {0} programs, {1} times online	{0} programas, {1} conexiones
@@ -219,7 +220,7 @@ Manage	Administrar
 No records in the last 7 days.	No hay registros en los últimos 7 días.
 No records in the chosen time.	No hay registros en el periodo elegido.
 Nothing found.	No se encontró nada.
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	{today} hoy, {total_n} en los últimos 7 días: {progs} programas abrieron, cambiaron o eliminaron archivos de tus carpetas protegidas.
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	{today} hoy, {total_n} en los últimos 7 días: {progs} programas abrieron, cambiaron o eliminaron archivos.
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	{today} hoy, {total_n} en los últimos 7 días: {progs} programas leyeron el portapapeles.
 Your protected folders: {places}	Tus carpetas protegidas: {places}
 first time	primera vez
@@ -357,7 +358,7 @@ Stop protecting	Dejar de proteger
 No program touched files here in the last 7 days.	Ningún programa tocó archivos de aquí en los últimos 7 días.
 Files here aren't recorded while the service isn't running.	Los archivos de aquí no se registran mientras el servicio no se ejecuta.
 Stopped (programs in a container)	Bloqueados (programas en un contenedor)
-None yet. Programs in a container can't touch these; Flare records files only in these	Nada todavía. Los programas en un contenedor no pueden tocarlas; Bengala solo registra archivos en ellas
+None yet. Programs in a container can't touch these; Flare records files in these	Nada todavía. Los programas en un contenedor no pueden tocarlas; Bengala registra archivos en ellas
 opened	abiertos
 changed	modificados
 deleted	eliminados
@@ -368,7 +369,7 @@ Protected folders ({0})	Carpetas protegidas ({0})
 {0} · no longer protected, but the Flare service still records it	{0} · ya no está protegida, pero el servicio de Bengala aún la registra
 Programs that touched files here in the last 7 days ({0})	Programas que tocaron archivos de aquí en los últimos 7 días ({0})
 stopped {n}×	bloqueado {n} veces
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · cerradas para los programas en un contenedor; Bengala solo registra archivos en ellas
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · cerradas para los programas en un contenedor; Bengala registra archivos en ellas
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	Sin contar: programas de chat usando su propio historial ({0} veces); consulta la página de cada programa.
 Files here were used {0} times in the last 7 days	Los archivos de aquí se usaron {0} veces en los últimos 7 días
 read	leídos
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	Red: no consultó nombres d
 Devices: no camera, microphone or location use	Dispositivos: no usó cámara, micrófono ni ubicación
 Its program file is unknown (it had ended), so it can't be protected.	Se desconoce su archivo de programa (ya había terminado), así que no se puede proteger.
 Protection	Protección
+Flare records the files it touches anywhere	Bengala registra los archivos que toca, estén donde estén
 Cut off the network everywhere: offline however it is started	Desconectar de la red en todo el sistema: sin red se inicie como se inicie
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	Sin cambios: no se confirmó o el servicio no lo aceptó. Sigue sin red.
 Needs the Flare service installed:	Requiere tener instalado el servicio de Bengala:
@@ -420,6 +422,7 @@ Sites and folders	Sitios y carpetas
 {w} more than {n} files	más de {n} archivos {w}
 {w} {n} files	{n} archivos {w}
 {0}, last 7 days; paths start inside {place}.	{0}, últimos 7 días; las rutas empiezan dentro de {place}.
+{0}, last 7 days, outside your protected folders.	{0}, últimos 7 días, fuera de tus carpetas protegidas.
 Files {w} ({0})	Archivos {w} ({0})
 Older records have no file names: {0} times.	Los registros antiguos no tienen nombres de archivo: {0} veces.
 Server names looked up ({0})	Nombres de servidor consultados ({0})

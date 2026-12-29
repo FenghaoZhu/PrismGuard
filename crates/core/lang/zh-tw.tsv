@@ -22,6 +22,7 @@ Not cut off: {e}	未斷網：{e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	「文件\\{first}」裡沒有 {name} 的聊天記錄。放到了別處的話，把那個資料夾加到允許的資料夾。
 {name} may now use {0}, from its next protected start (close it first if it is open).	已允許 {name} 使用 {0}，下次受保護啟動時生效（若正在執行，請先關閉）。
 IMG_2042.jpg	IMG_2042.jpg
+Other places	其他位置
 desktop.ini	desktop.ini
 IMG_2041.jpg	IMG_2041.jpg
 Rules	規則
@@ -89,7 +90,7 @@ Off	已關閉
 Nothing recorded in the last 7 days	最近 7 天還沒有記錄
 None (or not read yet)	沒有（或尚未讀取到）
 No program used them in the last 30 days	最近 30 天沒有程式使用過
-None yet. Flare records files only in these folders; Net keeps them closed	還沒有。照明彈只記錄這些資料夾裡的檔案，攔截網對它們保持關閉
+None yet. Flare records files in these folders; Net keeps them closed	還沒有。照明彈記錄這些資料夾裡的檔案，攔截網對它們保持關閉
 service off: files not recorded	服務未執行，不記錄檔案
 Flare's records	照明彈的記錄
 Add a program	新增程式
@@ -160,7 +161,7 @@ stopped {blocked}×	被攔下 {blocked} 次
 {n} is using the microphone	{n} 正在使用麥克風
 {n} is using location	{n} 正在使用位置資訊
 {0} in the last 30 days, latest: {1}	最近 30 天 {0} 次，最近一次：{1}
-{n}: {en_names} · Flare records files only in these folders	{n} 個：{en_names} · 照明彈只記錄這些資料夾裡的檔案
+{n}: {en_names} · Flare records files in these folders	{n} 個：{en_names} · 照明彈記錄這些資料夾裡的檔案
 Programs ({0})	程式（{0} 個）
 Programs that start by themselves ({0})	自動啟動的程式（{0} 個）
 {0} programs, {1} times online	{0} 個程式上網，連網 {1} 次
@@ -219,7 +220,7 @@ Manage	管理
 No records in the last 7 days.	最近 7 天沒有記錄。
 No records in the chosen time.	所選時間內沒有記錄。
 Nothing found.	找不到。
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 個程式開啟、修改或刪除了你保護的資料夾裡的檔案。
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 個程式開啟、修改或刪除了檔案。
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 個程式讀取了剪貼簿。
 Your protected folders: {places}	你保護的資料夾：{places}
 first time	第一次
@@ -357,7 +358,7 @@ Stop protecting	不再保護
 No program touched files here in the last 7 days.	最近 7 天沒有程式動過這裡的檔案。
 Files here aren't recorded while the service isn't running.	服務未執行時，不記錄這裡的檔案。
 Stopped (programs in a container)	被攔下的（容器裡的程式）
-None yet. Programs in a container can't touch these; Flare records files only in these	還沒有。容器裡的程式碰不到這些資料夾；照明彈只記錄這些資料夾裡的檔案
+None yet. Programs in a container can't touch these; Flare records files in these	還沒有。容器裡的程式碰不到這些資料夾；照明彈記錄這些資料夾裡的檔案
 opened	開啟
 changed	修改
 deleted	刪除
@@ -368,7 +369,7 @@ Protected folders ({0})	受保護的資料夾（{0} 個）
 {0} · no longer protected, but the Flare service still records it	{0} · 已不受保護，但照明彈服務仍在記錄
 Programs that touched files here in the last 7 days ({0})	最近 7 天動過這裡檔案的程式（{0} 個）
 stopped {n}×	攔下 {n} 次
-{en_names} · closed to programs in a container; Flare records files only in these	{en_names} · 容器裡的程式碰不到；照明彈只記錄這些資料夾裡的檔案
+{en_names} · closed to programs in a container; Flare records files in these	{en_names} · 容器裡的程式碰不到；照明彈記錄這些資料夾裡的檔案
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	未計入聊天程式讀寫自己聊天記錄的 {0} 次（請見各程式的頁面）。
 Files here were used {0} times in the last 7 days	最近 7 天，這裡的檔案被動了 {0} 次
 read	讀取
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	網路：未查詢網址（
 Devices: no camera, microphone or location use	裝置：未使用相機、麥克風或位置
 Its program file is unknown (it had ended), so it can't be protected.	無法辨識這個程式的檔案（它已結束），無法為它設定保護。
 Protection	保護
+Flare records the files it touches anywhere	照明彈記下它在任何位置動過的檔案
 Cut off the network everywhere: offline however it is started	全系統斷網：無論如何啟動都無法連網
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	沒有變更：未確認，或服務未接受。它仍處於斷網狀態。
 Needs the Flare service installed:	斷網需要先安裝照明彈服務：
@@ -420,6 +422,7 @@ Sites and folders	網站和資料夾
 {w} more than {n} files	{w} 超過 {n} 個檔案
 {w} {n} files	{w} {n} 個檔案
 {0}, last 7 days; paths start inside {place}.	{0}，最近 7 天；路徑從「{place}」算起。
+{0}, last 7 days, outside your protected folders.	{0}，最近 7 天，在你保護的資料夾以外。
 Files {w} ({0})	{w}的檔案（{0} 個）
 Older records have no file names: {0} times.	較早的記錄沒有檔名：{0} 次。
 Server names looked up ({0})	查詢過的網址（{0} 個）

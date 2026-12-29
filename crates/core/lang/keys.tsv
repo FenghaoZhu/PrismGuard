@@ -22,6 +22,7 @@ Not cut off: {e}	未断网：{e}
 {name}'s chats aren't in Documents\\{first}. If you moved them, add that folder to its allowed folders.	「文档\\{first}」里没有 {name} 的聊天记录。放到了别处的话，把那个文件夹加到允许的文件夹。
 {name} may now use {0}, from its next protected start (close it first if it is open).	已允许 {name} 用{0}，下次受保护启动时生效（正开着的话先关掉）。
 IMG_2042.jpg	照片
+Other places	
 desktop.ini	季度报告.docx
 IMG_2041.jpg	照片
 Rules	规则
@@ -89,7 +90,7 @@ Off	已关闭
 Nothing recorded in the last 7 days	最近 7 天还没有记录
 None (or not read yet)	没有（或还没读到）
 No program used them in the last 30 days	最近 30 天没有程序用过
-None yet. Flare records files only in these folders; Net keeps them closed	还没有。照明弹只记这些文件夹里的文件，拦截网对它们关着
+None yet. Flare records files in these folders; Net keeps them closed	还没有。照明弹记这些文件夹里的文件，拦截网对它们关着
 service off: files not recorded	服务没运行，不记文件
 Flare's records	照明弹的记录
 Add a program	添加程序
@@ -160,7 +161,7 @@ stopped {blocked}×	被拦下 {blocked} 次
 {n} is using the microphone	{n} 正在用麦克风
 {n} is using location	{n} 正在用定位
 {0} in the last 30 days, latest: {1}	最近 30 天 {0} 次，最近一次：{1}
-{n}: {en_names} · Flare records files only in these folders	{n} 个：{zh_names} · 照明弹只记这些文件夹里的文件
+{n}: {en_names} · Flare records files in these folders	{n} 个：{zh_names} · 照明弹记这些文件夹里的文件
 Programs ({0})	程序（{0} 个）
 Programs that start by themselves ({0})	自动启动的程序（{0} 个）
 {0} programs, {1} times online	{0} 个程序上网，联网 {1} 次
@@ -219,7 +220,7 @@ Manage	管理
 No records in the last 7 days.	最近 7 天没有记录。
 No records in the chosen time.	所选时间里没有记录。
 Nothing found.	没有找到。
-{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files in your protected folders.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序打开、修改或删除了你保护的文件夹里的文件。
+{today} today, {total_n} in the last 7 days: {progs} programs opened, changed or deleted files.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序打开、修改或删除了文件。
 {today} today, {total_n} in the last 7 days: {progs} programs read the clipboard.	今天 {today} 次，最近 7 天 {total_n} 次：{progs} 个程序读了剪贴板。
 Your protected folders: {places}	你保护的文件夹：{places}
 first time	第一次
@@ -357,7 +358,7 @@ Stop protecting	不再保护
 No program touched files here in the last 7 days.	最近 7 天没有程序动过这里的文件。
 Files here aren't recorded while the service isn't running.	服务没在运行时不记这里的文件。
 Stopped (programs in a container)	被拦下的（容器里的程序）
-None yet. Programs in a container can't touch these; Flare records files only in these	还没有。容器里的程序碰不到这些文件夹；照明弹只记这些文件夹里的文件
+None yet. Programs in a container can't touch these; Flare records files in these	还没有。容器里的程序碰不到这些文件夹；照明弹记这些文件夹里的文件
 opened	打开
 changed	修改
 deleted	删除
@@ -368,7 +369,7 @@ Protected folders ({0})	受保护的文件夹（{0} 个）
 {0} · no longer protected, but the Flare service still records it	{0} · 已不受保护，但照明弹服务还在记录
 Programs that touched files here in the last 7 days ({0})	最近 7 天动过这里文件的程序（{0} 个）
 stopped {n}×	拦下 {n} 次
-{en_names} · closed to programs in a container; Flare records files only in these	{zh_names} · 容器里的程序碰不到；照明弹只记这些文件夹里的文件
+{en_names} · closed to programs in a container; Flare records files in these	{zh_names} · 容器里的程序碰不到；照明弹记这些文件夹里的文件
 Not counted: chat programs using their own chat records ({0}×); see each program's page.	未计入聊天程序读写自己聊天记录的 {0} 次（见各程序的页面）。
 Files here were used {0} times in the last 7 days	最近 7 天，这里的文件被动了 {0} 次
 read	读取
@@ -391,6 +392,7 @@ Network: no server names looked up (or not recorded)	网络：没有查网址（
 Devices: no camera, microphone or location use	设备：没有用过摄像头、麦克风或定位
 Its program file is unknown (it had ended), so it can't be protected.	认不出这个程序的文件（它已经退出），不能为它设置保护。
 Protection	保护
+Flare records the files it touches anywhere	照明弹记下它在任何位置动过的文件
 Cut off the network everywhere: offline however it is started	全系统断网：不管怎么启动都连不上网络
 Nothing changed: not confirmed, or the service didn't take it. It is still cut off.	没有改：未确认，或服务没有接受。它仍然断网。
 Needs the Flare service installed:	断网需要先安装照明弹服务：
@@ -420,6 +422,7 @@ Sites and folders	网站和文件夹
 {w} more than {n} files	{w} 超过 {n} 个文件
 {w} {n} files	{w} {n} 个文件
 {0}, last 7 days; paths start inside {place}.	{0} 最近 7 天，路径从「{place}」算起。
+{0}, last 7 days, outside your protected folders.	{0} 最近 7 天，在你保护的文件夹以外。
 Files {w} ({0})	{w}的文件（{0} 个）
 Older records have no file names: {0} times.	较早的记录没有文件名：{0} 次。
 Server names looked up ({0})	查过的网址（{0} 个）
