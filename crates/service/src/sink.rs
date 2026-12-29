@@ -112,6 +112,11 @@ impl Sink {
         std::fs::read_dir(self.data.join("users")).map(|rd| rd.flatten().map(|d| d.file_name().to_string_lossy().into_owned()).filter(|s| valid_sid(s)).collect()).unwrap_or_default()
     }
 
+    /// The people whose records are kept now (S-1-5-…)
+    pub fn registered_users(&self) -> Vec<String> {
+        self.places.read().unwrap().keys().cloned().collect()
+    }
+
     pub fn registered(&self, sid: &str) -> bool {
         self.places.read().unwrap().contains_key(sid)
     }

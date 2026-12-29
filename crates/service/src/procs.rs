@@ -16,6 +16,10 @@ pub struct Proc {
     pub sid: String,
     /// The program's folder, lower case, ending with '\'
     pub dir: String,
+    /// For a tool (pg_core::is_tool): the process that started it, while that one ran (pg_win::starter)
+    pub parent: Option<u32>,
+    /// For a tool: the program it works for, looked up the first time it does something worth a record
+    actor: std::sync::OnceLock<Option<Arc<Proc>>>,
 }
 
 struct Cache {
@@ -97,7 +101,32 @@ impl Proc {
 
 fn make(pid: u32, exe: String, sid: String) -> Proc {
     let dir = exe.rfind('\\').map(|i| exe[..=i].to_lowercase()).unwrap_or_default();
-    Proc { exe, name: Default::default(), pid, sid, dir }
+    // asked while the process runs (when the kernel says it started), so that a tool that ends quickly still has it
+    let parent = if pg_core::is_tool(&exe) { pg_win::starter(pid) } else { None };
+    Proc { exe, name: Default::default(), pid, sid, dir, parent, actor: Default::default() }
+}
+
+/// Whose doing a process's actions are: the program a tool works for (Claude Code's bash, an editor's git; see
+/// pg_core::step), otherwise the process itself
+pub fn actor(p: &Arc<Proc>) -> Arc<Proc> {
+    p.actor
+        .get_or_init(|| {
+            let mut at = p.parent?;
+            for _ in 0..8 {
+                if at == p.pid {
+                    return None;
+                }
+                let q = get(at);
+                match pg_core::step(&q.exe) {
+                    pg_core::Step::Tool => at = q.parent?,
+                    pg_core::Step::Stop => return None,
+                    pg_core::Step::Actor => return Some(q),
+                }
+            }
+            None
+        })
+        .clone()
+        .unwrap_or_else(|| p.clone())
 }
 
 /// Accounts Windows itself runs as: SYSTEM, LOCAL SERVICE, NETWORK SERVICE, window and font drivers

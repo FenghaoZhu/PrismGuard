@@ -29,8 +29,9 @@ unsafe extern "system" fn on_event(action: EVT_SUBSCRIBE_NOTIFY_ACTION, ctx: *co
     let num = |k: &str| field(&xml, k).and_then(|v| v.parse::<u32>().ok());
     let (Some(reader), Some(owner)) = (num("CallerPid"), num("OwnerPid")) else { return 0 };
     let at = system_time(&xml).unwrap_or_else(pg_store::now);
-    // The reader may already have ended: then the file name from the event is all there is
-    let (app, exe) = match pg_win::whose(reader) {
+    // The reader may already have ended: then the file name from the event is all there is. A tool reading it
+    // (PowerShell's Get-Clipboard) reads it for the program that started it.
+    let (app, exe) = match pg_win::whose_acting(reader) {
         pg_win::Whose::Program(e) => (pg_win::describe(&e), e),
         // another person's session reads that person's clipboard, not this one's
         pg_win::Whose::SomeoneElse => return 0,

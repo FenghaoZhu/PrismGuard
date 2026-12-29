@@ -219,7 +219,7 @@ pub fn stats(events: &[Event], now: u64, today: i64, lang: Lang) -> Stats {
         let is_today = day == today;
         let site = (cat == Cat::Net && e.outcome != Outcome::Blocked && !e.target.is_empty()).then(|| {
             *site_of_target.entry(e.target.as_str()).or_insert_with(|| {
-                let name = site_of(&e.target);
+                let name = pg_core::shown_target(&site_of(&e.target), lang);
                 let next = site_names.len();
                 *site_by_name.entry(name.clone()).or_insert_with(|| {
                     site_names.push(name);

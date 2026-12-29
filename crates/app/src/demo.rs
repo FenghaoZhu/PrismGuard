@@ -44,6 +44,10 @@ pub(crate) fn sample() -> Vec<Event> {
         v.push(e(44_000 + i * 2600, "示例下载器", Kind::Connect, "files.mirror.example", Outcome::Blocked, false));
     }
     v.push(e(15_000, "Windows 资源管理器", Kind::Clipboard, "示例笔记", Outcome::Seen, false));
+    // a program going online through a proxy on this computer: where to can't be seen
+    for i in 0..60 {
+        v.push(e(26_000 + i * 700, "示例助手", Kind::Connect, pg_core::PROXY, Outcome::Seen, i == 0));
+    }
     v.extend(sample_week(pg_store::now()));
     v.sort_by_key(|e| e.at);
     v

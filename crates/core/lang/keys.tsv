@@ -751,6 +751,7 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard 放进 Windows 的这些也会撤掉（需要你确认）：\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC 未获同意，或撤除失败。\n\n可以取消，以后再试。如果仍然卸载：始终受保护的程序仍经由 Program Files\\PrismGuard 里的启动器启动，照明弹服务也保留；以后要撤掉，打开绿色版 PrismGuard，在“设置”里点“全部移除”。
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	设置和记录保留在这个文件夹，重新安装后继续使用；不需要可直接删除：\n{records}
+the proxy on this computer	
  {n} times	
 files	
 {a} and {b}	

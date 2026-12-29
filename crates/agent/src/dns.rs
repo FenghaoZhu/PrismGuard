@@ -148,7 +148,8 @@ fn seen(pid: u32, name: String, at: u64) {
             }
         }
     }
-    let (app, exe) = match pg_win::whose(pid) {
+    // a tool (git, curl) looks up for the program that started it
+    let (app, exe) = match pg_win::whose_acting(pid) {
         pg_win::Whose::Program(e) => (pg_win::describe(&e), e),
         // another person's program: what it looked up isn't this person's to keep
         pg_win::Whose::SomeoneElse => return,

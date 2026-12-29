@@ -296,6 +296,9 @@ impl Home {
 
     /// A path as people know it: in Documents as 文档\…, elsewhere in your user folder as 用户文件夹\…
     pub(crate) fn nice(&self, p: &str) -> String {
+        if p == pg_core::PROXY {
+            return pg_core::shown_target(p, self.data.settings.lang);
+        }
         let docs = self.docs.to_string_lossy();
         let under = |base: &str| -> Option<String> {
             if base.is_empty() || p.len() < base.len() || !p.is_char_boundary(base.len()) {

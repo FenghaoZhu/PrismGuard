@@ -7,6 +7,9 @@ use crate::{Lang, file_name};
 /// A target as words for people: "~\\…" (a file or folder in your user folder, as records write it) becomes
 /// "用户文件夹\\…" / "your user folder\\…"
 pub fn shown_target(t: &str, lang: Lang) -> String {
+    if t == crate::PROXY {
+        return if lang == Lang::Zh { "本机代理".to_string() } else { i18n::te_in(lang, "the proxy on this computer") };
+    }
     let home = if lang == Lang::Zh { "用户文件夹".to_string() } else { i18n::te_in(lang, "your user folder") };
     match t.strip_prefix('~') {
         Some("") => home.to_string(),
@@ -129,6 +132,7 @@ mod tests {
         assert_eq!(shown_target("~", Lang::En), "your user folder");
         assert_eq!(shown_target("照片", Lang::Zh), "照片");
         assert_eq!(shown_target("~demo", Lang::Zh), "~demo");
+        assert_eq!(shown_target(crate::PROXY, Lang::Zh), "本机代理");
         assert_eq!(chat_folders(r"C:\Program Files\Tencent\QQNT\QQ.exe"), &["Tencent Files"]);
         assert_eq!(chat_folders(r"D:\Apps\Weixin\Weixin.exe"), &["WeChat Files", "xwechat_files"]);
         assert!(chat_folders(r"C:\Program Files\Demo\demo.exe").is_empty());

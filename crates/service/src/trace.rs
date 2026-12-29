@@ -241,13 +241,15 @@ fn file(sink: &Sink, id: u16, pid: u32, data: &[u8], at: u64) {
             return;
         }
         let p = procs::get(pid);
+        // a tool's doing is the doing of the program it works for (Claude Code reading a file through bash)
+        let a = procs::actor(&p);
         // a program working in its own folder (a portable program in 「下载」) is not news
         let full = to_drive(path, &l.drives).to_lowercase();
-        if !p.dir.is_empty() && full.starts_with(&p.dir) {
+        if [&p.dir, &a.dir].iter().any(|d| !d.is_empty() && full.starts_with(d.as_str())) {
             return;
         }
         for (w, n) in hits {
-            if !procs::shown_to(&p.sid, &w.owner) || own_profile(&p.exe, &w.path) {
+            if !procs::shown_to(&p.sid, &w.owner) || own_profile(&a.exe, &w.path) {
                 continue;
             }
             // the file by its path inside the place, as the program wrote it; a stream (file.pdf:Zone.Identifier) is
@@ -257,7 +259,7 @@ fn file(sink: &Sink, id: u16, pid: u32, data: &[u8], at: u64) {
             if inside.is_empty() {
                 continue;
             }
-            sink.hit(&w.owner, &p.exe, p.name(), kind, &pg_core::file_target(&w.name, inside), at);
+            sink.hit(&w.owner, &a.exe, a.name(), kind, &pg_core::file_target(&w.name, inside), at);
         }
     });
 }
@@ -318,15 +320,57 @@ pub fn connection(id: u16, d: &[u8]) -> Option<(u32, IpAddr, u16)> {
 }
 
 fn network(sink: &Sink, id: u16, data: &[u8], at: u64) {
-    let Some((pid, ip, _port)) = connection(id, data) else { return };
-    if ip.is_loopback() || ip.is_unspecified() || pid <= 4 || pid == std::process::id() {
+    let Some((pid, ip, port)) = connection(id, data) else { return };
+    // this computer talking to itself is not going online, except to a proxy someone set: everything a program sends
+    // through one goes out from there (where to can't be seen)
+    if (ip.is_loopback() && !proxies::any(sink, port)) || ip.is_unspecified() || pid <= 4 || pid == std::process::id() {
         return;
     }
     let p = procs::get(pid);
     if p.sid.is_empty() || !sink.registered(&p.sid) {
         return;
     }
-    sink.hit(&p.sid, &p.exe, p.name(), Kind::Connect, &name_of(ip), at);
+    let target = if ip.is_loopback() {
+        if !proxies::of(sink, &p.sid).contains(&port) {
+            return;
+        }
+        pg_core::PROXY.to_string()
+    } else {
+        name_of(ip)
+    };
+    let a = procs::actor(&p);
+    sink.hit(&p.sid, &a.exe, a.name(), Kind::Connect, &target, at);
+}
+
+/// The proxies on this computer of the people whose records are kept (pg_win::proxy_ports), read again every half
+/// minute
+mod proxies {
+    use crate::sink::Sink;
+    use std::collections::HashMap;
+    use std::sync::Mutex;
+    use std::time::{Duration, Instant};
+
+    static PORTS: Mutex<Option<(Instant, HashMap<String, Vec<u16>>)>> = Mutex::new(None);
+
+    fn with<T>(sink: &Sink, f: impl FnOnce(&mut HashMap<String, Vec<u16>>) -> T) -> T {
+        let mut g = PORTS.lock().unwrap_or_else(|e| e.into_inner());
+        if g.as_ref().is_none_or(|(at, _)| at.elapsed() > Duration::from_secs(30)) {
+            let m = sink.registered_users().into_iter().map(|sid| (pg_win::proxy_ports(Some(&sid)), sid)).map(|(ports, sid)| (sid, ports)).collect();
+            *g = Some((Instant::now(), m));
+        }
+        f(&mut g.as_mut().expect("just made").1)
+    }
+
+    /// The proxy ports of a person (S-1-5-…)
+    pub fn of(sink: &Sink, sid: &str) -> Vec<u16> {
+        with(sink, |m| m.entry(sid.to_string()).or_insert_with(|| pg_win::proxy_ports(Some(sid))).clone())
+    }
+
+    /// Whether one of them set a proxy on this port: most connections inside this computer are turned away here,
+    /// before the process is looked up
+    pub fn any(sink: &Sink, port: u16) -> bool {
+        with(sink, |m| m.values().any(|v| v.contains(&port)))
+    }
 }
 
 /// The server name this computer looked up for an address lately, or the address itself
@@ -413,7 +457,8 @@ fn keyboard(sink: &Sink, r: &EVENT_RECORD, id: u16, at: u64) {
     if p.sid.is_empty() || !sink.registered(&p.sid) {
         return;
     }
-    sink.hit(&p.sid, &p.exe, p.name(), Kind::Keyboard, "", at);
+    let a = procs::actor(&p);
+    sink.hit(&p.sid, &a.exe, a.name(), Kind::Keyboard, "", at);
 }
 
 #[cfg(test)]

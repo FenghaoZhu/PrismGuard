@@ -751,6 +751,7 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard が Windows に追加した次のものも削除されます（確認を求められます）:\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC が確認されなかったか、削除に失敗しました。\n\nキャンセルして後で再試行できます。このままアンインストールすると、常時保護のプログラムは引き続き Program Files\\PrismGuard のランチャー経由で起動し、照明弾サービスも残ります。後で削除するには、ポータブル版の PrismGuard を開き、「設定」で「すべて削除」をクリックしてください。
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	設定と記録は再インストールに備えて次のフォルダーに残ります。不要な場合は削除してください:\n{records}
+the proxy on this computer	この PC のプロキシ
  {n} times	（{n} 回）
 files	ファイル
 {a} and {b}	{a} と {b}

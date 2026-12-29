@@ -180,6 +180,66 @@ pub fn is_system(exe: &str) -> bool {
     e.starts_with(r"c:\windows\") || e.starts_with(r"\systemroot\")
 }
 
+/// Programs that only do what whoever started them asks: Windows' own (cmd, PowerShell) and the trusted open-source
+/// tools (Git's bash, Python). What one does for another program is that program's doing: Claude Code reading a
+/// file through bash is Claude Code reading it.
+pub fn is_tool(exe: &str) -> bool {
+    is_system(exe) || crate::trusted_builtin(exe).is_some()
+}
+
+/// Where people act themselves: File Explorer, and the terminals they type commands in. What runs from there is their
+/// own doing, not a program's (a folder window another program opened is browsed by you).
+const YOURS: [&str; 11] = ["explorer.exe", "windowsterminal.exe", "openconsole.exe", "wt.exe", "conhost.exe", "alacritty.exe", "wezterm-gui.exe", "mintty.exe", "tabby.exe", "hyper.exe", "warp.exe"];
+
+/// One step up from a tool to the program that started it
+#[derive(Debug, PartialEq)]
+pub enum Step {
+    /// another tool: look at what started it
+    Tool,
+    /// File Explorer or a terminal (a person), or a process that can't be told: the tool's doing stays its own
+    Stop,
+    /// the program the tool works for
+    Actor,
+}
+
+/// What a starter of a tool is (`exe` empty: it has ended or can't be told)
+pub fn step(exe: &str) -> Step {
+    let file = exe.rsplit(['\\', '/']).next().unwrap_or("").to_lowercase();
+    if exe.is_empty() || YOURS.contains(&file.as_str()) {
+        Step::Stop
+    } else if is_tool(exe) {
+        Step::Tool
+    } else {
+        Step::Actor
+    }
+}
+
+/// The target of a connection to a proxy on this computer (the address and the port a program set as its proxy):
+/// where the proxy takes it can't be seen
+pub const PROXY: &str = "@proxy";
+
+/// The ports of proxies on this computer in a proxy setting: Windows' ("127.0.0.1:8118", "http=localhost:7890;
+/// socks=127.0.0.1:7891") or a program's ("http://127.0.0.1:8118", "socks5h://[::1]:1080")
+pub fn proxy_ports(setting: &str) -> Vec<u16> {
+    let mut v = vec![];
+    for part in setting.split([';', ' ', ',']) {
+        let part = part.trim();
+        let part = part.rsplit_once('=').map_or(part, |(_, a)| a);
+        let part = part.split_once("://").map_or(part, |(_, a)| a);
+        let part = part.rsplit_once('@').map_or(part, |(_, a)| a).trim_end_matches('/');
+        let Some((host, port)) = part.rsplit_once(':') else { continue };
+        let host = host.trim_start_matches('[').trim_end_matches(']').to_lowercase();
+        let local = host == "localhost" || host.parse::<std::net::IpAddr>().is_ok_and(|ip| ip.is_loopback());
+        if let (true, Ok(p)) = (local, port.parse::<u16>())
+            && p != 0
+            && !v.contains(&p)
+        {
+            v.push(p);
+        }
+    }
+    v
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -209,5 +269,27 @@ mod tests {
         assert!(!folded("Demo Chat", r"C:\Program Files\Demo\demo.exe"));
         let l = Line { app: "#12".into(), exe: String::new(), kind: Kind::Clipboard, target: "它自己".into(), outcome: Outcome::Seen, count: 1, first: 0, last: 0, new: false, files: vec![], more: false };
         assert!(sentence(&l, Lang::Zh).starts_with("认不出的程序（进程 12）"));
+    }
+
+    #[test]
+    fn whom_a_tool_works_for() {
+        let claude_code = r"C:\Users\Demo\AppData\Local\Demo\claude-code\2.1.0\claude.exe";
+        assert_eq!(step(r"C:\Program Files\Git\usr\bin\bash.exe"), Step::Tool);
+        assert_eq!(step(r"C:\WINDOWS\System32\cmd.exe"), Step::Tool);
+        assert_eq!(step(claude_code), Step::Actor);
+        assert_eq!(step(r"C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe"), Step::Stop, "you typing");
+        assert_eq!(step(""), Step::Stop);
+        assert_eq!(step(r"C:\WINDOWS\Explorer.EXE"), Step::Stop, "you, in File Explorer");
+        assert!(is_tool(r"C:\Users\Demo\.cargo\bin\cargo.exe") && !is_tool(claude_code));
+    }
+
+    #[test]
+    fn proxies_on_this_computer() {
+        assert_eq!(proxy_ports("127.0.0.1:8118"), vec![8118]);
+        assert_eq!(proxy_ports("http=127.0.0.1:7890;https=127.0.0.1:7890;socks=localhost:7891"), vec![7890, 7891]);
+        assert_eq!(proxy_ports("http://127.0.0.1:8118/"), vec![8118]);
+        assert_eq!(proxy_ports("socks5h://user:pw@[::1]:1080"), vec![1080]);
+        assert!(proxy_ports("proxy.example.com:8080").is_empty(), "a proxy elsewhere is seen as the connection it is");
+        assert!(proxy_ports("192.0.2.1:3128").is_empty() && proxy_ports("").is_empty() && proxy_ports("127.0.0.1").is_empty());
     }
 }

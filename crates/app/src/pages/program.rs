@@ -82,7 +82,7 @@ impl Home {
             let mut top: Vec<(&String, &u32)> = v.iter().filter(|(n, _)| self.hit(&[n.as_str()])).collect();
             top.sort_by(|x, y| y.1.cmp(x.1));
             self.table().children(top.into_iter().take(1000).enumerate().map(move |(i, (n, c))| {
-                div().id(ElementId::NamedInteger(id.into(), i as u64)).flex().items_center().gap(px(10.)).px(px(16.)).py(px(8.)).border_b_1().border_color(t.rule).child(icon("globe", 15., t.dim)).child(div().flex_1().min_w(px(0.)).truncate().child(n.clone())).child(div().text_size(px(12.)).text_color(t.faint).child(format!("×{c}")))
+                div().id(ElementId::NamedInteger(id.into(), i as u64)).flex().items_center().gap(px(10.)).px(px(16.)).py(px(8.)).border_b_1().border_color(t.rule).child(icon("globe", 15., t.dim)).child(div().flex_1().min_w(px(0.)).truncate().child(pg_core::shown_target(n, self.data.settings.lang))).child(div().text_size(px(12.)).text_color(t.faint).child(format!("×{c}")))
             }))
         };
         body = body.child(self.section(tr(&format!("查过的网址（{} 个）", a.domains.len()), &format!("Server names looked up ({})", a.domains.len())), div()));

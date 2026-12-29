@@ -134,7 +134,7 @@ impl Home {
         top.sort_by(|x, y| y.1.cmp(x.1).then(x.0.cmp(y.0)));
         let net = Cat::Net.color();
         for (s, n) in top.iter().take(3) {
-            right.push(end((*s).clone(), **n, "globe", net, Some(Page::Sub(Sub::Sites(a.key.clone())))));
+            right.push(end(pg_core::shown_target(s, self.data.settings.lang), **n, "globe", net, Some(Page::Sub(Sub::Sites(a.key.clone())))));
         }
         if top.len() > 3 {
             let more = top.len() - 3;

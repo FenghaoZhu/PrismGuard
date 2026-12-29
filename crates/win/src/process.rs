@@ -45,6 +45,73 @@ pub fn whose(pid: u32) -> Whose {
     exe_of(pid).or_else(|| image_of(pid)).map_or(Whose::Unknown, Whose::Program)
 }
 
+/// `whose`, with a tool (pg_core::is_tool: cmd, PowerShell, Git's bash, Python…) standing for the program it works
+/// for: Claude Code reading the clipboard through PowerShell is Claude Code reading it
+pub fn whose_acting(pid: u32) -> Whose {
+    match whose(pid) {
+        Whose::Program(e) => Whose::Program(working_for(pid, &e).unwrap_or(e)),
+        w => w,
+    }
+}
+
+/// When a process started (FILETIME) and the id of the process that started it; None when it has ended or can't be
+/// opened
+fn origin(pid: u32) -> Option<(u64, u32)> {
+    use windows_sys::Wdk::System::Threading::{NtQueryInformationProcess, ProcessBasicInformation};
+    use windows_sys::Win32::System::Threading::GetProcessTimes;
+    /// PROCESS_BASIC_INFORMATION
+    #[repr(C)]
+    struct Basic {
+        exit: i32,
+        peb: *mut core::ffi::c_void,
+        affinity: usize,
+        priority: i32,
+        pid: usize,
+        parent: usize,
+    }
+    // SAFETY: documented calls; the structure is the size we say; the handle is closed
+    unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if h.is_null() {
+            return None;
+        }
+        let mut b: Basic = std::mem::zeroed();
+        let ok = NtQueryInformationProcess(h, ProcessBasicInformation, (&raw mut b).cast(), size_of::<Basic>() as u32, std::ptr::null_mut()) == 0;
+        let (mut c, mut e, mut k, mut u) = std::mem::zeroed::<(FILETIME, FILETIME, FILETIME, FILETIME)>();
+        let timed = GetProcessTimes(h, &mut c, &mut e, &mut k, &mut u) != 0;
+        CloseHandle(h);
+        (ok && timed).then(|| ((c.dwHighDateTime as u64) << 32 | c.dwLowDateTime as u64, b.parent as u32))
+    }
+}
+
+/// The process that started `pid`, if it still runs: a process that started later only reuses the number of one that
+/// has ended
+pub fn starter(pid: u32) -> Option<u32> {
+    let (born, parent) = origin(pid)?;
+    let (parent_born, _) = origin(parent)?;
+    (parent > 4 && parent_born <= born).then_some(parent)
+}
+
+/// For a tool (pg_core::is_tool), the program it works for: up the line of the processes that started it, past
+/// other tools, to the first that is neither a tool nor a person's terminal (pg_core::step). None for a program that
+/// isn't a tool, and for a tool you started yourself.
+pub fn working_for(pid: u32, exe: &str) -> Option<String> {
+    if !pg_core::is_tool(exe) {
+        return None;
+    }
+    let mut at = pid;
+    for _ in 0..8 {
+        at = starter(at)?;
+        let e = exe_of(at).or_else(|| image_of(at)).unwrap_or_default();
+        match pg_core::step(&e) {
+            pg_core::Step::Tool => {}
+            pg_core::Step::Stop => return None,
+            pg_core::Step::Actor => return Some(e),
+        }
+    }
+    None
+}
+
 /// Last process list: (when, pid → session), so that a burst of events doesn't list every process each time
 static SESSIONS: Mutex<Option<(std::time::Instant, HashMap<u32, u32>)>> = Mutex::new(None);
 
@@ -141,4 +208,40 @@ pub fn dos_of(nt: &str) -> Option<String> {
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_tool_works_for_whoever_started_it() {
+        let me = exe_of(std::process::id()).unwrap();
+        let cmd = r"C:\Windows\System32\cmd.exe";
+        let mut child = std::process::Command::new(cmd).args(["/c", "ping -n 3 127.0.0.1 >nul"]).spawn().unwrap();
+        let pid = child.id();
+        let started = starter(pid);
+        let works_for = working_for(pid, cmd);
+        let _ = child.wait();
+        assert_eq!(started, Some(std::process::id()));
+        // this test program is neither a tool nor a terminal: cmd's doing is its doing
+        assert_eq!(works_for.map(|e| e.to_lowercase()), Some(me.to_lowercase()));
+        assert_eq!(working_for(std::process::id(), &me), None, "not a tool");
+    }
+}
+
+#[cfg(test)]
+mod here {
+    use super::*;
+
+    /// On this computer, run from a tool's shell (Claude Code's bash): cargo test -p pg-win -- --ignored whose_tests
+    #[test]
+    #[ignore]
+    fn whose_tests_these_are() {
+        // this test program was started by cargo (a tool), cargo by the shell (a tool), the shell by whoever
+        let cargo = starter(std::process::id()).unwrap();
+        let exe = exe_of(cargo).unwrap();
+        let actor = working_for(cargo, &exe);
+        println!("cargo: {}\nworks for: {:?}\nproxy ports: {:?}", crate::describe(&exe), actor.as_deref().map(crate::describe), crate::proxy_ports(None));
+    }
 }

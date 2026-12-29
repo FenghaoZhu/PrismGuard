@@ -751,6 +751,7 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Будет удалено и то, что PrismGuard добавил в Windows (нужно подтверждение):\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	Запрос UAC не подтвержден, или удаление не удалось.\n\nНажмите «Отмена», чтобы попробовать позже. Если все равно удалить, программы «Всегда под защитой» продолжат запускаться через модуль запуска в Program Files\\PrismGuard, а служба Вспышки останется; чтобы удалить их позже, откройте портативную версию PrismGuard и нажмите «Удалить все» в разделе «Параметры».
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	Параметры и записи остаются в этой папке для новой установки; удалите ее, если они не нужны:\n{records}
+the proxy on this computer	прокси на этом компьютере
  {n} times	 ({n} раз(а))
 files	файлы
 {a} and {b}	{a} и {b}

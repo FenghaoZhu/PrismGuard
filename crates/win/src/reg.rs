@@ -85,3 +85,40 @@ pub fn reg_text(ty: u32, data: &[u8]) -> Option<String> {
     let w: Vec<u16> = data.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).take_while(|&c| c != 0).collect();
     Some(String::from_utf16_lossy(&w))
 }
+
+/// The ports of the proxies on this computer a person set (pg_core::proxy_ports): Windows' proxy setting while it is
+/// on, and the proxy variables of their environment and the computer's. `sid` None: the person running this.
+pub fn proxy_ports(sid: Option<&str>) -> Vec<u16> {
+    let (root, pre) = match sid {
+        Some(s) => (HKEY_USERS, format!("{s}\\")),
+        None => (HKEY_CURRENT_USER, String::new()),
+    };
+    let mut v: Vec<u16> = vec![];
+    let mut add = |t: &str| {
+        for p in pg_core::proxy_ports(t) {
+            if !v.contains(&p) {
+                v.push(p);
+            }
+        }
+    };
+    if let Some(k) = Key::open(root, &format!(r"{pre}Software\Microsoft\Windows\CurrentVersion\Internet Settings")) {
+        let vals = k.values();
+        let on = vals.iter().any(|(n, ty, d)| n.eq_ignore_ascii_case("ProxyEnable") && *ty == REG_DWORD && d.iter().any(|b| *b != 0));
+        for (_, ty, d) in vals.iter().filter(|(n, _, _)| on && n.eq_ignore_ascii_case("ProxyServer")) {
+            if let Some(t) = reg_text(*ty, d) {
+                add(&t);
+            }
+        }
+    }
+    for (root, path) in [(root, format!("{pre}Environment")), (HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment".to_string())] {
+        let Some(k) = Key::open(root, &path) else { continue };
+        for (n, ty, d) in k.values() {
+            if matches!(n.to_ascii_lowercase().as_str(), "http_proxy" | "https_proxy" | "all_proxy")
+                && let Some(t) = reg_text(ty, &d)
+            {
+                add(&t);
+            }
+        }
+    }
+    v
+}
