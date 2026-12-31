@@ -18,6 +18,10 @@ pub fn own_settings(exe: &str) -> &'static [(AppData, &'static str)] {
         // DingTalk (its launcher hands over to DingTalk.exe): its settings, sign-in and chats in Roaming; its built-in
         // browser's data in Local, in a folder named after the browser's version ("DingTalk_133")
         "dingtalk.exe" | "dingtalklauncher.exe" => &[(AppData::Roaming, "DingTalk"), (AppData::Local, "DingTalk_*")],
+        // Zoom: without its data folder no window of it ever comes up
+        "zoom.exe" => &[(AppData::Roaming, "Zoom"), (AppData::Local, "Zoom")],
+        // Tencent Meeting: without it only a small window with an error comes up
+        "wemeetapp.exe" => &[(AppData::Roaming, r"Tencent\WeMeet"), (AppData::Local, r"Tencent\WeMeet")],
         _ => &[],
     }
 }

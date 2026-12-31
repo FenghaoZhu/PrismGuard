@@ -30,6 +30,7 @@ use pg_core::{AppRule, Event, Kind, Lang, Outcome, Place, STAND_IN_DIRS, Setting
 use pg_store::Store;
 use std::path::Path;
 
+mod keep;
 mod tray;
 
 fn message(text: &str) {
@@ -250,7 +251,8 @@ pub fn with_items(mask: Option<Masked>, items: &[String], home: &str, lang: Lang
 
 /// What the container allows, from your settings for this program. `via`: PrismGuard's folder, when this program has
 /// to go in between inside the container (`PrismGuardRun --inner`): for the mask, and for always-protected programs.
-pub fn request(exe: &str, tail: &str, rule: &AppRule, places: &[Place], capture: Option<String>, mask: Option<&Masked>, via: Option<&str>) -> v1::ContainerRequest {
+/// `keep`: where what was worked out for it is put by (keep.rs).
+pub fn request(exe: &str, tail: &str, rule: &AppRule, places: &[Place], capture: Option<String>, mask: Option<&Masked>, via: Option<&str>, keep: Option<&str>) -> v1::ContainerRequest {
     let mut cmd = command(exe, tail);
     if let Some(home) = via {
         cmd = format!("{} --inner {cmd}", quote(&format!(r"{home}\PrismGuardRun.exe")));
@@ -278,6 +280,7 @@ pub fn request(exe: &str, tail: &str, rule: &AppRule, places: &[Place], capture:
     // the graphics driver's caches, which it uses inside every program that draws; Windows' own caches and the fonts
     // installed for you, which Windows' code reads inside every program
     rw.extend(pg_win::driver_caches());
+    rw.extend(keep.map(String::from));
     ro.extend(pg_win::shared_read());
     if let Some(m) = mask {
         if !m.root.is_empty() {
@@ -435,6 +438,7 @@ unsafe extern "system" {
 /// Windows leaves Image File Execution Options out for a program started that way, so an always-protected program
 /// isn't handed back to PrismGuardRun (ifeo.rs). If Windows did start something else in its place, it is ended.
 fn inner(exe: &str, tail: &str) -> i32 {
+    stage("inside: started");
     use windows_sys::Win32::Foundation::{CloseHandle, GetLastError};
     use windows_sys::Win32::System::JobObjects::*;
     use windows_sys::Win32::System::Threading::*;
@@ -455,6 +459,12 @@ fn inner(exe: &str, tail: &str) -> i32 {
     }
     let masked = inject || windows;
     let app = exe;
+    // what Windows worked out for it the last times (keep.rs), before it starts
+    let keep = item("keep").map(std::path::PathBuf::from).zip(keep::local_here());
+    if let Some((kept, local)) = &keep {
+        let n = keep::put_back(kept, local);
+        stage(&format!("inside: {n} kept files put back into {}", local.display()));
+    }
     let say = |why: String| {
         message(&if masked {
             pg_core::tr(&format!("没有启动 {app}：面具戴不上（{why}）。要启动它，先在 PrismGuard 里关掉它的面具。"), &format!("{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard."))
@@ -490,6 +500,7 @@ fn inner(exe: &str, tail: &str) -> i32 {
             say(why);
             1
         };
+        stage("inside: program made");
         windows_sys::Win32::System::Diagnostics::Debug::DebugSetProcessKillOnExit(0);
         let r = DbgUiStopDebugging(pi.hProcess);
         if r < 0 {
@@ -542,7 +553,17 @@ fn inner(exe: &str, tail: &str) -> i32 {
         if verbose() {
             eprintln!("started {image} (debug flag taken off before it ran)");
         }
+        stage("inside: let go");
         ResumeThread(pi.hThread);
+        // a chat program often runs until the computer is turned off, and then nothing is put by at its end
+        if let Some((kept, local)) = keep.clone() {
+            std::thread::spawn(move || {
+                for wait in [20, 100] {
+                    std::thread::sleep(std::time::Duration::from_secs(wait));
+                    keep::put_by(&local, &kept, true);
+                }
+            });
+        }
         WaitForSingleObject(pi.hProcess, INFINITE);
         let mut code = 0u32;
         GetExitCodeProcess(pi.hProcess, &mut code);
@@ -557,6 +578,10 @@ fn inner(exe: &str, tail: &str) -> i32 {
         }
         if !port.is_null() {
             CloseHandle(port);
+        }
+        if let Some((kept, local)) = &keep {
+            let n = keep::put_by(local, kept, false);
+            stage(&format!("inside: ended, {n} files put by"));
         }
         // STATUS_DLL_INIT_FAILED: PrismGuardMask.dll refused to load because it couldn't replace what it should
         if (inject || hide) && code == 0xC000_0142 {
@@ -633,6 +658,7 @@ fn effective_rule(s: &Settings, exe: &str, guarded: bool) -> Option<AppRule> {
 
 /// Starts a program with this person's settings for it; `from_ifeo`: Windows handed it over
 fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
+    stage("started");
     let exe = exe.to_string();
     let guarded = from_ifeo || pg_win::ifeo::guarded(&exe);
     let store = match Store::open() {
@@ -648,6 +674,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
         plain(&exe, tail);
         return 0;
     };
+    stage("settings read");
     let app = if rule.name.is_empty() { pg_win::describe(&exe) } else { rule.name.clone() };
     // the folders of its own PrismGuard found after earlier starts (denials: Refusal::Own), still there and yours
     let mut learned = store.load_blob(pg_core::LEARNED).map(|b| pg_core::Learned::from_text(&String::from_utf8_lossy(&b))).unwrap_or_default();
@@ -669,6 +696,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
             }
         }
     }
+    stage("whether it runs already");
     let mask = rule.masked().then(|| prepare(&store, &exe, &rule, s.lang));
     let home = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.to_string_lossy().into_owned())).unwrap_or_default();
     // the made-up computer it sees; a program the library can't be put into (32-bit, .NET) sees the real one, as the
@@ -678,6 +706,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
         let n = pg_core::fakepc::noise(&secret, s.fake_turn, &exe);
         made_up(&pg_core::fakepc::pc(c, &s.own_pc, &n), &n, fake_ids(&secret, &exe).1, &pg_win::cards(), rule.devices || !rule.contained)
     });
+    stage("made-up computer");
     let named = |m: &mut Masked| {
         if let Some((_, name)) = &fake {
             m.env.retain(|(k, _)| k != "COMPUTERNAME");
@@ -709,7 +738,9 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     for d in pg_win::own_settings(&exe) {
         let _ = std::fs::create_dir_all(&d);
     }
+    stage("its folders");
     let support = v1::platform_support();
+    stage("whether containers work here");
     if !support.is_supported {
         let reason = format!("{:?}", support.reason);
         message(&pg_core::tr(
@@ -740,9 +771,16 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     if !items.is_empty() && pg_core::real_program(&exe).is_some() {
         items.push("follow=1".into());
     }
+    let keep = store.dir().join("keep").join(mask_id(&exe));
+    let keep = std::fs::create_dir_all(&keep).is_ok().then(|| keep.to_string_lossy().into_owned());
+    items.extend(keep.iter().map(|k| format!("keep={k}")));
     let mut launch = if items.is_empty() { mask.clone() } else { Some(with_items(mask.clone(), &items, &home, s.lang)) };
     if let Some(m) = &mut launch {
         named(m);
+        // its half inside the container tells its times too
+        if verbose() {
+            m.env.push(("PRISMGUARD_RUN_VERBOSE".into(), "1".into()));
+        }
     }
     // Always in between now: a launcher's real program would otherwise end with the launcher (inner says why)
     let via = Some(home.as_str());
@@ -750,7 +788,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     let capdir = store.dir().join("cap");
     let _ = std::fs::create_dir_all(&capdir);
     let cap = capdir.join(format!("denials-{}.json", std::process::id())).to_string_lossy().into_owned();
-    let fs = request(&exe, tail, &rule, &s.places, None, launch.as_ref(), via).filesystem.unwrap_or_default();
+    let fs = request(&exe, tail, &rule, &s.places, None, launch.as_ref(), via, keep.as_deref()).filesystem.unwrap_or_default();
     let allowed: Vec<String> = fs.readwrite_paths.iter().chain(&fs.readonly_paths).cloned().collect();
     if verbose() {
         eprintln!("command: {}", short(&command(&exe, tail)));
@@ -760,13 +798,15 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
             }
         }
     }
+    stage("what it may use");
     look(&store, &s.places, &allowed);
+    stage("folder looks");
     let t0 = std::time::Instant::now();
     let mut opts = v1::SpawnExtendedOptions::default();
     opts.stdio = v1::SpawnStdio::MergedPipes;
-    let spawned = v1::spawn_with_extended_options(request(&exe, tail, &rule, &s.places, Some(cap.clone()), launch.as_ref(), via), opts.clone())
+    let spawned = v1::spawn_with_extended_options(request(&exe, tail, &rule, &s.places, Some(cap.clone()), launch.as_ref(), via, keep.as_deref()), opts.clone())
         // recording refusals needs an event session, which a normal user may not be allowed to start: then without it
-        .or_else(|_| v1::spawn_with_extended_options(request(&exe, tail, &rule, &s.places, None, launch.as_ref(), via), opts));
+        .or_else(|_| v1::spawn_with_extended_options(request(&exe, tail, &rule, &s.places, None, launch.as_ref(), via, keep.as_deref()), opts));
     let mut p = match spawned {
         Ok(p) => p,
         Err(e) => {
@@ -783,6 +823,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
         });
     }
     let started = pg_store::now();
+    stage("container made");
     if verbose() {
         eprintln!("container made and program started in {} ms{}", t0.elapsed().as_millis(), if from_ifeo { " (handed over by Windows)" } else { "" });
     }
@@ -853,6 +894,21 @@ fn look(store: &Store, places: &[Place], allowed: &[String]) {
     }
     if done.len() != before {
         let _ = store.save_blob(pg_win::acl::BLOB, done.join("\n").as_bytes());
+    }
+}
+
+/// With PRISMGUARD_RUN_VERBOSE: how long after this program was started it got this far (for measuring)
+fn stage(what: &str) {
+    if verbose() {
+        use windows_sys::Win32::Foundation::FILETIME;
+        let (mut a, mut b, mut c, mut d) = (FILETIME::default(), FILETIME::default(), FILETIME::default(), FILETIME::default());
+        // SAFETY: plain calls with live buffers
+        let now = unsafe {
+            windows_sys::Win32::System::Threading::GetProcessTimes(windows_sys::Win32::System::Threading::GetCurrentProcess(), &mut a, &mut b, &mut c, &mut d);
+            windows_sys::Win32::System::SystemInformation::GetSystemTimePreciseAsFileTime(&mut b);
+            (b.dwHighDateTime as u64) << 32 | b.dwLowDateTime as u64
+        };
+        eprintln!("[{:6.1} ms] {what} ({now})", now.saturating_sub((a.dwHighDateTime as u64) << 32 | a.dwLowDateTime as u64) as f64 / 10_000.0);
     }
 }
 
@@ -943,10 +999,11 @@ mod tests {
     fn the_mask_in_the_container() {
         let rule = AppRule { exe: r"c:\program files\demo\demo.exe".into(), contained: true, mask_inject: true, ..Default::default() };
         let m = Masked { root: r"C:\Users\example\AppData\Local\PrismGuard\mask\demo-1".into(), env: vec![(VAR.into(), "v=1".into())], inner: true, home: r"C:\Users\example\AppData\Local\Programs\PrismGuard".into() };
-        let r = request(r"C:\Program Files\Demo\demo.exe", "", &rule, &[], None, Some(&m), Some(&m.home));
+        let r = request(r"C:\Program Files\Demo\demo.exe", "", &rule, &[], None, Some(&m), Some(&m.home), Some(r"C:\Users\example\AppData\Local\PrismGuard\keep\demo-1"));
         assert_eq!(r.command, r#"C:\Users\example\AppData\Local\Programs\PrismGuard\PrismGuardRun.exe --inner "C:\Program Files\Demo\demo.exe""#);
         let fs = r.filesystem.unwrap();
         assert!(fs.readwrite_paths.contains(&m.root));
+        assert!(fs.readwrite_paths.iter().any(|p| p.ends_with(r"keep\demo-1")), "what was worked out for it");
         assert_eq!(r.environment.unwrap()[0].0, VAR);
         assert!(fs.readonly_paths.contains(&m.home));
     }
@@ -974,7 +1031,7 @@ mod tests {
     #[test]
     fn always_protected_goes_through_this_program_in_the_container() {
         let rule = AppRule { exe: r"c:\demo\rogue.exe".into(), contained: true, net: true, ..Default::default() };
-        let r = request(r"C:\Demo\rogue.exe", r#"--open "D:\a b.txt""#, &rule, &[], None, None, Some(r"C:\Program Files\PrismGuard"));
+        let r = request(r"C:\Demo\rogue.exe", r#"--open "D:\a b.txt""#, &rule, &[], None, None, Some(r"C:\Program Files\PrismGuard"), None);
         assert_eq!(r.command, r#""C:\Program Files\PrismGuard\PrismGuardRun.exe" --inner C:\Demo\rogue.exe --open "D:\a b.txt""#);
         assert!(r.filesystem.unwrap().readonly_paths.contains(&r"C:\Program Files\PrismGuard".to_string()));
         assert_eq!(command(r"C:\Demo\rogue.exe", ""), r"C:\Demo\rogue.exe");
@@ -983,7 +1040,7 @@ mod tests {
     #[test]
     fn input_methods_reach_the_program() {
         let rule = AppRule { exe: r"c:\demo\chat.exe".into(), contained: true, ..Default::default() };
-        match request(r"C:\Demo\chat.exe", "", &rule, &[], None, None, None).containment {
+        match request(r"C:\Demo\chat.exe", "", &rule, &[], None, None, None, None).containment {
             v1::Containment::ProcessContainer(pc) => assert!(pc.ui.is_some_and(|u| u.ime), "typing in Pinyin must work in the container"),
             _ => panic!("not a process container"),
         }
@@ -993,7 +1050,7 @@ mod tests {
     fn protected_folder_inside_an_allowed_one_is_closed_explicitly() {
         let rule = AppRule { exe: r"c:\program files\demo\demo.exe".into(), grants: vec![r"D:\Demo".into()], net: false, ..Default::default() };
         let places = [Place::new("税务资料", r"D:\Demo\Tax"), Place::new("照片", r"E:\Photos")];
-        let r = request(r"C:\Program Files\Demo\demo.exe", r#""a b""#, &rule, &places, None, None, None);
+        let r = request(r"C:\Program Files\Demo\demo.exe", r#""a b""#, &rule, &places, None, None, None, None);
         let fs = r.filesystem.unwrap();
         assert_eq!(fs.denied_paths, vec![r"d:\demo\tax".to_string()]);
         // the graphics drivers' caches of this computer come on top
@@ -1001,7 +1058,7 @@ mod tests {
         assert_eq!(fs.readwrite_paths.iter().filter(|p| !caches.contains(p)).cloned().collect::<Vec<_>>(), vec![r"D:\Demo".to_string()]);
         // the protected folder itself allowed by name (a chat program's 下载): open
         let rule = AppRule { grants: vec![r"D:\Demo".into(), r"d:\demo\tax\".into()], ..rule };
-        let fs = request(r"C:\Program Files\Demo\demo.exe", "", &rule, &places, None, None, None).filesystem.unwrap();
+        let fs = request(r"C:\Program Files\Demo\demo.exe", "", &rule, &places, None, None, None, None).filesystem.unwrap();
         assert!(fs.denied_paths.is_empty(), "{:?}", fs.denied_paths);
     }
 }

@@ -547,6 +547,31 @@ unsafe fn far_file(a: *const Attr) -> bool {
     }
 }
 
+/// What a refusal of a file in AppData is told as: "not there". Databases (SQLite, inside many programs) take "access
+/// denied" for something that passes and try again and again: DingTalk's usage statistics, whose folder a container
+/// keeps closed, held up its start for 12 seconds. And whether a file is refused or isn't there tells which software
+/// you have. Folders are still refused as they are: a program that makes a path level by level would go on forever.
+pub fn told(status: i32, path: &str, options: u32) -> i32 {
+    const NOT_A_FOLDER: u32 = 0x40;
+    const NO_SUCH_PATH: i32 = 0xC000_003Au32 as i32;
+    let appdata = || path.find(r"\appdata\").is_some_and(|at| path[..at].contains(r":\users\"));
+    if status == DENIED && options & NOT_A_FOLDER != 0 && appdata() { NO_SUCH_PATH } else { status }
+}
+
+unsafe fn told_of(status: i32, a: *const Attr, options: u32) -> i32 {
+    // SAFETY: the attributes come from the program's call
+    unsafe { if status == DENIED && !a.is_null() && (*a).root.is_null() { told(status, &lower(text_of((*a).name)), options) } else { status } }
+}
+
+/// The same when only asked about: there Windows doesn't say whether a file is meant; what has an ending is one
+unsafe fn asked_of(status: i32, a: *const Attr) -> i32 {
+    // SAFETY: the attributes come from the program's call
+    unsafe {
+        let ending = || text_of((*a).name).rsplit(|c| *c == b'\\' as u16).next().is_some_and(|n| n.iter().skip(1).any(|c| *c == b'.' as u16));
+        if status == DENIED && !a.is_null() && ending() { told_of(status, a, 0x40) } else { status }
+    }
+}
+
 /// A folder of FOLDERS opened to list it (as Node.js does, which then asks ntdll.dll itself); Windows' own search for
 /// files opens it another way (no_list)
 unsafe fn whole_folder(a: *const Attr, access: u32) -> bool {
@@ -559,7 +584,7 @@ unsafe fn whole_folder(a: *const Attr, access: u32) -> bool {
 
 unsafe extern "system" fn my_exists(a: *mut Attr, info: *mut c_void) -> i32 {
     // SAFETY: the original as it was asked for
-    unsafe { if far_file(a) { NOT_THERE } else { std::mem::transmute::<*mut c_void, Exists>(EXISTS.load(Ordering::Relaxed))(a, info) } }
+    unsafe { if far_file(a) { NOT_THERE } else { asked_of(std::mem::transmute::<*mut c_void, Exists>(EXISTS.load(Ordering::Relaxed))(a, info), a) } }
 }
 
 /// What the message being worked on came from: which device stays; whether a program put it in (as one that controls
@@ -712,11 +737,11 @@ unsafe fn all_pipes(a: *const Attr) -> bool {
 
 unsafe extern "system" fn my_open_file(h: *mut HANDLE, x: u32, a: *mut Attr, io: *mut c_void, sh: u32, o: u32) -> i32 {
     // SAFETY: the original as it was asked for
-    unsafe { if all_pipes(a) { DENIED } else if far_file(a) { NOT_THERE } else { on_real(a, |a| std::mem::transmute::<*mut c_void, OpenFile>(OPEN_FILE.load(Ordering::Relaxed))(h, x, a, io, sh, o)) } }
+    unsafe { if all_pipes(a) { DENIED } else if far_file(a) { NOT_THERE } else { told_of(on_real(a, |a| std::mem::transmute::<*mut c_void, OpenFile>(OPEN_FILE.load(Ordering::Relaxed))(h, x, a, io, sh, o)), a, o) } }
 }
 unsafe extern "system" fn my_create_file(h: *mut HANDLE, x: u32, a: *mut Attr, io: *mut c_void, z: *mut i64, at: u32, sh: u32, d: u32, o: u32, e: *mut c_void, l: u32) -> i32 {
     // SAFETY: the original as it was asked for
-    unsafe { if all_pipes(a) || whole_folder(a, x) { DENIED } else if far_file(a) { NOT_THERE } else { on_real(a, |a| std::mem::transmute::<*mut c_void, CreateFile>(CREATE_FILE.load(Ordering::Relaxed))(h, x, a, io, z, at, sh, d, o, e, l)) } }
+    unsafe { if all_pipes(a) || whole_folder(a, x) { DENIED } else if far_file(a) { NOT_THERE } else { told_of(on_real(a, |a| std::mem::transmute::<*mut c_void, CreateFile>(CREATE_FILE.load(Ordering::Relaxed))(h, x, a, io, z, at, sh, d, o, e, l)), a, o) } }
 }
 
 /// Whether a folder was made when Windows (or the program) was installed, and so tells when that was
@@ -738,7 +763,7 @@ unsafe extern "system" fn my_attributes(a: *mut Attr, info: *mut i64) -> i32 {
         if far_file(a) {
             return NOT_THERE;
         }
-        let r = on_real(a, |a| std::mem::transmute::<*mut c_void, Attributes>(ATTRIBUTES.load(Ordering::Relaxed))(a, info));
+        let r = asked_of(on_real(a, |a| std::mem::transmute::<*mut c_void, Attributes>(ATTRIBUTES.load(Ordering::Relaxed))(a, info)), a);
         if r >= 0 && !info.is_null() && !a.is_null() && (*a).root.is_null() {
             let n = text_of((*a).name);
             if n.len() < 300 && made_with_windows(&lower(n), &ids().own) {
@@ -1452,6 +1477,23 @@ mod tests {
     fn made() -> Ids {
         let pc = [("maker", "Example"), ("nic", "Example Card"), ("disk", "EXAMPLE DISK"), ("diskgb", "512"), ("earlier", "8640000"), ("owner", "User")].map(|(k, v)| (k.to_string(), v.to_string())).into();
         Ids { seed: vec![1, 2, 3], pc, name: w("DESKTOP-EXAMPLE"), serial: 7, macs: vec![(REAL_MAC, NEW_MAC)], hide: Some(vec![0x6_0000_0100_0000]), cameras: false, masked: false, own: r"\??\c:\demo".into() }
+    }
+
+    #[test]
+    fn refused_files_are_not_there() {
+        let f = r"\??\c:\users\example\appdata\roaming\statistics\ut.db";
+        assert_eq!(told(DENIED, f, 0x60), 0xC000_003Au32 as i32);
+        assert_eq!(told(DENIED, f, 0x21), DENIED, "a folder");
+        assert_eq!(told(DENIED, r"\??\c:\users\example\documents\a.db", 0x60), DENIED, "your own folders say no");
+        assert_eq!((told(0, f, 0x60), told(NOT_THERE, f, 0x60)), (0, NOT_THERE));
+        let asked = |p: &str| {
+            let mut n = w(p);
+            let mut s = Str { len: n.len() as u16 * 2, max: n.len() as u16 * 2, buf: n.as_mut_ptr() };
+            let mut a: Attr = unsafe { std::mem::zeroed() };
+            a.name = &mut s;
+            unsafe { asked_of(DENIED, &a) }
+        };
+        assert_eq!((asked(r"\??\C:\Users\example\AppData\Roaming\statistics\ut.db"), asked(r"\??\C:\Users\example\AppData\Roaming\statistics"), asked(r"\??\C:\Users\example\AppData\Roaming\.config")), (0xC000_003Au32 as i32, DENIED, DENIED));
     }
 
     #[test]
