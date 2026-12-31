@@ -282,6 +282,15 @@ impl Store {
         Ok(gone)
     }
 
+    /// What the mask makes its made-up values from, made the first time
+    pub fn mask_secret(&self) -> Vec<u8> {
+        self.load_blob("mask-secret").filter(|s| s.len() == 32).unwrap_or_else(|| {
+            let s = random(32);
+            let _ = self.save_blob("mask-secret", &s);
+            s
+        })
+    }
+
     /// Small things kept whole, such as the settings: sealed with the same key and replaced in one step
     pub fn save_blob(&self, name: &str, data: &[u8]) -> io::Result<()> {
         let file = format!("{name}.bin");

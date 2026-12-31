@@ -102,3 +102,19 @@ pub fn chromium(exe: &str) -> bool {
     let Some(dir) = std::path::Path::new(exe).parent() else { return false };
     pg_core::known_chromium(exe) || dir.join(r"resources\app.asar").is_file() || dir.join(r"resources\app\package.json").is_file()
 }
+/// Whether PrismGuardMask.dll can be put into this program: a 64-bit one that isn't .NET (pg-inject). None: the file
+/// can't be read.
+pub fn maskable(exe: &str) -> Option<bool> {
+    use std::io::{Read, Seek, SeekFrom};
+    let mut f = std::fs::File::open(exe).ok()?;
+    let mut b = [0u8; 0x40];
+    f.read_exact(&mut b).ok()?;
+    let head = u32::from_le_bytes(b[0x3c..0x40].try_into().unwrap()) as u64;
+    f.seek(SeekFrom::Start(head)).ok()?;
+    // "PE", the kind of processor, and the table of the parts of a 64-bit program, whose 15th is .NET's
+    let mut h = [0u8; 24 + 112 + 15 * 8];
+    f.read_exact(&mut h).ok()?;
+    let word = |at: usize| u16::from_le_bytes([h[at], h[at + 1]]);
+    Some(&b[..2] == b"MZ" && &h[..4] == b"PE\0\0" && word(4) == 0x8664 && word(24) == 0x20b && h[24 + 112 + 14 * 8..][..4] == [0; 4])
+}
+

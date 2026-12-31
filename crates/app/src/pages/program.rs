@@ -437,7 +437,9 @@ impl Home {
         })));
         if rule.contained || guarded {
             let (e2, n2, e4, n4, e5, n5) = (exe.clone(), name.clone(), exe.clone(), name.clone(), exe.clone(), name.clone());
-            let (e6, n6) = (exe.clone(), name.clone());
+            let (e6, n6, e7, n7) = (exe.clone(), name.clone(), exe.clone(), name.clone());
+            let fake_ok = self.can_fake(&exe);
+            let fake_on = self.wears(&rule, &exe).is_some();
             set = set.child(div().mt(px(4.)).pt(px(8.)).border_t_1().border_color(t.line).flex().flex_col().gap(px(4.)).child(self.dimtext(tr("在容器里：", "In its container:"))).child(self.toggle("net", tr("可以联网", "May use the network"), rule.net).on_click(cx.listener(move |s, _: &ClickEvent, _, cx| {
                 let r = s.data.settings.app_mut(&e2, &n2);
                 r.net = !r.net;
@@ -453,6 +455,16 @@ impl Home {
                 r.devices = !r.devices;
                 s.data.save();
                 cx.notify();
+            }))).child(self.toggle("fake-pc", if fake_ok { tr("戴上隐匿面具：它看到的是一台假电脑，也看不到你装了哪些软件", "Wear the mask: it sees a made-up computer, and no list of your software") } else { tr("戴不上隐匿面具（32 位或 .NET 程序）：它看到的是真的电脑", "Can't wear the mask (a 32-bit or .NET program): it sees the real computer") }, fake_on).on_click(cx.listener(move |s, _: &ClickEvent, _, cx| {
+                if fake_ok {
+                    // off: the real computer; on: the one for all programs, or another one for each when that is the real one
+                    let all_real = s.data.settings.fake == pg_core::fakepc::REAL;
+                    s.data.settings.app_mut(&e7, &n7).fake = if fake_on { pg_core::fakepc::REAL.into() } else if all_real { pg_core::fakepc::AUTO.into() } else { String::new() };
+                    // it wears nothing while the whole mask is off
+                    s.data.settings.mask |= !fake_on;
+                    s.data.save();
+                    cx.notify();
+                }
             }))).child(self.toggle("tray", tr("显示它的托盘图标（它打不开时关掉）", "Show its tray icon (turn off if it won't start)"), !rule.tray_off).on_click(cx.listener(move |s, _: &ClickEvent, _, cx| {
                 let r = s.data.settings.app_mut(&e6, &n6);
                 r.tray_off = !r.tray_off;
@@ -470,7 +482,8 @@ impl Home {
             if applies { list } else { tr(&format!("{list}（关进容器后才起作用）"), &format!("{list} (applies only in a container)")) }
         };
         let mask_what = {
-            let what: Vec<String> = [(rule.mask_folders, tr("替身文件夹", "stand-in folders")), (rule.mask_inject, tr("在程序内部替换", "replaced inside")), (rule.mask_windows, tr("看不到别的窗口", "no other windows"))].into_iter().filter(|(on, _)| *on).map(|(_, s)| s).collect();
+            let fake = self.wears(&rule, &exe).map(|c| tr(&format!("假电脑：{}", self.fake_name(&c)), &format!("Made-up computer: {}", self.fake_name(&c))));
+            let what: Vec<String> = fake.into_iter().chain([(rule.mask_folders, tr("替身文件夹", "stand-in folders")), (rule.mask_inject, tr("在程序内部替换", "replaced inside")), (rule.mask_windows, tr("看不到别的窗口", "no other windows"))].into_iter().filter(|(on, _)| *on).map(|(_, s)| s)).collect();
             if what.is_empty() { tr("没戴：可以让它看到替身文件夹、假的设备标识", "Off: it can be shown stand-in folders and made-up device ids") } else { what.join(" · ") }
         };
         let missing = !self.chat_missing(&exe).is_empty() && (rule.contained || guarded);

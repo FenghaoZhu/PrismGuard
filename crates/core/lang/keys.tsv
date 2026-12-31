@@ -31,6 +31,7 @@ Settings	设置
 Language, recording, notifications and data	语言、记录、通知和数据
 Search this page: programs, records, start-up…	搜索这一页：程序、记录、自启动项…
 Search by name or path	搜索程序名或路径
+made up for you	自动生成
 Overview	概览
 Flare	照明弹
 Net	拦截网
@@ -45,6 +46,7 @@ Protected folders	受保护的文件夹
 Server names and servers	网址和服务器
 What was stopped	被拦下的
 Folders it may use	允许它用的文件夹
+The made-up computer	假电脑
 All records	全部记录
 Programs not watched	不监督的程序
 File records	文件记录
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	{0} 起正在使用
 started {0}	{0} 开始使用
 {0}× · {1} programs	{0} 次 · {1} 个程序
+A different computer for every program	每个程序一台不同的电脑
+The one I filled in	我自己填的电脑
+The real computer	真的电脑
+As for all programs	和其他程序一样
+One picked for it	自动选一台
+Recommended: programs can't tell they run on the same computer	推荐：几个软件对不上号，认不出是同一台电脑
+Nothing filled in yet: made up for you	还没有填，先用自动生成的
+Hides nothing: it can recognise this computer	不隐藏：它能认出这台电脑
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	空着的会自动生成。改完点“保存”，程序下次启动时生效。
+Save	保存
+Saved; it applies the next time a program starts.	已保存，程序下次启动时生效。
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	关进容器的程序，和打开了“在程序内部替换”的程序，看到的是这里选的电脑，不是真的。单个程序可以在它自己的页面里另选。
+Mask is off: they see the real computer now.	隐匿面具已整体关闭：现在它们看到的是真的电脑。
+Make new ones: names, network addresses and the rest are made up again	换一批：电脑名、网卡地址等全部重新生成
+Make new ones	换一批
+Done; it applies the next time a program starts. Some may ask you to sign in again.	已换，程序下次启动时生效；有的程序会要求重新登录。
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	换成另一台电脑后，有的程序会当成新设备，要求重新登录。处理器型号、内存大小、显卡（绘图时）、局域网 IP 和 Windows 用户名仍是真的。
+The computer it sees	它看到的电脑
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	这是 32 位或 .NET 程序，戴不上假电脑：它看到的是真的电脑。
+Applies in a container, or with "Replace inside the program" above on.	关进容器，或打开上面的“在程序内部替换”后才起作用。
+What it sees	它会看到
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	没有保存，这几项不能用：{list}。电脑名只能用字母、数字和 -，最多 15 个；网卡地址是 12 位，例如 50-EB-F6-12-34-56。
 Flare is off; nothing is recorded.	照明弹已关，不再记录。
 Flare is off; the service paused recording.	照明弹已关，服务已暂停记录。
 Flare is off, but the service still records (not confirmed).	照明弹已关，但服务仍在记录（没有确认）。
@@ -234,15 +258,16 @@ Replace inside the program (more thorough, risky): made-up device ids; stand-ins
 It sees made-up computer IDs. A few programs won't start with this or ask you to sign in again; antivirus may flag it.	给它看假的电脑标识。少数程序开启后打不开或要求重新登录，杀毒软件可能报警。
 It sees only its own windows (may break drag and drop and tray icons)	看不到其他程序的窗口（可能影响拖放和托盘图标）
 Open the stand-in folder (it sees what you put there)	打开替身文件夹（放入的文件它能看到）
-Off unless turned on; works when started from PrismGuard.	默认关闭，从 PrismGuard 启动时有效。
+Off unless turned on; works when started from PrismGuard.	这几项默认关闭，从 PrismGuard 启动时有效。
 Shows programs stand-in folders and made-up computer IDs	让程序看到假的文件夹和电脑标识
 On	已打开
 Mask is off: programs start without it.	隐匿面具已关：程序启动时不戴面具。
 None yet. Click "Add a program".	还没有。点“添加程序”。
+made-up computer	假电脑
 stand-in folders	替身文件夹
 replaced inside	在程序内部替换
 no other windows	看不到其他窗口
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	面具只在从 PrismGuard 启动时有效。要真正挡住文件夹，请用“关进容器”。
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	面具和拦截网配合着用：关进容器的程序默认就戴着面具，看到的是假电脑。面具只在从 PrismGuard 启动时有效；要真正挡住文件夹，请用“关进容器”。
 Mask is off: these settings apply only once it is on.	隐匿面具已整体关闭：这些设置在打开后才起作用。
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	这个程序旁边有 {ac}：反作弊软件会把程序内部替换视为作弊，可能封号。
 Programs wearing the mask ({0})	戴面具的程序（{0} 个）
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	没有改：未�
 Cut off the network everywhere	全系统断网
 However it is started, it can't reach the network. Needs the Flare service.	不管怎么启动，它都连不上网络。需要照明弹服务。
 In a container	关进容器
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	从 PrismGuard 启动时，它只能用你允许的文件夹，也可以不让它联网、读剪贴板。
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	从 PrismGuard 启动时，它只能用你允许的文件夹，也可以不让它联网、读剪贴板。它默认还戴着隐匿面具，看到的是一台假电脑。
 Always protected	始终受保护
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	不管从哪里启动，都会先经过 PrismGuard。关掉 PrismGuard 也有效。
 What it can't cover	管不到的
@@ -405,6 +430,8 @@ In its container:	在容器里：
 May use the network	可以联网
 May read the clipboard (needed to paste into it; copying out always works)	可以读剪贴板（在它里面粘贴需要；复制出来总是可以）
 May use the microphone (for calls; while off, you're asked first)	可以用麦克风（通话需要；关着时它一用会先问你）
+Wear the mask: it sees a made-up computer, and no list of your software	戴上隐匿面具：它看到的是一台假电脑，也看不到你装了哪些软件
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	戴不上隐匿面具（32 位或 .NET 程序）：它看到的是真的电脑
 Show its tray icon (turn off if it won't start)	显示它的托盘图标（它打不开时关掉）
 None: only its own folders	没有：只能用它自己的文件夹
 None (applies only in a container)	没有（关进容器后才起作用）
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows 没有�
 {no} may go online this time; cut off again once all its copies end.	{no} 这次可以联网，全部退出后自动恢复断网。
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	这个程序旁边有 {ac}：反作弊软件可能把在容器里运行当成作弊并封号。
 {list} (applies only in a container)	{list}（关进容器后才起作用）
+Made-up computer: {0}	假电脑：{0}
 {n} times (7 days)	{n} 次（7 天合计）
 Active only at a few hours, most around {peak}:00.	只在少数钟点活动，最多在 {peak} 点前后。
 Most active around {peak}:00; idle in {quiet} hours.	最活跃在 {peak} 点前后；{quiet} 个钟点没有活动。
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	面具库无法
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <程序.exe> [参数]
 {exe} couldn't be started: {e}	无法启动 {exe}：{e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	没有启动 {app}：面具戴不上（{why}）。要启动它，先在 PrismGuard 里关掉它的面具。
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	没有启动 {app}：没能让它看到假电脑（{why}）。要启动它，先在 PrismGuard 里让它看到真的电脑。
 {app} was not started: it couldn't be started protected ({why}).	没有启动 {app}：无法在保护下启动（{why}）。
 error {code}	错误 {code}
 debug flag: {r}	调试标志：{r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard 放进 Windows 的这些也会撤掉（需要你确认）：\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC 未获同意，或撤除失败。\n\n可以取消，以后再试。如果仍然卸载：始终受保护的程序仍经由 Program Files\\PrismGuard 里的启动器启动，照明弹服务也保留；以后要撤掉，打开绿色版 PrismGuard，在“设置”里点“全部移除”。
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	设置和记录保留在这个文件夹，重新安装后继续使用；不需要可直接删除：\n{records}
+Lenovo laptop	联想笔记本
+Dell desktop	戴尔台式机
+HP laptop	惠普笔记本
+Huawei laptop	华为笔记本
+Self-built PC, ASUS board	华硕主板的组装机
+Computer name	电脑名
+Make	品牌
+Model	型号
+Main board	主板型号
+BIOS version	BIOS 版本
+Network card address	网卡地址
+Graphics card	显卡
+Disk	硬盘型号
+Registered to	Windows 注册用户
 the proxy on this computer	
  {n} times	
 files	

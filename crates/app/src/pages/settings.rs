@@ -651,7 +651,7 @@ impl Home {
             self.glass = crate::ui::glass::apply(window, &look);
         }
         let colors = [self.t.text, self.t.faint, self.t.accent, self.t.accent.opacity(0.32)];
-        for f in [self.search.clone(), self.pick_search.clone()] {
+        for f in [self.search.clone(), self.pick_search.clone()].into_iter().chain(self.own_fields.clone()) {
             f.update(cx, |f, cx| {
                 f.set_colors(colors);
                 cx.notify();

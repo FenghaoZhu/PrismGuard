@@ -1,6 +1,7 @@
 //! The pages: one module each, or one per group of pages under a tab.
 
 pub(crate) mod devices;
+pub(crate) mod fakepc;
 pub(crate) mod flare;
 pub(crate) mod grants;
 pub(crate) mod kinds;

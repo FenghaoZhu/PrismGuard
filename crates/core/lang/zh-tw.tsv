@@ -31,6 +31,7 @@ Settings	設定
 Language, recording, notifications and data	語言、記錄、通知和資料
 Search this page: programs, records, start-up…	搜尋此頁：程式、記錄、開機啟動項目…
 Search by name or path	搜尋程式名稱或路徑
+made up for you	自動產生
 Overview	總覽
 Flare	照明彈
 Net	攔截網
@@ -45,6 +46,7 @@ Protected folders	受保護的資料夾
 Server names and servers	網址和伺服器
 What was stopped	攔下了什麼
 Folders it may use	允許它使用的資料夾
+The made-up computer	假電腦
 All records	全部記錄
 Programs not watched	不監督的程式
 File records	檔案記錄
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	{0} 起正在使用
 started {0}	{0} 開始使用
 {0}× · {1} programs	{0} 次 · {1} 個程式
+A different computer for every program	每個程式一台不同的電腦
+The one I filled in	我自己填的電腦
+The real computer	真的電腦
+As for all programs	和其他程式一樣
+One picked for it	自動選一台
+Recommended: programs can't tell they run on the same computer	推薦：幾個軟體對不上號，認不出是同一台電腦
+Nothing filled in yet: made up for you	還沒有填，先用自動產生的
+Hides nothing: it can recognise this computer	不隱藏：它能認出這台電腦
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	空著的會自動產生。改完按「儲存」，程式下次啟動時生效。
+Save	儲存
+Saved; it applies the next time a program starts.	已儲存，程式下次啟動時生效。
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	關進容器的程式，和開啟了「在程式內部替換」的程式，看到的是這裡選的電腦，不是真的。單一程式可以在它自己的頁面裡另選。
+Mask is off: they see the real computer now.	隱匿面具已整體關閉：現在它們看到的是真的電腦。
+Make new ones: names, network addresses and the rest are made up again	換一批：電腦名稱、網路卡位址等全部重新產生
+Make new ones	換一批
+Done; it applies the next time a program starts. Some may ask you to sign in again.	已換，程式下次啟動時生效；有的程式會要求重新登入。
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	換成另一台電腦後，有的程式會當成新裝置，要求重新登入。處理器型號、記憶體大小、顯示卡（繪圖時）、區域網路 IP 和 Windows 使用者名稱仍是真的。
+The computer it sees	它看到的電腦
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	這是 32 位元或 .NET 程式，戴不上假電腦：它看到的是真的電腦。
+Applies in a container, or with "Replace inside the program" above on.	關進容器，或開啟上面的「在程式內部替換」後才起作用。
+What it sees	它會看到
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	沒有儲存，這幾項不能用：{list}。電腦名稱只能用字母、數字和 -，最多 15 個；網路卡位址是 12 位，例如 50-EB-F6-12-34-56。
 Flare is off; nothing is recorded.	照明彈已關閉，不再記錄。
 Flare is off; the service paused recording.	照明彈已關閉，服務已暫停記錄。
 Flare is off, but the service still records (not confirmed).	照明彈已關閉，但服務仍在記錄（未確認）。
@@ -239,10 +263,11 @@ Shows programs stand-in folders and made-up computer IDs	讓程式看到假的�
 On	已開啟
 Mask is off: programs start without it.	隱匿面具已關閉：程式啟動時不戴面具。
 None yet. Click "Add a program".	還沒有。請按「新增程式」。
+made-up computer	假電腦
 stand-in folders	替身資料夾
 replaced inside	在程式內部替換
 no other windows	看不到其他視窗
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	面具只在從 PrismGuard 啟動時有效。要真正擋住資料夾，請用「關進容器」。
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	面具和攔截網搭配著用：關進容器的程式預設就戴著面具，看到的是假電腦。面具只在從 PrismGuard 啟動時有效；要真正擋住資料夾，請用「關進容器」。
 Mask is off: these settings apply only once it is on.	隱匿面具已整體關閉：這些設定在開啟後才會生效。
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	此程式旁邊有 {ac}：反作弊軟體會把程式內部替換視為作弊，可能將帳號停權。
 Programs wearing the mask ({0})	戴面具的程式（{0} 個）
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	沒有變更：�
 Cut off the network everywhere	全系統斷網
 However it is started, it can't reach the network. Needs the Flare service.	不管怎麼啟動，它都連不上網路。需要照明彈服務。
 In a container	關進容器
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	從 PrismGuard 啟動時，它只能用你允許的資料夾，也可以不讓它連網、讀取剪貼簿。
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	從 PrismGuard 啟動時，它只能用你允許的資料夾，也可以不讓它連網、讀剪貼簿。它預設還戴著隱匿面具，看到的是一台假電腦。
 Always protected	始終受保護
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	不管從哪裡啟動，都會先經過 PrismGuard。關閉 PrismGuard 也有效。
 What it can't cover	管不到的
@@ -405,6 +430,8 @@ In its container:	在容器裡：
 May use the network	可以連網
 May read the clipboard (needed to paste into it; copying out always works)	可以讀取剪貼簿（在它裡面貼上時需要；複製出來一律可以）
 May use the microphone (for calls; while off, you're asked first)	可以使用麥克風（通話需要；關閉時它一使用就會先問你）
+Wear the mask: it sees a made-up computer, and no list of your software	戴上隱匿面具：它看到的是一台假電腦，也看不到你裝了哪些軟體
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	戴不上隱匿面具（32 位元或 .NET 程式）：它看到的是真的電腦
 Show its tray icon (turn off if it won't start)	顯示它的系統匣圖示（它打不開時請關閉）
 None: only its own folders	沒有：只能用它自己的資料夾
 None (applies only in a container)	沒有（關進容器後才會生效）
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows 未接�
 {no} may go online this time; cut off again once all its copies end.	{no} 這次可以連網，全部結束後會自動恢復斷網。
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	此程式旁邊有 {ac}：反作弊軟體可能把在容器裡執行視為作弊並將帳號停權。
 {list} (applies only in a container)	{list}（關進容器後才會生效）
+Made-up computer: {0}	假電腦：{0}
 {n} times (7 days)	{n} 次（7 天合計）
 Active only at a few hours, most around {peak}:00.	只在少數時段活動，大多在 {peak} 點前後。
 Most active around {peak}:00; idle in {quiet} hours.	最活躍是在 {peak} 點前後；有 {quiet} 個小時沒有活動。
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	面具程式庫
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <程式.exe> [參數]
 {exe} couldn't be started: {e}	無法啟動 {exe}：{e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	未啟動 {app}：無法戴上面具（{why}）。若要啟動它，請先在 PrismGuard 中關閉它的面具。
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	沒有啟動 {app}：沒能讓它看到假電腦（{why}）。要啟動它，先在 PrismGuard 裡讓它看到真的電腦。
 {app} was not started: it couldn't be started protected ({why}).	未啟動 {app}：無法在保護下啟動（{why}）。
 error {code}	錯誤 {code}
 debug flag: {r}	偵錯旗標：{r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard 放進 Windows 的這些也會移除（需要你確認）：\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC 未確認，或移除失敗。\n\n可以按「取消」，稍後再試。若仍要解除安裝：始終受保護的程式仍會透過 Program Files\\PrismGuard 中的啟動器啟動，照明彈服務也會保留；日後若要移除，請開啟免安裝版 PrismGuard，在「設定」中按「全部移除」。
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	設定和記錄保留在這個資料夾中，重新安裝後會繼續使用；若不需要可直接刪除：\n{records}
+Lenovo laptop	聯想筆電
+Dell desktop	戴爾桌上型電腦
+HP laptop	惠普筆電
+Huawei laptop	華為筆電
+Self-built PC, ASUS board	華碩主機板的組裝電腦
+Computer name	電腦名稱
+Make	品牌
+Model	型號
+Main board	主機板型號
+BIOS version	BIOS 版本
+Network card address	網路卡位址
+Graphics card	顯示卡
+Disk	硬碟型號
+Registered to	Windows 註冊使用者
 the proxy on this computer	本機代理
  {n} times	 {n} 次
 files	檔案

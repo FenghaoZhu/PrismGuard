@@ -31,6 +31,7 @@ Settings	Параметры
 Language, recording, notifications and data	Язык, запись, уведомления и данные
 Search this page: programs, records, start-up…	Поиск на странице: программы, записи, автозагрузка…
 Search by name or path	Поиск по имени или пути
+made up for you	придумывается само
 Overview	Обзор
 Flare	Вспышка
 Net	Барьер
@@ -45,6 +46,7 @@ Protected folders	Защищенные папки
 Server names and servers	Адреса и серверы
 What was stopped	Что заблокировано
 Folders it may use	Разрешенные папки
+The made-up computer	Вымышленный компьютер
 All records	Все записи
 Programs not watched	Неотслеживаемые программы
 File records	Записи о файлах
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	используется с {0}
 started {0}	начало: {0}
 {0}× · {1} programs	{0} раз(а) · программ: {1}
+A different computer for every program	Свой компьютер для каждой программы
+The one I filled in	Тот, что заполнен мной
+The real computer	Настоящий компьютер
+As for all programs	Как для всех программ
+One picked for it	Выбрать для нее автоматически
+Recommended: programs can't tell they run on the same computer	Рекомендуется: программы не смогут понять, что работают на одном компьютере
+Nothing filled in yet: made up for you	Пока ничего не заполнено: придумывается само
+Hides nothing: it can recognise this computer	Ничего не скрывает: программа может узнать этот компьютер
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	Пустые поля придумываются сами. Нажмите «Сохранить»; это подействует при следующем запуске программы.
+Save	Сохранить
+Saved; it applies the next time a program starts.	Сохранено; это подействует при следующем запуске программы.
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	Программы в контейнере и те, где включена «Подмена внутри программы», видят выбранный здесь компьютер, а не настоящий. Для отдельной программы можно выбрать другой на ее странице.
+Mask is off: they see the real computer now.	Маска выключена: сейчас они видят настоящий компьютер.
+Make new ones: names, network addresses and the rest are made up again	Придумать новые: имена, сетевые адреса и все остальное будут придуманы заново
+Make new ones	Придумать новые
+Done; it applies the next time a program starts. Some may ask you to sign in again.	Готово; это подействует при следующем запуске программы. Некоторые могут попросить войти снова.
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	Программа, увидев другой компьютер, может принять его за новое устройство и попросить войти снова. Процессор, память, видеокарта (при отрисовке), локальный IP-адрес и имя пользователя Windows остаются настоящими.
+The computer it sees	Компьютер, который она видит
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	32-разрядной программе или программе .NET нельзя показать вымышленный компьютер: она видит настоящий.
+Applies in a container, or with "Replace inside the program" above on.	Действует в контейнере или если выше включена «Подмена внутри программы».
+What it sees	Что она видит
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	Не сохранено; это не подходит: {list}. В имени компьютера только латинские буквы, цифры и -, не более 15; в адресе сетевой карты 12 знаков, например 50-EB-F6-12-34-56.
 Flare is off; nothing is recorded.	Вспышка выключена; ничего не записывается.
 Flare is off; the service paused recording.	Вспышка выключена; служба приостановила запись.
 Flare is off, but the service still records (not confirmed).	Вспышка выключена, но служба все еще записывает (нет подтверждения).
@@ -239,10 +263,11 @@ Shows programs stand-in folders and made-up computer IDs	Показывает п
 On	Вкл.
 Mask is off: programs start without it.	Маска выключена: программы запускаются без нее.
 None yet. Click "Add a program".	Пока нет. Нажмите «Добавить программу».
+made-up computer	вымышленный компьютер
 stand-in folders	подставные папки
 replaced inside	подмена внутри
 no other windows	без чужих окон
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	Маска работает только при запуске из PrismGuard. Чтобы действительно закрыть папки, используйте контейнер.
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	Маска и Барьер работают вместе: программа в контейнере сразу надевает маску и видит вымышленный компьютер. Маска работает только при запуске из PrismGuard; чтобы действительно закрыть папки, используйте контейнер.
 Mask is off: these settings apply only once it is on.	Маска выключена: эти параметры начнут действовать, когда она будет включена.
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	Рядом с этой программой находится {ac}: античиты считают подмену внутри программы читерством и могут заблокировать аккаунт.
 Programs wearing the mask ({0})	Программы в маске ({0})
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	Ничего не
 Cut off the network everywhere	Отключить от сети везде
 However it is started, it can't reach the network. Needs the Flare service.	При любом запуске программа не получит доступа к сети. Нужна служба Вспышки.
 In a container	В контейнере
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	При запуске из PrismGuard программа может использовать только разрешенные вами папки; ей также можно закрыть сеть и буфер обмена.
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	При запуске из PrismGuard программа может использовать только разрешенные вами папки; ей можно запретить сеть и буфер обмена. Она сразу в маске: компьютер, который она видит, вымышленный.
 Always protected	Всегда под защитой
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	При любом запуске программа сначала проходит через PrismGuard. Работает даже при закрытом PrismGuard.
 What it can't cover	Что не охватывается
@@ -405,6 +430,8 @@ In its container:	В контейнере:
 May use the network	Может выходить в сеть
 May read the clipboard (needed to paste into it; copying out always works)	Может читать буфер обмена (нужно для вставки в программу; копировать из нее можно всегда)
 May use the microphone (for calls; while off, you're asked first)	Может использовать микрофон (для звонков; если выключено, сначала спросят вас)
+Wear the mask: it sees a made-up computer, and no list of your software	Надеть маску: программа видит вымышленный компьютер и не видит список ваших программ
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	Маску надеть нельзя (32-разрядная программа или .NET): она видит настоящий компьютер
 Show its tray icon (turn off if it won't start)	Показывать ее значок в области уведомлений (выключите, если программа не запускается)
 None: only its own folders	Нет: только ее собственные папки
 None (applies only in a container)	Нет (действует только в контейнере)
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows отк�
 {no} may go online this time; cut off again once all its copies end.	{no}: сеть разрешена на этот раз; доступ закроется снова, когда завершатся все копии.
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	Рядом с этой программой находится {ac}: античит может счесть работу в контейнере читерством и заблокировать аккаунт.
 {list} (applies only in a container)	{list} (действует только в контейнере)
+Made-up computer: {0}	Вымышленный компьютер: {0}
 {n} times (7 days)	{n} раз(а) за 7 дней
 Active only at a few hours, most around {peak}:00.	Активность лишь в отдельные часы, больше всего около {peak}:00.
 Most active around {peak}:00; idle in {quiet} hours.	Пик активности около {peak}:00; часов без активности: {quiet}.
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	библиот�
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <программа.exe> [аргументы]
 {exe} couldn't be started: {e}	Не удалось запустить {exe}: {e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	Запуск {app} отменен: не удалось надеть маску ({why}). Чтобы запустить программу, отключите для нее маску в PrismGuard.
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	{app} не запущена: не удалось показать ей вымышленный компьютер ({why}). Чтобы запустить ее, разрешите ей в PrismGuard видеть настоящий компьютер.
 {app} was not started: it couldn't be started protected ({why}).	Запуск {app} отменен: не удалось запустить программу под защитой ({why}).
 error {code}	ошибка {code}
 debug flag: {r}	флаг отладки: {r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Будет удалено и то, что PrismGuard добавил в Windows (нужно подтверждение):\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	Запрос UAC не подтвержден, или удаление не удалось.\n\nНажмите «Отмена», чтобы попробовать позже. Если все равно удалить, программы «Всегда под защитой» продолжат запускаться через модуль запуска в Program Files\\PrismGuard, а служба Вспышки останется; чтобы удалить их позже, откройте портативную версию PrismGuard и нажмите «Удалить все» в разделе «Параметры».
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	Параметры и записи остаются в этой папке для новой установки; удалите ее, если они не нужны:\n{records}
+Lenovo laptop	Ноутбук Lenovo
+Dell desktop	Настольный Dell
+HP laptop	Ноутбук HP
+Huawei laptop	Ноутбук Huawei
+Self-built PC, ASUS board	Самосборный ПК, плата ASUS
+Computer name	Имя компьютера
+Make	Марка
+Model	Модель
+Main board	Материнская плата
+BIOS version	Версия BIOS
+Network card address	Адрес сетевой карты
+Graphics card	Видеокарта
+Disk	Диск
+Registered to	Зарегистрирован на
 the proxy on this computer	прокси на этом компьютере
  {n} times	 ({n} раз(а))
 files	файлы

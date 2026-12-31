@@ -12,6 +12,8 @@
 //! (pg-inject), for made-up device ids and stand-ins even for full paths; with "only its own windows" it is put in a job
 //! that can't use other programs' windows. Those two need this program in between: inside the container it runs as
 //!   PrismGuardRun --inner <program.exe> [arguments...]
+//! The same library shows the program a made-up computer (pg_core::fakepc, crates/mask/src/ids.rs): every program in a
+//! container, unless you chose the real one for it, and without a container those with "replace inside".
 //!
 //! An always-protected program (pg_win::ifeo) is handed over by Windows itself, in place of the program, as
 //!   PrismGuardRun --ifeo <program.exe> <the command line it was started with>
@@ -115,6 +117,59 @@ pub fn fake_ids(secret: &[u8], exe: &str) -> (String, u32, String) {
     (guid, serial, format!("DESKTOP-{name}"))
 }
 
+/// What PrismGuardMask.dll needs to show one program its made-up computer (ids.rs), and that computer's name
+fn made_up(pc: &pg_core::fakepc::Pc, n: &[u8; 32], serial: u32, cards: &[pg_win::Card], cameras: bool) -> (Vec<String>, String) {
+    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+    let kind = |c: &pg_win::Card| c.luid >> 48;
+    let mut seen: Vec<[u8; 6]> = vec![];
+    let mut macs = vec![];
+    for c in cards {
+        for m in &c.macs {
+            if seen.contains(m) {
+                continue;
+            }
+            // the first wired card gets the made-up computer's address, every other one another of its own
+            let more = seen.len() as u8;
+            let mut new = match kind(c) {
+                6 if c.hardware => pc.mac,
+                71 => [0x8c, 0x1d, 0x96, n[28], n[29], n[30]],
+                _ => [m[0], m[1], m[2], n[25], n[26], n[27]],
+            };
+            while macs.iter().any(|(_, x)| *x == new) {
+                new[5] = new[5].wrapping_add(more | 1);
+            }
+            seen.push(*m);
+            macs.push((*m, new));
+        }
+    }
+    let mut v = vec![format!("ids={}", hex(&n[16..])), format!("macs={}", macs.iter().map(|(a, b)| format!("{}>{}", hex(a), hex(b))).collect::<Vec<_>>().join(",")), format!("serial={serial:08x}"), format!("name={}", pc.name), format!("cameras={}", cameras as u8)];
+    // a VPN's card and a virtual machine's aren't shown, unless there is no other way to the network
+    if cards.iter().any(|c| c.hardware && c.up) {
+        v.push(format!("hide={}", cards.iter().filter(|c| !c.hardware && kind(c) != 24).map(|c| format!("{:x}", c.luid)).collect::<Vec<_>>().join(",")));
+    }
+    v.extend(pc.items());
+    (v, pc.name.clone())
+}
+
+/// The environment's variables that hold the computer's name, with the made-up one (a company's domain stays), and those
+/// that say who is connected by remote desktop
+fn names(name: &str, now: impl Fn(&str) -> Option<String>) -> Vec<(String, String)> {
+    let real = now("COMPUTERNAME").unwrap_or_default();
+    let mut v = vec![("COMPUTERNAME".to_string(), name.to_string())];
+    for (k, before) in [("USERDOMAIN", ""), ("USERDOMAIN_ROAMINGPROFILE", ""), ("LOGONSERVER", r"\\")] {
+        if now(k).is_none_or(|t| t.trim_start_matches('\\').eq_ignore_ascii_case(&real)) {
+            v.push((k.to_string(), format!("{before}{name}")));
+        }
+    }
+    if now("CLIENTNAME").is_some_and(|t| !t.is_empty()) {
+        v.push(("CLIENTNAME".to_string(), String::new()));
+    }
+    if now("SESSIONNAME").is_some_and(|t| !t.is_empty()) {
+        v.push(("SESSIONNAME".to_string(), "Console".to_string()));
+    }
+    v
+}
+
 /// The real 文档, 桌面, 下载, 图片, 视频, 音乐 folders, each with the name of its stand-in
 fn real_folders() -> Vec<(String, &'static str)> {
     use windows_sys::Win32::UI::Shell::*;
@@ -152,12 +207,7 @@ pub fn prepare(store: &Store, exe: &str, rule: &AppRule, lang: Lang) -> Masked {
     }
     let inner = rule.mask_inject || rule.mask_windows;
     if inner {
-        let secret = store.load_blob("mask-secret").filter(|s| s.len() == 32).unwrap_or_else(|| {
-            let s = pg_store::random(32);
-            let _ = store.save_blob("mask-secret", &s);
-            s
-        });
-        let (guid, serial, name) = fake_ids(&secret, exe);
+        let (guid, serial, name) = fake_ids(&store.mask_secret(), exe);
         let own = Path::new(exe).parent().map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
         let mut items = vec!["v=1".to_string(), format!("guid={guid}"), format!("serial={serial:08x}"), format!("name={name}"), format!(r"dll={home}\PrismGuardMask.dll")];
         items.push(format!("inject={}", rule.mask_inject as u8));
@@ -179,7 +229,8 @@ pub fn prepare(store: &Store, exe: &str, rule: &AppRule, lang: Lang) -> Masked {
 }
 
 /// Adds what PrismGuardMask.dll looks after besides the mask to how the program is started ("tray=": the pipe for
-/// the notification-area icon, tray.rs; "local=": your AppData\Local, folders.rs): it then goes through --inner,
+/// the notification-area icon, tray.rs; "local=": your AppData\Local, folders.rs; "ids=": the made-up computer, ids.rs):
+/// it then goes through --inner,
 /// which loads the library into it, with or without its mask
 pub fn with_items(mask: Option<Masked>, items: &[String], home: &str, lang: Lang) -> Masked {
     let mut m = mask.unwrap_or_else(|| Masked { root: String::new(), env: vec![], inner: false, home: home.to_string() });
@@ -393,9 +444,10 @@ fn inner(exe: &str, tail: &str) -> i32 {
     // the language PrismGuardRun outside the container read from your settings (inside, they can't be read)
     let lang = item("lang").and_then(|c| Lang::from_code(&c)).or_else(|| item("zh").map(|z| if z != "0" { Lang::Zh } else { Lang::En })).unwrap_or_else(lang_default);
     pg_core::i18n::set(lang);
-    // the library only for the notification-area icon (tray.rs) or the AppData\Local folder (folders.rs), when there
-    // is no mask
-    let tray = item("tray").is_some() || item("local").is_some();
+    // the library only for the notification-area icon (tray.rs), the AppData\Local folder (folders.rs) or the made-up
+    // computer (ids.rs), when there is no mask
+    let hide = item("ids").is_some();
+    let tray = item("tray").is_some() || item("local").is_some() || hide;
     if !inject && !tray {
         // only the library needs it
         // SAFETY: one thread so far
@@ -406,6 +458,8 @@ fn inner(exe: &str, tail: &str) -> i32 {
     let say = |why: String| {
         message(&if masked {
             pg_core::tr(&format!("没有启动 {app}：面具戴不上（{why}）。要启动它，先在 PrismGuard 里关掉它的面具。"), &format!("{app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard."))
+        } else if hide {
+            pg_core::tr(&format!("没有启动 {app}：没能让它看到假电脑（{why}）。要启动它，先在 PrismGuard 里让它看到真的电脑。"), &format!("{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard."))
         } else {
             pg_core::tr(&format!("没有启动 {app}：无法在保护下启动（{why}）。"), &format!("{app} was not started: it couldn't be started protected ({why})."))
         })
@@ -478,7 +532,7 @@ fn inner(exe: &str, tail: &str) -> i32 {
             let dll = item("dll").unwrap_or_default();
             let r = pg_inject::ansi_path(&pg_win::wide(&dll)).and_then(|p| pg_inject::add_import(pi.hProcess, &p));
             match r {
-                Err(e) if inject => return fail(e.to_string()),
+                Err(e) if inject || hide => return fail(e.to_string()),
                 // only the icon (or the folder) was asked for: the program still starts protected, just without it
                 // (a .NET program)
                 Err(e) if verbose() => eprintln!("no PrismGuardMask.dll for it (no notification-area icon): {e}"),
@@ -505,7 +559,7 @@ fn inner(exe: &str, tail: &str) -> i32 {
             CloseHandle(port);
         }
         // STATUS_DLL_INIT_FAILED: PrismGuardMask.dll refused to load because it couldn't replace what it should
-        if inject && code == 0xC000_0142 {
+        if (inject || hide) && code == 0xC000_0142 {
             say(pg_core::tr("面具库无法替换所需的 Windows 函数", "the mask library couldn't replace the Windows functions it needs"));
         }
         CloseHandle(pi.hThread);
@@ -616,10 +670,28 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
         }
     }
     let mask = rule.masked().then(|| prepare(&store, &exe, &rule, s.lang));
+    let home = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.to_string_lossy().into_owned())).unwrap_or_default();
+    // the made-up computer it sees; a program the library can't be put into (32-bit, .NET) sees the real one, as the
+    // window says on its page
+    let fake = s.fake_for(&rule).filter(|_| pg_win::maskable(&exe) != Some(false)).map(|c| {
+        let secret = store.mask_secret();
+        let n = pg_core::fakepc::noise(&secret, s.fake_turn, &exe);
+        made_up(&pg_core::fakepc::pc(c, &s.own_pc, &n), &n, fake_ids(&secret, &exe).1, &pg_win::cards(), rule.devices || !rule.contained)
+    });
+    let named = |m: &mut Masked| {
+        if let Some((_, name)) = &fake {
+            m.env.retain(|(k, _)| k != "COMPUTERNAME");
+            m.env.extend(names(name, |k| std::env::var(k).ok()));
+        }
+    };
     let masked_event = || Event { at: pg_store::now(), app: app.clone(), exe: exe.clone(), kind: Kind::Mask, target: String::new(), outcome: Outcome::Seen, first: false, count: 1 };
     if !rule.contained {
         // the mask without a container
-        let m = mask.expect("masked");
+        let mut m = mask.expect("masked");
+        if let Some((items, _)) = &fake {
+            m = with_items(Some(m), items, &home, s.lang);
+            named(&mut m);
+        }
         for (k, v) in &m.env {
             // SAFETY: one thread so far
             unsafe { std::env::set_var(k, v) };
@@ -648,7 +720,6 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     }
     // An always-protected program can't be started by the container directly (Windows would hand it to
     // PrismGuardRun again): this program goes in between, inside the container, and starts it with the debug flag
-    let home = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.to_string_lossy().into_owned())).unwrap_or_default();
     // Windows refuses a contained program its icon in the notification area: this program puts it there instead
     let broker = if rule.tray_off { None } else { tray::Broker::start() };
     // A folder of its own in your AppData\Local allowed to it (by you, or its settings folder): Windows would still
@@ -662,11 +733,17 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     if in_local {
         items.push(format!("local={local}"));
     }
+    if let Some((list, _)) = &fake {
+        items.extend(list.iter().cloned());
+    }
     // the icon and the folder are needed in the real program, not in a launcher that ends at once
     if !items.is_empty() && pg_core::real_program(&exe).is_some() {
         items.push("follow=1".into());
     }
-    let launch = if items.is_empty() { mask.clone() } else { Some(with_items(mask.clone(), &items, &home, s.lang)) };
+    let mut launch = if items.is_empty() { mask.clone() } else { Some(with_items(mask.clone(), &items, &home, s.lang)) };
+    if let Some(m) = &mut launch {
+        named(m);
+    }
     // Always in between now: a launcher's real program would otherwise end with the launcher (inner says why)
     let via = Some(home.as_str());
     // The record of refused accesses names your folders and your Windows account: it is read and deleted right after
@@ -830,6 +907,36 @@ mod tests {
         assert_eq!(g.len(), 36);
         assert_eq!(&g[14..15], "4");
         assert!(n.starts_with("DESKTOP-") && n.len() == 15 && n.chars().all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == '-'));
+    }
+
+    #[test]
+    fn the_name_in_the_environment() {
+        let env = |all: &'static [(&str, &str)]| move |k: &str| all.iter().find(|(n, _)| *n == k).map(|(_, v)| v.to_string());
+        let v = names("DESKTOP-EXAMPLE", env(&[("COMPUTERNAME", "OFFICE-7"), ("USERDOMAIN", "Office-7"), ("USERDOMAIN_ROAMINGPROFILE", "COMPANY"), ("LOGONSERVER", r"\\OFFICE-7"), ("CLIENTNAME", "PHONE"), ("SESSIONNAME", "RDP-Tcp#3")]));
+        let of = |k: &str| v.iter().find(|(n, _)| n == k).map(|(_, t)| t.as_str());
+        assert_eq!((of("COMPUTERNAME"), of("USERDOMAIN"), of("LOGONSERVER")), (Some("DESKTOP-EXAMPLE"), Some("DESKTOP-EXAMPLE"), Some(r"\\DESKTOP-EXAMPLE")));
+        assert_eq!((of("USERDOMAIN_ROAMINGPROFILE"), of("CLIENTNAME"), of("SESSIONNAME")), (None, Some(""), Some("Console")), "a company's domain stays; who is connected doesn't");
+    }
+
+    #[test]
+    fn a_made_up_computer() {
+        // made-up secret, program and cards: wired, Wi-Fi, a VPN's, the loopback
+        let n = pg_core::fakepc::noise(b"made-up secret", 0, r"C:\Demo\a.exe");
+        let pc = pg_core::fakepc::pc("dell", &Default::default(), &n);
+        let card = |kind: u64, hardware, macs: &[[u8; 6]]| pg_win::Card { luid: kind << 48 | 1 << 24, hardware, up: true, macs: macs.to_vec() };
+        let all = [card(6, true, &[[2, 0, 0, 0, 0, 1], [2, 0, 0, 0, 0, 2]]), card(71, true, &[[2, 0, 0, 0, 0, 3]]), card(53, false, &[[2, 0, 0, 0, 0, 4]]), card(24, false, &[])];
+        let (v, name) = made_up(&pc, &n, 7, &all, true);
+        assert_eq!(name, pc.name);
+        let macs: Vec<&str> = v[1].strip_prefix("macs=").unwrap().split(',').collect();
+        assert_eq!(macs.len(), 4);
+        assert!(macs[0].starts_with("020000000001>b07b25") && macs[2].contains(">8c1d96") && macs[3].starts_with("020000000004>020000"));
+        let new: std::collections::BTreeSet<&str> = macs.iter().map(|m| &m[13..]).collect();
+        assert_eq!(new.len(), 4, "each its own");
+        assert!(v.contains(&"hide=35000001000000".to_string()) && v.contains(&"pc.maker=Dell Inc.".to_string()));
+        assert!(!made_up(&pc, &n, 7, &all[2..], true).0.iter().any(|i| i.starts_with("hide=")), "the only way to the network is shown");
+        // without a mask the program still goes through --inner, with the library
+        let m = with_items(None, &v, r"C:\PG", Lang::Zh);
+        assert!(m.inner && m.env[0].1.contains("inject=0") && m.env[0].1.contains(&v[0]));
     }
 
     #[test]

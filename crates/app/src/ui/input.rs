@@ -60,6 +60,14 @@ impl TextField {
         self.text.trim().to_lowercase()
     }
 
+    pub fn set_text(&mut self, t: impl Into<SharedString>, cx: &mut Context<Self>) {
+        self.text = t.into();
+        self.selected = self.text.len()..self.text.len();
+        self.reversed = false;
+        self.marked = None;
+        cx.notify();
+    }
+
     pub fn clear(&mut self, cx: &mut Context<Self>) {
         self.text = "".into();
         self.selected = 0..0;

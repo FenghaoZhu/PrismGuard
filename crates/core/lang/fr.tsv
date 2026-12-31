@@ -31,6 +31,7 @@ Settings	Paramètres
 Language, recording, notifications and data	Langue, enregistrement, notifications et données
 Search this page: programs, records, start-up…	Rechercher dans cette page : programmes, enregistrements, démarrage…
 Search by name or path	Rechercher par nom ou chemin
+made up for you	généré pour vous
 Overview	Vue d'ensemble
 Flare	Fusée éclairante
 Net	Filet
@@ -45,6 +46,7 @@ Protected folders	Dossiers protégés
 Server names and servers	Noms de serveur et serveurs
 What was stopped	Ce qui a été bloqué
 Folders it may use	Dossiers autorisés
+The made-up computer	L'ordinateur fictif
 All records	Tous les enregistrements
 Programs not watched	Programmes non surveillés
 File records	Enregistrements de fichiers
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	utilisé depuis {0}
 started {0}	début : {0}
 {0}× · {1} programs	{0} fois · {1} programmes
+A different computer for every program	Un ordinateur différent pour chaque programme
+The one I filled in	Celui que j'ai rempli
+The real computer	Le vrai ordinateur
+As for all programs	Comme pour tous les programmes
+One picked for it	Un ordinateur choisi pour lui
+Recommended: programs can't tell they run on the same computer	Conseillé : les programmes ne peuvent pas savoir qu'ils tournent sur le même ordinateur
+Nothing filled in yet: made up for you	Rien de rempli pour l'instant : généré pour vous
+Hides nothing: it can recognise this computer	Ne cache rien : il peut reconnaître cet ordinateur
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	Ce que vous laissez vide est généré pour vous. Cliquez sur Enregistrer ; cela s'applique au prochain lancement d'un programme.
+Save	Enregistrer
+Saved; it applies the next time a program starts.	Enregistré ; cela s'applique au prochain lancement d'un programme.
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	Les programmes dans un conteneur, et ceux où « Remplacer dans le programme » est activé, voient l'ordinateur choisi ici, pas le vrai. Un programme peut en avoir un autre, sur sa propre page.
+Mask is off: they see the real computer now.	Le Masque est désactivé : ils voient le vrai ordinateur en ce moment.
+Make new ones: names, network addresses and the rest are made up again	En générer de nouveaux : noms, adresses réseau et le reste sont réinventés
+Make new ones	En générer de nouveaux
+Done; it applies the next time a program starts. Some may ask you to sign in again.	C'est fait ; cela s'applique au prochain lancement d'un programme. Certains peuvent demander de se reconnecter.
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	Un programme qui voit un autre ordinateur peut le prendre pour un nouvel appareil et demander de se reconnecter. Le processeur, la mémoire, la carte graphique (pour l'affichage), l'adresse IP locale et votre nom d'utilisateur Windows restent vrais.
+The computer it sees	L'ordinateur qu'il voit
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	Un programme 32 bits ou .NET ne peut pas voir d'ordinateur fictif : il voit le vrai.
+Applies in a container, or with "Replace inside the program" above on.	S'applique dans un conteneur, ou si « Remplacer dans le programme » ci-dessus est activé.
+What it sees	Ce qu'il voit
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	Non enregistré ; ces valeurs ne conviennent pas : {list}. Un nom d'ordinateur ne contient que des lettres, des chiffres et -, 15 au plus ; une adresse de carte réseau a 12 chiffres, comme 50-EB-F6-12-34-56.
 Flare is off; nothing is recorded.	La Fusée éclairante est désactivée ; rien n'est enregistré.
 Flare is off; the service paused recording.	La Fusée éclairante est désactivée ; le service a suspendu l'enregistrement.
 Flare is off, but the service still records (not confirmed).	La Fusée éclairante est désactivée, mais le service enregistre encore (non confirmé).
@@ -239,10 +263,11 @@ Shows programs stand-in folders and made-up computer IDs	Montre aux programmes d
 On	Activé
 Mask is off: programs start without it.	Le Masque est désactivé : les programmes démarrent sans masque.
 None yet. Click "Add a program".	Aucun pour l'instant. Cliquez sur « Ajouter un programme ».
+made-up computer	ordinateur fictif
 stand-in folders	dossiers de substitution
 replaced inside	remplacement interne
 no other windows	pas d'autres fenêtres
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	Le Masque ne fonctionne qu'au lancement depuis PrismGuard. Pour vraiment garder des dossiers fermés, utilisez le conteneur.
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	Le Masque et le Filet vont ensemble : un programme dans un conteneur porte le masque dès le départ et voit un ordinateur fictif. Le Masque ne fonctionne qu'au lancement depuis PrismGuard ; pour vraiment garder des dossiers fermés, utilisez le conteneur.
 Mask is off: these settings apply only once it is on.	Le Masque est désactivé : ces réglages ne s'appliquent qu'une fois activé.
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	{ac} se trouve à côté de ce programme : un anti-triche considère le remplacement interne comme de la triche et peut bannir le compte.
 Programs wearing the mask ({0})	Programmes masqués ({0})
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	Rien n'a changé 
 Cut off the network everywhere	Couper le réseau partout
 However it is started, it can't reach the network. Needs the Flare service.	Quel que soit son mode de lancement, il ne peut pas accéder au réseau. Nécessite le service Fusée éclairante.
 In a container	En conteneur
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	Lancé depuis PrismGuard, il ne peut utiliser que les dossiers que vous autorisez, et peut être privé de réseau et de Presse-papiers.
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	Lancé depuis PrismGuard, il ne peut utiliser que les dossiers que vous autorisez, et peut être privé de réseau et de presse-papiers. Il porte le masque dès le départ : l'ordinateur qu'il voit est fictif.
 Always protected	Toujours protégé
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	Quel que soit son mode de lancement, il passe d'abord par PrismGuard. Fonctionne même PrismGuard fermé.
 What it can't cover	Ce qui n'est pas couvert
@@ -405,6 +430,8 @@ In its container:	Dans son conteneur :
 May use the network	Peut utiliser le réseau
 May read the clipboard (needed to paste into it; copying out always works)	Peut lire le Presse-papiers (nécessaire pour y coller ; copier vers l'extérieur fonctionne toujours)
 May use the microphone (for calls; while off, you're asked first)	Peut utiliser le microphone (pour les appels ; sinon, on vous demande d'abord)
+Wear the mask: it sees a made-up computer, and no list of your software	Porter le masque : il voit un ordinateur fictif, et pas la liste de vos logiciels
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	Ne peut pas porter le masque (programme 32 bits ou .NET) : il voit le vrai ordinateur
 Show its tray icon (turn off if it won't start)	Afficher son icône de notification (désactiver s'il ne démarre pas)
 None: only its own folders	Aucun : seulement ses propres dossiers
 None (applies only in a container)	Aucun (s'applique uniquement en conteneur)
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows a refus
 {no} may go online this time; cut off again once all its copies end.	{no} peut accéder au réseau cette fois ; coupé de nouveau dès que toutes ses instances se terminent.
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	{ac} se trouve à côté de ce programme : un anti-triche peut considérer l'exécution en conteneur comme de la triche et bannir le compte.
 {list} (applies only in a container)	{list} (s'applique uniquement en conteneur)
+Made-up computer: {0}	Ordinateur fictif : {0}
 {n} times (7 days)	{n} fois (7 jours)
 Active only at a few hours, most around {peak}:00.	Actif à quelques heures seulement, surtout vers {peak} h.
 Most active around {peak}:00; idle in {quiet} hours.	Plus actif vers {peak} h ; inactif pendant {quiet} heures.
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	la bibliothèqu
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <programme.exe> [arguments]
 {exe} couldn't be started: {e}	Impossible de lancer {exe} : {e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	{app} n'a pas été lancé : impossible de lui mettre le masque ({why}). Pour le lancer, désactivez son masque dans PrismGuard.
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	{app} n'a pas été lancé : impossible de lui montrer un ordinateur fictif ({why}). Pour le lancer, laissez-le voir le vrai ordinateur dans PrismGuard.
 {app} was not started: it couldn't be started protected ({why}).	{app} n'a pas été lancé : impossible de le lancer sous protection ({why}).
 error {code}	erreur {code}
 debug flag: {r}	indicateur de débogage : {r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	Ce que PrismGuard a mis dans Windows est aussi supprimé (confirmation demandée) :\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC non confirmé, ou échec de la suppression.\n\nAnnulez pour réessayer plus tard. Si vous désinstallez quand même, les programmes toujours protégés démarreront encore via le lanceur dans Program Files\\PrismGuard et le service Fusée éclairante restera ; pour les supprimer plus tard, ouvrez la version portable de PrismGuard et cliquez sur « Tout supprimer » dans Paramètres.
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	Les paramètres et les enregistrements restent dans ce dossier pour une nouvelle installation ; supprimez-le si vous n'en avez pas besoin :\n{records}
+Lenovo laptop	Portable Lenovo
+Dell desktop	PC de bureau Dell
+HP laptop	Portable HP
+Huawei laptop	Portable Huawei
+Self-built PC, ASUS board	PC monté soi-même, carte mère ASUS
+Computer name	Nom de l'ordinateur
+Make	Marque
+Model	Modèle
+Main board	Carte mère
+BIOS version	Version du BIOS
+Network card address	Adresse de la carte réseau
+Graphics card	Carte graphique
+Disk	Disque
+Registered to	Enregistré au nom de
 the proxy on this computer	proxy de cet ordinateur
  {n} times	 ({n} fois)
 files	des fichiers

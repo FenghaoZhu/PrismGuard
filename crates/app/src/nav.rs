@@ -41,6 +41,8 @@ pub(crate) enum Sub {
     Refused(String),
     Grants(String),
     AppMask(String),
+    /// Mask: the made-up computer programs see
+    FakePc,
     /// Every record of one program, by time
     AppRecords(String),
     /// Flare: the programs it leaves alone (open source, reporting nothing)
@@ -101,6 +103,7 @@ pub(crate) fn sub_by_name(n: &str) -> Option<Sub> {
         "records" => Sub::Records,
         "grants" => Sub::Grants(arg.to_lowercase()),
         "mask" => Sub::AppMask(arg.to_lowercase()),
+        "fakepc" => Sub::FakePc,
         "recs" => Sub::AppRecords(arg.to_lowercase()),
         "trusted" => Sub::Trusted,
         "kind" => Sub::Kind(arg.parse().ok()?),
@@ -120,6 +123,7 @@ pub(crate) fn parent(p: &Page) -> Option<Page> {
             Sub::Files(k, _) | Sub::Sites(k) | Sub::Refused(k) | Sub::Grants(k) | Sub::AppMask(k) | Sub::AppRecords(k) => Page::App(k.clone()),
             Sub::Firsts | Sub::Timeline | Sub::SysLines => Page::Overview,
             Sub::AboutProtection | Sub::Stops => Page::Block,
+            Sub::FakePc => Page::Mask,
             Sub::RuleApps | Sub::Cutoffs => Page::Rules,
             Sub::Tray | Sub::Service | Sub::Footprint | Sub::Records => Page::Settings,
         },
@@ -208,7 +212,7 @@ impl Home {
     pub(crate) fn searchable(&self) -> bool {
         match &self.page {
             Page::Settings | Page::App(_) => false,
-            Page::Sub(s) => !matches!(s, Sub::Grants(_) | Sub::AppMask(_) | Sub::AboutProtection | Sub::Tray | Sub::Service | Sub::Footprint | Sub::Records),
+            Page::Sub(s) => !matches!(s, Sub::Grants(_) | Sub::AppMask(_) | Sub::FakePc | Sub::AboutProtection | Sub::Tray | Sub::Service | Sub::Footprint | Sub::Records),
             _ => true,
         }
     }
@@ -239,6 +243,7 @@ impl Home {
                 Sub::Refused(_) => tr("被拦下的", "What was stopped"),
                 Sub::Grants(_) => tr("允许它用的文件夹", "Folders it may use"),
                 Sub::AppMask(_) => tr("隐匿面具", "Mask"),
+                Sub::FakePc => tr("假电脑", "The made-up computer"),
                 Sub::AppRecords(_) => tr("全部记录", "All records"),
                 Sub::Trusted => tr("不监督的程序", "Programs not watched"),
                 Sub::Kind(i) => match crate::data::stats::CATS.get(*i) {
@@ -313,6 +318,7 @@ impl Home {
             Sub::Kind(i) => self.kind_page(crate::data::stats::CATS[(*i).min(4)], cx),
             Sub::Grants(k) => self.grants_page(k, cx),
             Sub::AppMask(k) => self.app_mask(k, cx),
+            Sub::FakePc => self.fake_page(self.own_focus, cx),
             Sub::Firsts => self.lines_page(0, cx),
             Sub::Timeline => self.lines_page(1, cx),
             Sub::SysLines => self.lines_page(2, cx),

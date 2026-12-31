@@ -5,6 +5,7 @@
 pub mod i18n;
 pub use i18n::{Lang, te, tf, tr};
 
+pub mod fakepc;
 mod place;
 mod programs;
 mod record;

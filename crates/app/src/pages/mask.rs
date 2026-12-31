@@ -19,7 +19,7 @@ impl Home {
         }))
     }
 
-    /// The mask settings of one program
+    /// The mask settings of one program, besides the made-up computer (pages::fakepc)
     fn mask_card(&self, rule: &pg_core::AppRule, exe: &str, name: &str, cx: &mut Context<Self>) -> Div {
         let mut m = div().flex().flex_col().gap(px(8.)).mt(px(10.)).pt(px(10.)).border_t_1().border_color(self.t.line);
         m = m.child(div().font_weight(FontWeight::SEMIBOLD).text_color(tone(Outcome::Masked)).child(self.tr("隐匿面具", "Mask")));
@@ -58,7 +58,7 @@ impl Home {
                 cx.notify();
             }))));
         }
-        m.child(self.dimtext(self.tr("默认关闭，从 PrismGuard 启动时有效。", "Off unless turned on; works when started from PrismGuard.")))
+        m.child(self.dimtext(self.tr("这几项默认关闭，从 PrismGuard 启动时有效。", "Off unless turned on; works when started from PrismGuard.")))
     }
 
     pub(crate) fn mask(&self, cx: &mut Context<Self>) -> Div {
@@ -76,7 +76,19 @@ impl Home {
         if !on {
             body = body.child(self.banner(self.tr("隐匿面具已关：程序启动时不戴面具。", "Mask is off: programs start without it."), t.dim));
         }
-        let masked: Vec<pg_core::AppRule> = self.data.settings.apps.iter().filter(|r| r.masked() && self.hit(&[&r.name, &r.exe])).cloned().collect();
+        body = body.child(self.table().child(self.menu_row(
+            "m-fakepc",
+            "mask",
+            c(MASK),
+            self.tr("假电脑", "The made-up computer"),
+            self.fake_name(&self.data.settings.fake),
+            None,
+            Page::Sub(crate::nav::Sub::FakePc),
+            cx,
+        )));
+        // programs in a container wear it from the start: they see the made-up computer
+        let faked = |r: &pg_core::AppRule| self.wears(r, &r.exe).is_some();
+        let masked: Vec<pg_core::AppRule> = self.data.settings.apps.iter().filter(|r| (r.masked() || faked(r)) && self.hit(&[&r.name, &r.exe])).cloned().collect();
         let add = self.icon_btn("add-masked", "plus", self.tr("添加程序", "Add a program"), true).on_click(cx.listener(|s, _: &ClickEvent, _, cx| {
             s.pick_program(
                 |s, exe| {
@@ -97,7 +109,7 @@ impl Home {
             let mut table = self.table();
             for (i, r) in masked.iter().enumerate() {
                 let name = if r.name.is_empty() { pg_win::describe(&r.exe) } else { r.name.clone() };
-                let what: Vec<String> = [(r.mask_folders, self.tr("替身文件夹", "stand-in folders")), (r.mask_inject, self.tr("在程序内部替换", "replaced inside")), (r.mask_windows, self.tr("看不到其他窗口", "no other windows"))].into_iter().filter(|(on, _)| *on).map(|(_, s)| s).collect();
+                let what: Vec<String> = [(faked(r), self.tr("假电脑", "made-up computer")), (r.mask_folders, self.tr("替身文件夹", "stand-in folders")), (r.mask_inject, self.tr("在程序内部替换", "replaced inside")), (r.mask_windows, self.tr("看不到其他窗口", "no other windows"))].into_iter().filter(|(on, _)| *on).map(|(_, s)| s).collect();
                 let key = r.exe.clone();
                 table = table.child(
                     div()
@@ -126,8 +138,8 @@ impl Home {
             body = body.child(table);
         }
         body.child(self.dimtext(self.tr(
-            "面具只在从 PrismGuard 启动时有效。要真正挡住文件夹，请用“关进容器”。",
-            "The mask works only when started from PrismGuard. To really keep folders closed, use the container.",
+            "面具和拦截网配合着用：关进容器的程序默认就戴着面具，看到的是假电脑。面具只在从 PrismGuard 启动时有效；要真正挡住文件夹，请用“关进容器”。",
+            "Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.",
         )))
     }
 
@@ -140,6 +152,6 @@ impl Home {
         if !self.data.settings.mask {
             body = body.child(div().flex().items_center().gap(px(12.)).child(self.banner(self.tr("隐匿面具已整体关闭：这些设置在打开后才起作用。", "Mask is off: these settings apply only once it is on."), self.t.dim).flex_1()).child(self.mask_switch("mask-here", cx)));
         }
-        body.child(self.card().child(self.mask_card(&rule, &a.exe, &a.name, cx)))
+        body.child(self.card().child(self.mask_card(&rule, &a.exe, &a.name, cx))).child(self.fake_card(&rule, &a.exe, &a.name, self.own_focus, cx))
     }
 }

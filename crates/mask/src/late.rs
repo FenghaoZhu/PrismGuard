@@ -11,7 +11,7 @@ static LOAD: AtomicPtr<c_void> = AtomicPtr::new(std::ptr::null_mut());
 static ON: Once = Once::new();
 static DONE: AtomicBool = AtomicBool::new(false);
 
-/// Watches library loads (once), until every replacement waiting for the shell library is in
+/// Watches library loads (once), until every replacement waiting for a library is in
 pub unsafe fn watch() {
     ON.call_once(|| {
         let at = crate::find(c"ntdll.dll", c"LdrLoadDll");
@@ -35,7 +35,9 @@ unsafe extern "system" fn my_load(path: *const u16, flags: *const u32, name: *co
         if !DONE.load(Ordering::Relaxed) {
             let tray = crate::tray::hook_shell();
             let folders = crate::folders::hook_shell();
-            if tray && folders {
+            // and user32.dll, for a program that loads it late (ids.rs)
+            let user = crate::ids::hook_user();
+            if tray && folders && user {
                 DONE.store(true, Ordering::SeqCst);
             }
         }

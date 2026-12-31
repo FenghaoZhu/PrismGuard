@@ -49,6 +49,10 @@ pub(crate) struct Home {
     pub(crate) search: Entity<crate::ui::input::TextField>,
     pub(crate) pick_search: Entity<crate::ui::input::TextField>,
     pub(crate) q: String,
+    /// The boxes of the computer filled in by hand (pg_core::fakepc::FIELDS, in its order), and the key of the one that
+    /// has the keyboard
+    pub(crate) own_fields: Vec<Entity<crate::ui::input::TextField>>,
+    pub(crate) own_focus: &'static str,
     /// The pages above the open one, from its tab down (the way back), and how far down each was scrolled
     pub(crate) trail: Vec<Page>,
     pub(crate) saved: Vec<Point<Pixels>>,
@@ -128,6 +132,7 @@ impl Render for Home {
         pg_core::i18n::set(self.data.settings.lang);
         let t = self.t;
         self.q = self.search.read(cx).query();
+        self.own_focus = pg_core::fakepc::FIELDS.iter().zip(&self.own_fields).find(|(_, f)| f.read(cx).focus.is_focused(window)).map_or("", |(k, _)| k.0);
         self.vw = window.viewport_size().width / px(1.);
         self.calm = cx.reduce_motion();
         if self.focus_pick {
@@ -226,10 +231,11 @@ impl Home {
         let mut data = if demo { Data::demo(sample()) } else { Data::load() };
         if demo {
             data.settings.app_mut(r"C:\Program Files\示例网盘\示例网盘.exe", "示例网盘").always = true;
-            data.settings.apps.push(pg_core::AppRule { exe: r"c:\program files\示例备份\示例备份.exe".into(), name: "示例备份".into(), contained: true, ..Default::default() });
+            data.settings.apps.push(pg_core::AppRule { exe: r"c:\program files\示例备份\示例备份.exe".into(), name: "示例备份".into(), contained: true, fake: "dell".into(), ..Default::default() });
             data.settings.apps.push(pg_core::AppRule { exe: r"c:\program files\示例工具\示例工具.exe".into(), name: "示例工具".into(), mask_folders: true, mask_windows: true, ..Default::default() });
             // in its container without its (made-up) chat history allowed, to show what the window says then
-            data.settings.apps.push(pg_core::AppRule { exe: r"c:\program files\示例聊天\示例聊天.exe".into(), name: "示例聊天".into(), contained: true, net: true, ..Default::default() });
+            data.settings.apps.push(pg_core::AppRule { exe: r"c:\program files\示例聊天\示例聊天.exe".into(), name: "示例聊天".into(), contained: true, net: true, fake: pg_core::fakepc::OWN.into(), ..Default::default() });
+            data.settings.own_pc = [("name".to_string(), "STUDY-PC".to_string())].into();
             data.rebuild();
         }
         let t = crate::ui::look::theme(&data.settings.look);
@@ -239,8 +245,19 @@ impl Home {
         let pick_search = cx.new(|cx| crate::ui::input::TextField::new(pg_core::tr("搜索程序名或路径", "Search by name or path"), colors, cx));
         cx.observe(&search, |_, _, cx| cx.notify()).detach();
         cx.observe(&pick_search, |_, _, cx| cx.notify()).detach();
+        let own_fields = pg_core::fakepc::FIELDS.iter().map(|(key, ..)| {
+            let v = data.settings.own_pc.get(*key).cloned().unwrap_or_default();
+            cx.new(|cx| {
+                let mut f = crate::ui::input::TextField::new(pg_core::tr("自动生成", "made up for you"), colors, cx);
+                f.set_text(v, cx);
+                f
+            })
+        }).collect::<Vec<_>>();
+        for f in &own_fields {
+            cx.observe(f, |_, _, cx| cx.notify()).detach();
+        }
         let (docs, home) = if demo { (std::path::PathBuf::from(r"C:\Users\example\Documents"), r"C:\Users\example".to_string()) } else { (pg_win::documents(), std::env::var("USERPROFILE").unwrap_or_default()) };
-        let mut h = Home { t, glass, can_glass: glass, picker: None, closing: false, picker_n: 0, focus_pick: false, page_n: 0, glow_from: t.accent, search, pick_search, q: String::new(), trail: vec![], saved: vec![], motion: 0, scroll: ScrollHandle::new(), focus: cx.focus_handle(), docs, home, busy: HashSet::new(), svc_busy: None, page: Page::Overview, data, confirm_wipe: false, running: HashMap::new(), confirm_end: None, devices: vec![], autostart: vec![], scanned: 0, note: None, icons: Default::default(), flare_cat: None, flare_week: false, tweens: Default::default(), rolls: Default::default(), geometry: Default::default(), springs: Default::default(), kind_cache: Default::default(), kind_lines_cache: Default::default(), app_cache: Default::default(), animating: Default::default(), memo: Default::default(), spans: HashMap::new(), drag: None, hover_bin: None, stops_cache: Default::default(), rec_events: Default::default(), rec_lines: Default::default(), rec_pick: None, shown: HashMap::new(), lang_open: false, vw: 1100., calm: false, demo_off: false };
+        let mut h = Home { t, glass, can_glass: glass, picker: None, closing: false, picker_n: 0, focus_pick: false, page_n: 0, glow_from: t.accent, search, pick_search, own_fields, own_focus: "", q: String::new(), trail: vec![], saved: vec![], motion: 0, scroll: ScrollHandle::new(), focus: cx.focus_handle(), docs, home, busy: HashSet::new(), svc_busy: None, page: Page::Overview, data, confirm_wipe: false, running: HashMap::new(), confirm_end: None, devices: vec![], autostart: vec![], scanned: 0, note: None, icons: Default::default(), flare_cat: None, flare_week: false, tweens: Default::default(), rolls: Default::default(), geometry: Default::default(), springs: Default::default(), kind_cache: Default::default(), kind_lines_cache: Default::default(), app_cache: Default::default(), animating: Default::default(), memo: Default::default(), spans: HashMap::new(), drag: None, hover_bin: None, stops_cache: Default::default(), rec_events: Default::default(), rec_lines: Default::default(), rec_pick: None, shown: HashMap::new(), lang_open: false, vw: 1100., calm: false, demo_off: false };
         // The first time: the usual folders are closed to every protected program (it can be changed on the Net page)
         if demo {
             h.autostart = sample_autostart();
@@ -333,6 +350,12 @@ impl Home {
             f.set_placeholder(b);
             cx.notify();
         });
+        for f in self.own_fields.clone() {
+            f.update(cx, |f, cx| {
+                f.set_placeholder(pg_core::tr("自动生成", "made up for you"));
+                cx.notify();
+            });
+        }
     }
 
     /// The colour of the light behind each page

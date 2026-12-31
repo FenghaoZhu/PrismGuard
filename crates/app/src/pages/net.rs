@@ -199,8 +199,8 @@ impl Home {
                 "However it is started, it can't reach the network. Needs the Flare service.",
             )))
             .child(card("folder", c(NET), tr("关进容器", "In a container"), tr(
-                "从 PrismGuard 启动时，它只能用你允许的文件夹，也可以不让它联网、读剪贴板。",
-                "Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.",
+                "从 PrismGuard 启动时，它只能用你允许的文件夹，也可以不让它联网、读剪贴板。它默认还戴着隐匿面具，看到的是一台假电脑。",
+                "Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.",
             )))
             .child(card("shield", c(NET), tr("始终受保护", "Always protected"), tr(
                 "不管从哪里启动，都会先经过 PrismGuard。关掉 PrismGuard 也有效。",

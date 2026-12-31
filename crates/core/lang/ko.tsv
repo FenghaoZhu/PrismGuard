@@ -31,6 +31,7 @@ Settings	설정
 Language, recording, notifications and data	언어, 기록, 알림, 데이터
 Search this page: programs, records, start-up…	이 페이지 검색: 프로그램, 기록, 시작 프로그램…
 Search by name or path	이름 또는 경로로 검색
+made up for you	자동으로 만들어짐
 Overview	개요
 Flare	조명탄
 Net	차단망
@@ -45,6 +46,7 @@ Protected folders	보호 폴더
 Server names and servers	웹 주소 및 서버
 What was stopped	차단된 항목
 Folders it may use	사용 가능한 폴더
+The made-up computer	가짜 컴퓨터
 All records	모든 기록
 Programs not watched	감시하지 않는 프로그램
 File records	파일 기록
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	{0}부터 사용 중
 started {0}	{0}에 사용 시작
 {0}× · {1} programs	{0}회 · 프로그램 {1}개
+A different computer for every program	프로그램마다 다른 컴퓨터
+The one I filled in	내가 입력한 컴퓨터
+The real computer	진짜 컴퓨터
+As for all programs	다른 프로그램과 같게
+One picked for it	자동으로 하나 고르기
+Recommended: programs can't tell they run on the same computer	추천: 여러 프로그램이 서로 맞춰 봐도 같은 컴퓨터인지 알 수 없습니다
+Nothing filled in yet: made up for you	아직 입력한 것이 없어 자동으로 만든 것을 사용합니다
+Hides nothing: it can recognise this computer	숨기지 않음: 이 컴퓨터를 알아볼 수 있습니다
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	비워 둔 항목은 자동으로 만들어집니다. “저장”을 누르면 프로그램을 다음에 시작할 때 적용됩니다.
+Save	저장
+Saved; it applies the next time a program starts.	저장했습니다. 프로그램을 다음에 시작할 때 적용됩니다.
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	컨테이너에 넣은 프로그램과 “프로그램 내부에서 대체”를 켠 프로그램에는 진짜가 아니라 여기서 고른 컴퓨터가 보입니다. 프로그램별로 다르게 하려면 그 프로그램의 페이지에서 고르세요.
+Mask is off: they see the real computer now.	가면이 꺼져 있습니다. 지금은 진짜 컴퓨터가 보입니다.
+Make new ones: names, network addresses and the rest are made up again	새로 만들기: 컴퓨터 이름, 네트워크 주소 등을 모두 다시 만듭니다
+Make new ones	새로 만들기
+Done; it applies the next time a program starts. Some may ask you to sign in again.	새로 만들었습니다. 프로그램을 다음에 시작할 때 적용되며, 다시 로그인하라고 하는 프로그램도 있습니다.
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	다른 컴퓨터가 보이면 새 기기로 여기고 다시 로그인하라고 하는 프로그램이 있습니다. 프로세서, 메모리, 그래픽 카드(그릴 때), 로컬 IP 주소, Windows 사용자 이름은 진짜 그대로입니다.
+The computer it sees	이 프로그램에 보이는 컴퓨터
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	32비트 또는 .NET 프로그램에는 가짜 컴퓨터를 보여 줄 수 없습니다. 진짜 컴퓨터가 보입니다.
+Applies in a container, or with "Replace inside the program" above on.	컨테이너에 넣거나 위의 “프로그램 내부에서 대체”를 켜야 적용됩니다.
+What it sees	보이는 내용
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	저장하지 않았습니다. 사용할 수 없는 항목: {list}. 컴퓨터 이름에는 영문자, 숫자, -만 15자까지 쓸 수 있고, 네트워크 주소는 50-EB-F6-12-34-56처럼 12자리입니다.
 Flare is off; nothing is recorded.	조명탄이 꺼졌습니다. 아무것도 기록하지 않습니다.
 Flare is off; the service paused recording.	조명탄이 꺼졌고 서비스가 기록을 일시 중지했습니다.
 Flare is off, but the service still records (not confirmed).	조명탄이 꺼졌지만 서비스는 계속 기록합니다(확인 안 됨).
@@ -239,10 +263,11 @@ Shows programs stand-in folders and made-up computer IDs	프로그램에 가짜 
 On	켜짐
 Mask is off: programs start without it.	가면이 꺼져 있어 프로그램이 가면 없이 시작됩니다.
 None yet. Click "Add a program".	아직 없습니다. “프로그램 추가”를 클릭하세요.
+made-up computer	가짜 컴퓨터
 stand-in folders	대체 폴더
 replaced inside	내부 대체
 no other windows	다른 창 숨김
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	가면은 PrismGuard에서 시작할 때만 적용됩니다. 폴더를 확실히 막으려면 “컨테이너”를 사용하세요.
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	가면과 차단망은 함께 작동합니다. 컨테이너에 넣은 프로그램은 처음부터 가면을 쓰고 가짜 컴퓨터를 봅니다. 가면은 PrismGuard에서 시작할 때만 적용됩니다. 폴더를 확실히 막으려면 “컨테이너”를 사용하세요.
 Mask is off: these settings apply only once it is on.	가면이 꺼져 있습니다. 이 설정은 가면을 켜야 적용됩니다.
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	이 프로그램 옆에 {ac}이(가) 있습니다. 안티치트 소프트웨어는 프로그램 내부 대체를 부정행위로 간주해 계정을 정지할 수 있습니다.
 Programs wearing the mask ({0})	가면을 쓴 프로그램({0}개)
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	변경되지 않�
 Cut off the network everywhere	네트워크 완전 차단
 However it is started, it can't reach the network. Needs the Flare service.	어떻게 시작하든 네트워크에 연결할 수 없습니다. 조명탄 서비스가 필요합니다.
 In a container	컨테이너에 넣기
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	PrismGuard에서 시작하면 허용한 폴더만 사용할 수 있고, 인터넷과 클립보드 사용도 막을 수 있습니다.
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	PrismGuard에서 시작하면 허용한 폴더만 사용할 수 있고, 네트워크나 클립보드를 쓰지 못하게 할 수도 있습니다. 처음부터 가면을 쓰고 있어 가짜 컴퓨터가 보입니다.
 Always protected	항상 보호
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	어떻게 시작하든 먼저 PrismGuard를 거칩니다. PrismGuard를 닫아도 적용됩니다.
 What it can't cover	보호할 수 없는 경우
@@ -405,6 +430,8 @@ In its container:	컨테이너 안에서:
 May use the network	네트워크 사용 허용
 May read the clipboard (needed to paste into it; copying out always works)	클립보드 읽기 허용(프로그램 안에 붙여넣을 때 필요, 밖으로 복사는 항상 가능)
 May use the microphone (for calls; while off, you're asked first)	마이크 사용 허용(통화에 필요. 꺼져 있으면 먼저 물어봄)
+Wear the mask: it sees a made-up computer, and no list of your software	가면 씌우기: 가짜 컴퓨터가 보이고, 설치된 소프트웨어 목록은 보이지 않습니다
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	가면을 씌울 수 없음(32비트 또는 .NET 프로그램): 진짜 컴퓨터가 보입니다
 Show its tray icon (turn off if it won't start)	알림 영역 아이콘 표시(실행되지 않으면 끄기)
 None: only its own folders	없음: 자체 폴더만
 None (applies only in a container)	없음(컨테이너에 넣었을 때만 적용)
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows에서 �
 {no} may go online this time; cut off again once all its copies end.	이번에는 {no}에서 인터넷에 연결할 수 있습니다. 모두 종료되면 다시 차단됩니다.
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	이 프로그램 옆에 {ac}이(가) 있습니다. 안티치트 소프트웨어가 컨테이너 실행을 부정행위로 간주해 계정을 정지할 수 있습니다.
 {list} (applies only in a container)	{list}(컨테이너에 넣었을 때만 적용)
+Made-up computer: {0}	가짜 컴퓨터: {0}
 {n} times (7 days)	{n}회(7일 합계)
 Active only at a few hours, most around {peak}:00.	몇몇 시간대에만 활동했으며 {peak}시 무렵에 가장 많았습니다.
 Most active around {peak}:00; idle in {quiet} hours.	{peak}시 무렵에 가장 활발했으며 {quiet}개 시간대에는 활동이 없었습니다.
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	가면 라이�
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <프로그램.exe> [인수]
 {exe} couldn't be started: {e}	{exe}을(를) 시작할 수 없습니다: {e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	{app}을(를) 시작하지 않았습니다. 가면을 씌울 수 없습니다({why}). 시작하려면 PrismGuard에서 이 프로그램의 가면을 끄세요.
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	{app}을(를) 시작하지 않았습니다. 가짜 컴퓨터를 보여 주지 못했습니다({why}). 시작하려면 PrismGuard에서 진짜 컴퓨터를 보도록 하세요.
 {app} was not started: it couldn't be started protected ({why}).	{app}을(를) 시작하지 않았습니다. 보호 상태로 시작할 수 없습니다({why}).
 error {code}	오류 {code}
 debug flag: {r}	디버그 플래그: {r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard가 Windows에 추가한 다음 항목도 제거됩니다(확인 필요):\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC가 확인되지 않았거나 제거하지 못했습니다.\n\n취소하고 나중에 다시 시도할 수 있습니다. 그래도 제거하면 항상 보호 프로그램은 계속 Program Files\\PrismGuard의 실행기를 통해 시작되고 조명탄 서비스도 남습니다. 나중에 제거하려면 포터블 PrismGuard를 열고 “설정”에서 “모두 제거”를 클릭하세요.
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	설정과 기록은 다시 설치할 때를 위해 다음 폴더에 남아 있습니다. 필요 없으면 삭제하세요:\n{records}
+Lenovo laptop	Lenovo 노트북
+Dell desktop	Dell 데스크톱
+HP laptop	HP 노트북
+Huawei laptop	Huawei 노트북
+Self-built PC, ASUS board	ASUS 메인보드 조립 PC
+Computer name	컴퓨터 이름
+Make	제조사
+Model	모델
+Main board	메인보드
+BIOS version	BIOS 버전
+Network card address	네트워크 주소
+Graphics card	그래픽 카드
+Disk	디스크
+Registered to	Windows 등록 사용자
 the proxy on this computer	이 컴퓨터의 프록시
  {n} times	 ({n}회)
 files	파일

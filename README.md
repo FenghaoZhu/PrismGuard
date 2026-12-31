@@ -7,8 +7,8 @@
 See what the programs on your computer quietly do, and stop them. Windows 11 only.
 
 - **Flare**: which program read your clipboard, which sites it went to, which files it touched, whether it used your camera or microphone or set itself to start with Windows, each in one plain sentence.
-- **Net**: shut a program you don't trust in, so it can use only the folders you allow, and keep it offline if you like.
-- **Mask**: show a program stand-in folders and made-up computer IDs.
+- **Net**: shut a program you don't trust in, so it can use only the folders you allow, and keep it offline if you like. It wears the mask from the start.
+- **Mask**: show a program stand-in folders and a made-up computer: pick one, or fill in your own.
 
 Records stay on your own computer, encrypted, and are never uploaded. The window speaks 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español and Русский.
 

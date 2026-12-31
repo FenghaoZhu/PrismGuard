@@ -8,9 +8,10 @@
 //! - asking for the computer's name: a made-up one;
 //! - starting a program: the child gets the mask too (64-bit children only).
 //!
-//! It is also loaded into every contained program, mask or not, for two things only: its icon in the notification
-//! area, which Windows refuses a program in a container; PrismGuardRun puts it there instead (tray.rs); and, for a
-//! program allowed a folder of its own in AppData\Local, where that folder is (folders.rs).
+//! It is also loaded into every contained program, mask or not, for its icon in the notification area, which Windows
+//! refuses a program in a container; PrismGuardRun puts it there instead (tray.rs); for a program allowed a folder of
+//! its own in AppData\Local, where that folder is (folders.rs); and, for the made-up computer it sees
+//! there (ids.rs).
 //!
 //! What to hand out comes from PrismGuardRun in the PRISMGUARD_MASK environment variable, which is then removed from
 //! the program's own environment (children get it explicitly). Without it the library does nothing. This only fools
@@ -25,6 +26,7 @@ use windows_sys::Win32::System::LibraryLoader::*;
 use windows_sys::Win32::System::Threading::*;
 
 mod folders;
+mod ids;
 mod late;
 mod tray;
 
@@ -78,6 +80,16 @@ pub struct Config {
     /// Without the mask: the icon and the folder go on to the program a launcher starts (one step, not to the
     /// helpers that program starts in turn); pg_core::real_program
     pub follow: bool,
+    /// Show the program a made-up computer (ids.rs): what its answers are made from; empty: don't
+    pub ids: Vec<u8>,
+    /// The made-up computer's parts
+    pub pc: Vec<(String, String)>,
+    /// The network cards' real addresses and the made-up ones
+    pub macs: Vec<([u8; 6], [u8; 6])>,
+    /// Network cards that aren't shown (their LUIDs); None: all are
+    pub hide: Option<Vec<u64>>,
+    /// May it see which cameras there are
+    pub cameras: bool,
 }
 
 fn low(c: u16) -> u16 {
@@ -96,6 +108,10 @@ fn low(c: u16) -> u16 {
 
 fn nt(path: &str) -> Vec<u16> {
     format!("\\??\\{}", path.replace('/', "\\").trim_end_matches('\\')).encode_utf16().collect()
+}
+
+fn hex(s: &str) -> Option<Vec<u8>> {
+    (s.len().is_multiple_of(2) && s.is_ascii()).then(|| (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).ok()).collect())?
 }
 
 /// Items split by U+001F, each "key=value"; a move is "from U+001E to"
@@ -119,6 +135,14 @@ pub fn parse(raw: &str) -> Option<Config> {
             "tray" if !v.is_empty() => c.tray = v.encode_utf16().chain([0]).collect(),
             "local" if v.len() > 3 => c.local = v.trim_end_matches('\\').encode_utf16().collect(),
             "follow" => c.follow = v == "1",
+            "ids" => c.ids = hex(v)?,
+            "macs" => {
+                let mac = |m: &str| hex(m)?.try_into().ok();
+                c.macs = v.split(',').filter_map(|m| m.split_once('>').and_then(|(a, b)| Some((mac(a)?, mac(b)?)))).collect();
+            }
+            "hide" => c.hide = Some(v.split(',').filter_map(|l| u64::from_str_radix(l, 16).ok()).collect()),
+            "cameras" => c.cameras = v == "1",
+            k if k.starts_with("pc.") => c.pc.push((k[3..].into(), v.into())),
             _ => {}
         }
     }
@@ -142,12 +166,28 @@ struct State {
 
 static S: OnceLock<State> = OnceLock::new();
 
-/// Without the mask, following a launcher to its real program: Windows' function, the library's path, and the
-/// variable for that program (without "follow", so that it goes no further)
+/// Without the mask, going on to the programs this one starts: a launcher's real program (one step), or with a
+/// made-up computer every one of them. Windows' function, the library's path, and the variable for those programs.
 struct Follow {
     spawn: Spawn,
     dll_ansi: Vec<u8>,
     raw: String,
+    ids: bool,
+}
+
+/// Whether a program started with this command line is left without the library: Chromium's own helpers may refuse
+/// libraries not made by Microsoft. With a made-up computer only those of Chromium's kinds: a program's own helpers
+/// can be started the same way (WeChat's, "--type=wxpublic") and ask about this computer themselves; Chromium's ask
+/// the program that started them.
+fn helper(line: &str, ids: bool) -> bool {
+    const CHROMIUM: [&str; 10] = ["renderer", "gpu-process", "utility", "crashpad-handler", "ppapi", "ppapi-broker", "zygote", "sandbox-ipc", "nacl-loader", "broker"];
+    line.split_once("--type=").is_some_and(|(_, k)| !ids || CHROMIUM.contains(&k.split([' ', '"']).next().unwrap_or_default()))
+}
+
+/// The variable for the programs this one starts, when it doesn't wear the mask: "follow" is used up; the icon and
+/// the AppData\Local folder go only to a launcher's real program
+fn passed_on(raw: &str, follow: bool) -> String {
+    raw.split('\u{1f}').filter(|i| !i.starts_with("follow=") && (follow || !i.starts_with("tray=") && !i.starts_with("local="))).collect::<Vec<_>>().join("\u{1f}")
 }
 
 static FOLLOW: OnceLock<Follow> = OnceLock::new();
@@ -403,19 +443,18 @@ unsafe extern "system" fn my_spawn(t: HANDLE, app: *const u16, cmd: *mut u16, a:
     }
 }
 
-/// The same for a launcher's real program, without the mask. A helper of Chromium's kind (its command line names its
-/// --type=: a renderer, the GPU process…) is left alone: such helpers may refuse libraries not made by Microsoft.
+/// The same without the mask, for the programs Follow is about
 unsafe extern "system" fn my_follow(t: HANDLE, app: *const u16, cmd: *mut u16, a: *const c_void, b: *const c_void, inh: i32, flags: u32, env: *const c_void, dir: *const u16, si: *const STARTUPINFOW, pi: *mut PROCESS_INFORMATION, nt: *mut HANDLE) -> i32 {
     unsafe {
         let f = FOLLOW.get().expect("the hook runs only after FOLLOW is set");
-        let helper = !cmd.is_null() && {
+        let alone = !cmd.is_null() && {
             let mut n = 0;
             while *cmd.add(n) != 0 {
                 n += 1;
             }
-            String::from_utf16_lossy(std::slice::from_raw_parts(cmd, n)).contains("--type=")
+            helper(&String::from_utf16_lossy(std::slice::from_raw_parts(cmd, n)), f.ids)
         };
-        if helper {
+        if alone {
             return (f.spawn)(t, app, cmd, a, b, inh, flags, env, dir, si, pi, nt);
         }
         let block = env_with_mask(env, flags & CREATE_UNICODE_ENVIRONMENT != 0, &f.raw);
@@ -465,18 +504,29 @@ unsafe fn start() -> bool {
         // SAFETY: as above
         unsafe { folders::start(c.local.clone()) };
     }
+    let hide = !c.ids.is_empty();
+    if hide {
+        let own = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| format!(r"\??\{}", d.to_string_lossy().trim_end_matches('\\').to_lowercase()))).unwrap_or_default();
+        let i = ids::Ids { seed: c.ids.clone(), pc: c.pc.clone(), name: c.name.encode_utf16().collect(), serial: c.serial, macs: c.macs.clone(), hide: c.hide.clone(), cameras: c.cameras, masked: c.inject, own };
+        // SAFETY: as above
+        if !unsafe { ids::start(i) } {
+            return false;
+        }
+    }
     if !c.inject {
-        if c.follow && (!c.tray.is_empty() || !c.local.is_empty()) {
+        if hide || c.follow && (!c.tray.is_empty() || !c.local.is_empty()) {
             let at = find(c"kernelbase.dll", c"CreateProcessInternalW");
-            // SAFETY: Windows' function and ours with the same signature; without it the program still starts, only
-            // without the icon in the program its launcher starts
+            // SAFETY: Windows' function and ours with the same signature; without it (and with nothing to hide) the
+            // program still starts, only without the icon in the program its launcher starts
             unsafe {
                 if !at.is_null()
                     && let Ok(orig) = MinHook::create_hook(at, my_follow as *mut c_void)
                 {
-                    let raw = c.raw.split('\u{1f}').filter(|i| !i.starts_with("follow=")).collect::<Vec<_>>().join("\u{1f}");
-                    let _ = FOLLOW.set(Follow { spawn: std::mem::transmute::<*mut c_void, Spawn>(orig), dll_ansi, raw });
+                    let _ = FOLLOW.set(Follow { spawn: std::mem::transmute::<*mut c_void, Spawn>(orig), dll_ansi, raw: passed_on(&c.raw, c.follow), ids: hide });
                     let _ = MinHook::enable_all_hooks();
+                } else if hide {
+                    // the programs it starts would show what this one hides
+                    return false;
                 }
             }
         }
@@ -543,6 +593,14 @@ mod tests {
         assert_eq!(String::from_utf16_lossy(&l.local), r"C:\Users\Demo\AppData\Local");
         let t = parse("v=1\u{1f}inject=0\u{1f}tray=\\\\.\\pipe\\Example").unwrap();
         assert!(!t.inject && t.tray.len() == r"\\.\pipe\Example".len() + 1);
+        let h = parse("v=1\u{1f}ids=00ff10\u{1f}macs=020000112233>020000445566,02000011223>020000445566,zz\u{1f}hide=6000001000000,x\u{1f}pc.maker=A=B\u{1f}name=DESKTOP-EXAMPLE").unwrap();
+        assert_eq!((h.ids, h.macs), (vec![0, 255, 16], vec![([2, 0, 0, 0x11, 0x22, 0x33], [2, 0, 0, 0x44, 0x55, 0x66])]), "what isn't an address is left out");
+        assert_eq!((h.hide, h.cameras, h.pc), (Some(vec![0x6000001000000]), false, vec![("maker".to_string(), "A=B".to_string())]));
+        assert!(parse("v=1\u{1f}ids=0g").is_none() && t.ids.is_empty());
+        assert_eq!(passed_on("v=1\u{1f}tray=p\u{1f}local=C:\\L\u{1f}ids=00\u{1f}follow=1", true), "v=1\u{1f}tray=p\u{1f}local=C:\\L\u{1f}ids=00");
+        assert_eq!(passed_on("v=1\u{1f}tray=p\u{1f}local=C:\\L\u{1f}ids=00", false), "v=1\u{1f}ids=00");
+        assert!(helper("demo.exe --type=renderer --x", true) && helper("demo.exe --type=anything", false));
+        assert!(!helper(r#""demo.exe" --type=own"#, true) && !helper("demo.exe --x", false));
         assert!(!t.follow && parse("v=1\u{1f}tray=\\\\.\\pipe\\Example\u{1f}follow=1").unwrap().follow);
         let w = |s: &str| s.encode_utf16().collect::<Vec<u16>>();
         let s = |v: Option<Vec<u16>>| v.map(|v| String::from_utf16_lossy(&v));

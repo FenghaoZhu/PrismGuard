@@ -22,6 +22,10 @@ pub struct AppRule {
     /// In the container: no icon in the notification area through PrismGuard (PrismGuardRun puts it there for the
     /// program, which Windows refuses to do itself; off only if a program won't start with that)
     pub tray_off: bool,
+    /// Mask: which made-up computer it sees, in the container or with "replace inside": empty for the one all programs
+    /// get (Settings::fake), else a choice of fakepc (AUTO, one of MODELS, OWN, or REAL for the real one). Windows
+    /// itself hides nothing of the computer in a container.
+    pub fake: String,
     /// Folders it may read and write in the container, besides its own
     pub grants: Vec<String>,
     /// Mask, when started from PrismGuard: its user folders (文档, 桌面, 下载, settings) are stand-ins
@@ -56,6 +60,12 @@ pub struct Settings {
     pub flare: bool,
     pub net: bool,
     pub mask: bool,
+    /// The made-up computer programs see, unless a program has one of its own (AppRule::fake): a choice of fakepc
+    pub fake: String,
+    /// How often "another one" was asked for: every made-up computer changes with it
+    pub fake_turn: u32,
+    /// The made-up computer filled in by hand (fakepc::FIELDS: key, value)
+    pub own_pc: std::collections::BTreeMap<String, String>,
     /// Programs Flare doesn't watch, besides the trusted ones it knows (TRUSTED): their paths, lower case
     pub trusted: Vec<String>,
     /// Trusted programs it knows (TRUSTED, by id) that you want watched after all
@@ -136,7 +146,7 @@ impl Look {
 /// three tools on (each program is still off until you turn it on)
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { lang: Lang::Zh, places: vec![], apps: vec![], autostart: false, notify: false, flare: true, net: true, mask: true, trusted: vec![], trust_off: vec![], look: Look::default(), updates: true, follow: vec![], follow_off: vec![] }
+        Settings { lang: Lang::Zh, places: vec![], apps: vec![], autostart: false, notify: false, flare: true, net: true, mask: true, fake: crate::fakepc::AUTO.into(), fake_turn: 0, own_pc: Default::default(), trusted: vec![], trust_off: vec![], look: Look::default(), updates: true, follow: vec![], follow_off: vec![] }
     }
 }
 
@@ -171,6 +181,18 @@ impl Settings {
     /// What the service follows: file names (no '\\') of the programs followed from the start, and paths
     pub fn followed(&self) -> Vec<String> {
         FOLLOWED.iter().filter(|f| !self.follow_off.iter().any(|o| o == *f)).map(|f| f.to_string()).chain(self.follow.iter().cloned()).collect()
+    }
+
+    /// The made-up computer this program sees: the choice (fakepc); None: the real one. A program in a container sees a
+    /// made-up one unless you said otherwise; without a container it takes "replace inside the program".
+    pub fn fake_for<'a>(&'a self, r: &'a AppRule) -> Option<&'a str> {
+        let c = self.fake_choice(r);
+        (self.mask && (r.contained || r.mask_inject) && c != crate::fakepc::REAL).then_some(c)
+    }
+
+    /// The choice for a program: its own, or the one for all
+    pub fn fake_choice<'a>(&'a self, r: &'a AppRule) -> &'a str {
+        if r.fake.is_empty() { &self.fake } else { &r.fake }
     }
 
     pub fn app(&self, exe: &str) -> Option<&AppRule> {
@@ -219,11 +241,17 @@ impl Settings {
         for t in &self.follow_off {
             s += &format!("follow-off\t{}\n", clean(t));
         }
+        if self.fake != crate::fakepc::AUTO || self.fake_turn != 0 {
+            s += &format!("fake\t{}\t{}\n", clean(&self.fake), self.fake_turn);
+        }
+        for (k, v) in &self.own_pc {
+            s += &format!("own-pc\t{}\t{}\n", clean(k), clean(v));
+        }
         s += &self.look.to_text();
         for a in &self.apps {
             let b = |v: bool| if v { "1" } else { "0" };
             let mask: String = [(a.mask_folders, 'f'), (a.mask_inject, 'i'), (a.mask_windows, 'w'), (a.always, 'a'), (a.devices, 'd'), (a.tray_off, 'n')].iter().filter(|(on, _)| *on).map(|(_, c)| *c).collect();
-            s += &format!("app\t{}\t{}\t{}\t{}\t{}\t{}\t{mask}\n", clean(&a.exe), clean(&a.name), b(a.contained), b(a.net), b(a.clipboard), a.grants.iter().map(|g| clean(g)).collect::<Vec<_>>().join("|"));
+            s += &format!("app\t{}\t{}\t{}\t{}\t{}\t{}\t{mask}\t{}\n", clean(&a.exe), clean(&a.name), b(a.contained), b(a.net), b(a.clipboard), a.grants.iter().map(|g| clean(g)).collect::<Vec<_>>().join("|"), clean(&a.fake));
         }
         s
     }
@@ -249,8 +277,10 @@ impl Settings {
                 "follow" if f.len() == 2 => s.follow.push(f[1].to_lowercase()),
                 "follow-off" if f.len() == 2 => s.follow_off.push(f[1].to_lowercase()),
                 l if l.starts_with("look ") => s.look = Look::from_text(l),
-                // the mask field came later: settings saved before have 7 fields
-                "app" if f.len() == 7 || f.len() == 8 => s.apps.push(AppRule {
+                "fake" if f.len() == 3 => (s.fake, s.fake_turn) = (f[1].into(), f[2].parse().unwrap_or(0)),
+                "own-pc" if f.len() == 3 => _ = s.own_pc.insert(f[1].into(), f[2].into()),
+                // the mask field came later, and the made-up computer after it: settings saved before have 7 or 8 fields
+                "app" if (7..=9).contains(&f.len()) => s.apps.push(AppRule {
                     exe: f[1].into(),
                     name: f[2].into(),
                     contained: f[3] == "1",
@@ -263,6 +293,7 @@ impl Settings {
                     always: f.get(7).is_some_and(|m| m.contains('a')),
                     devices: f.get(7).is_some_and(|m| m.contains('d')),
                     tray_off: f.get(7).is_some_and(|m| m.contains('n')),
+                    fake: f.get(8).map(|x| x.to_string()).unwrap_or_default(),
                 }),
                 _ => {}
             }
@@ -284,11 +315,21 @@ mod tests {
         a.grants = vec![r"c:\users\example\demo sync".into(), r"d:\shared".into()];
         a.mask_folders = true;
         a.mask_windows = true;
+        a.fake = "dell".into();
         s.app_mut(r"C:\Demo\plain.exe", "示例").mask_inject = true;
         s.notify = false;
+        (s.fake, s.fake_turn) = ("own".into(), 3);
+        s.own_pc = [("name".to_string(), "DEMO-PC".to_string())].into();
         let t = Settings::from_text(&s.to_text());
         assert_eq!(t, s);
         assert!(t.apps[0].masked() && !t.apps[0].mask_inject && t.apps[1].mask_inject);
+        // the made-up computer: its own choice, the one for all, none without a container or a mask inside, the real one
+        assert_eq!((t.fake_for(&t.apps[0]), t.fake_for(&t.apps[1])), (Some("dell"), Some("own")));
+        assert_eq!(t.fake_for(&AppRule::default()), None);
+        assert_eq!(t.fake_for(&AppRule { contained: true, fake: "real".into(), ..Default::default() }), None);
+        let before = Settings::from_text("app\tc:\\demo\\old.exe\t示例\t1\t1\t0\t\tn\n");
+        assert_eq!((before.fake_for(&before.apps[0]), before.apps[0].tray_off), (Some("auto"), true), "a contained program from before gets one, too");
+        assert_eq!(Settings { mask: false, ..before.clone() }.fake_for(&before.apps[0]), None, "not with the mask off");
         // a line saved before the mask existed
         let old = Settings::from_text("app\tc:\\demo\\old.exe\t示例\t1\t1\t0\t\n");
         assert!(old.apps[0].contained && !old.apps[0].masked());

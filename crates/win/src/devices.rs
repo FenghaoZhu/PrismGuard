@@ -75,3 +75,41 @@ pub fn devices() -> Vec<DeviceUse> {
     }
     out
 }
+
+/// A network card (or what Windows shows as one)
+pub struct Card {
+    /// Windows' number for it; its highest 16 bits say what kind it is (6 wired, 71 Wi-Fi, 24 the loopback)
+    pub luid: u64,
+    /// A real one, not a VPN's or a virtual machine's
+    pub hardware: bool,
+    pub up: bool,
+    /// Its address (MAC) and the one it was built with, when that is another one
+    pub macs: Vec<[u8; 6]>,
+}
+
+pub fn cards() -> Vec<Card> {
+    use windows_sys::Win32::NetworkManagement::IpHelper::{FreeMibTable, GetIfTable2, MIB_IF_TABLE2};
+    let mut t: *mut MIB_IF_TABLE2 = std::ptr::null_mut();
+    let mut out = vec![];
+    // SAFETY: Windows makes the table, with the number of entries it says, and frees it
+    unsafe {
+        if GetIfTable2(&mut t) != 0 || t.is_null() {
+            return out;
+        }
+        for r in std::slice::from_raw_parts((*t).Table.as_ptr(), (*t).NumEntries as usize) {
+            let mut macs: Vec<[u8; 6]> = vec![];
+            if r.PhysicalAddressLength == 6 {
+                for a in [&r.PhysicalAddress, &r.PermanentPhysicalAddress] {
+                    let m: [u8; 6] = std::array::from_fn(|i| a[i]);
+                    if m != [0; 6] && m != [0xff; 6] && !macs.contains(&m) {
+                        macs.push(m);
+                    }
+                }
+            }
+            // the first bit: HardwareInterface
+            out.push(Card { luid: r.InterfaceLuid.Value, hardware: r.InterfaceAndOperStatusFlags._bitfield & 1 != 0, up: r.OperStatus == 1, macs });
+        }
+        FreeMibTable(t.cast());
+    }
+    out
+}

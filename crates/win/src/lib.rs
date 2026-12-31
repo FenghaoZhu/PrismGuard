@@ -62,6 +62,14 @@ pub fn ui_lang() -> pg_core::Lang {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn which_programs_can_wear_the_mask() {
+        assert_eq!(maskable(r"C:\Windows\System32\whoami.exe"), Some(true));
+        assert_eq!(maskable(r"C:\Windows\SysWOW64\whoami.exe"), Some(false), "32-bit");
+        assert_eq!(maskable(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\RegAsm.exe"), Some(false), ".NET");
+        assert_eq!(maskable(r"C:\Windows\none.exe"), None);
+    }
     use crate::folders::starting;
     use crate::process::process_sessions;
     use crate::program::newer;

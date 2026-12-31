@@ -31,6 +31,7 @@ Settings	設定
 Language, recording, notifications and data	言語、記録、通知、データ
 Search this page: programs, records, start-up…	このページを検索: プログラム、記録、スタートアップ…
 Search by name or path	名前またはパスで検索
+made up for you	自動で作成
 Overview	概要
 Flare	照明弾
 Net	遮断網
@@ -45,6 +46,7 @@ Protected folders	保護フォルダー
 Server names and servers	サーバー名とサーバー
 What was stopped	ブロックしたもの
 Folders it may use	使用を許可するフォルダー
+The made-up computer	偽の PC
 All records	すべての記録
 Programs not watched	監視対象外のプログラム
 File records	ファイルの記録
@@ -74,6 +76,28 @@ Each dot is one use (one program within a few minutes counts once). Point at a d
 in use since {0}	{0} から使用中
 started {0}	{0} に使用開始
 {0}× · {1} programs	{0} 回 · {1} 個のプログラム
+A different computer for every program	プログラムごとに別の PC
+The one I filled in	自分で入力した PC
+The real computer	本物の PC
+As for all programs	ほかのプログラムと同じ
+One picked for it	自動で 1 台選ぶ
+Recommended: programs can't tell they run on the same computer	おすすめ: ソフトどうしで照合しても、同じ PC だと分かりません
+Nothing filled in yet: made up for you	まだ入力がないので、自動で作成したものを使います
+Hides nothing: it can recognise this computer	隠しません: この PC を見分けられます
+What you leave empty is made up for you. Click Save; it applies the next time a program starts.	空欄は自動で作成されます。「保存」を押すと、次にプログラムを起動したときから有効になります。
+Save	保存
+Saved; it applies the next time a program starts.	保存しました。次にプログラムを起動したときから有効になります。
+Programs in a container, and those with "Replace inside the program" on, see the computer chosen here, not the real one. A single program can have another one, on its own page.	コンテナー内のプログラムと、「プログラム内部で置き換え」をオンにしたプログラムには、本物ではなくここで選んだ PC が見えます。プログラムごとの変更は、そのプログラムのページでできます。
+Mask is off: they see the real computer now.	仮面はオフです: 今は本物の PC が見えています。
+Make new ones: names, network addresses and the rest are made up again	作り直す: PC 名やネットワークアドレスなどをすべて新しくします
+Make new ones	作り直す
+Done; it applies the next time a program starts. Some may ask you to sign in again.	作り直しました。次にプログラムを起動したときから有効になります。再サインインを求めるプログラムもあります。
+A program that sees another computer may take it for a new device and ask you to sign in again. The processor, the memory, the graphics card (when drawing), the local IP address and your Windows user name stay real.	別の PC が見えると、新しいデバイスとみなして再サインインを求めるプログラムがあります。プロセッサ、メモリ、グラフィックス（描画時）、ローカル IP アドレス、Windows のユーザー名は本物のままです。
+The computer it sees	このプログラムに見える PC
+A 32-bit or .NET program can't be shown a made-up computer: it sees the real one.	32 ビットまたは .NET のプログラムには偽の PC を見せられません: 本物が見えます。
+Applies in a container, or with "Replace inside the program" above on.	コンテナー内、または上の「プログラム内部で置き換え」がオンのときに有効です。
+What it sees	見える内容
+Not saved; these can't be used: {list}. A computer name has letters, digits and - only, 15 at most; a network card address has 12 digits, such as 50-EB-F6-12-34-56.	保存していません。使えない項目: {list}。PC 名に使えるのは英字、数字、- だけで 15 文字までです。ネットワークアドレスは 50-EB-F6-12-34-56 のような 12 桁です。
 Flare is off; nothing is recorded.	照明弾はオフです。何も記録しません。
 Flare is off; the service paused recording.	照明弾はオフです。サービスは記録を一時停止しました。
 Flare is off, but the service still records (not confirmed).	照明弾はオフですが、サービスは記録を続けています（未確認）。
@@ -239,10 +263,11 @@ Shows programs stand-in folders and made-up computer IDs	プログラムに偽�
 On	オン
 Mask is off: programs start without it.	仮面はオフです: プログラムは仮面なしで起動します。
 None yet. Click "Add a program".	まだありません。「プログラムを追加」をクリックしてください。
+made-up computer	偽の PC
 stand-in folders	身代わりフォルダー
 replaced inside	内部で置き換え
 no other windows	他のウィンドウを隠す
-The mask works only when started from PrismGuard. To really keep folders closed, use the container.	仮面は PrismGuard から起動したときだけ有効です。フォルダーを確実に守るには「コンテナー」を使ってください。
+Mask and Net work together: a program in a container wears the mask from the start and sees a made-up computer. The mask works only when started from PrismGuard; to really keep folders closed, use the container.	仮面と遮断網は一緒に働きます: コンテナー内のプログラムは最初から仮面をつけ、偽の PC を見ます。仮面は PrismGuard から起動したときだけ有効です。フォルダーを確実に守るには「コンテナー」を使ってください。
 Mask is off: these settings apply only once it is on.	仮面はオフです: これらの設定はオンにしたときに有効になります。
 {ac} sits beside this program: anti-cheat software treats replacing inside a program as cheating and may ban the account.	このプログラムと同じ場所に {ac} があります: チート対策ソフトはプログラム内部の置き換えを不正行為とみなし、アカウントを停止する可能性があります。
 Programs wearing the mask ({0})	仮面をつけたプログラム（{0} 個）
@@ -269,7 +294,7 @@ Nothing changed: not confirmed, or the service didn't take it.	変更されて�
 Cut off the network everywhere	ネットワークを完全に遮断
 However it is started, it can't reach the network. Needs the Flare service.	どこから起動してもネットワークに接続できません。照明弾サービスが必要です。
 In a container	コンテナーに入れる
-Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard.	PrismGuard から起動すると、許可したフォルダーだけを使えます。ネットワークとクリップボードの使用も止められます。
+Started from PrismGuard, it can use only the folders you allow, and can be kept offline and off the clipboard. It wears the mask from the start: the computer it sees is a made-up one.	PrismGuard から起動すると、許可したフォルダーだけを使えます。ネットワークやクリップボードを使わせないこともできます。最初から仮面をつけていて、見えるのは偽の PC です。
 Always protected	常時保護
 However it is started, it goes through PrismGuard first. Works even with PrismGuard closed.	どこから起動しても、まず PrismGuard を通ります。PrismGuard を閉じていても有効です。
 What it can't cover	対応できないこと
@@ -405,6 +430,8 @@ In its container:	コンテナー内で:
 May use the network	ネットワークの使用を許可
 May read the clipboard (needed to paste into it; copying out always works)	クリップボードの読み取りを許可（貼り付けに必要。外へのコピーは常にできます）
 May use the microphone (for calls; while off, you're asked first)	マイクの使用を許可（通話に必要。オフのときは使う前に確認します）
+Wear the mask: it sees a made-up computer, and no list of your software	仮面をつける: 偽の PC が見え、入っているソフトの一覧は見えません
+Can't wear the mask (a 32-bit or .NET program): it sees the real computer	仮面をつけられません（32 ビットまたは .NET のプログラム）: 本物の PC が見えます
 Show its tray icon (turn off if it won't start)	通知領域のアイコンを表示（起動しないときはオフに）
 None: only its own folders	なし: 自身のフォルダーのみ
 None (applies only in a container)	なし（コンテナーに入れたときのみ有効）
@@ -457,6 +484,7 @@ Windows refused it (error {code}; the program file may be gone).	Windows が拒�
 {no} may go online this time; cut off again once all its copies end.	今回だけ {no} の接続を許可しました。すべて終了すると、再びネットワークが遮断されます。
 {ac} sits beside this program: anti-cheat software may treat running in a container as cheating and ban the account.	このプログラムと同じ場所に {ac} があります: チート対策ソフトがコンテナー内での実行を不正行為とみなし、アカウントを停止する可能性があります。
 {list} (applies only in a container)	{list}（コンテナーに入れたときのみ有効）
+Made-up computer: {0}	偽の PC: {0}
 {n} times (7 days)	{n} 回（7 日間）
 Active only at a few hours, most around {peak}:00.	活動は一部の時間帯のみで、{peak}:00 ごろが最多です。
 Most active around {peak}:00; idle in {quiet} hours.	{peak}:00 ごろが最も活発で、活動のない時間帯は {quiet} 時間です。
@@ -707,6 +735,7 @@ the mask library couldn't replace the Windows functions it needs	仮面ライブ
 PrismGuardRun <program.exe> [arguments]	PrismGuardRun <プログラム.exe> [引数]
 {exe} couldn't be started: {e}	{exe} を起動できませんでした: {e}
 {app} was not started: the mask couldn't be put on ({why}). To start it, turn its mask off in PrismGuard.	{app} を起動しませんでした: 仮面をつけられませんでした（{why}）。起動するには、PrismGuard でこのプログラムの仮面をオフにしてください。
+{app} was not started: it couldn't be shown a made-up computer ({why}). To start it, let it see the real computer in PrismGuard.	{app} を起動しませんでした: 偽の PC を見せられませんでした（{why}）。起動するには、PrismGuard で本物の PC を見せる設定にしてください。
 {app} was not started: it couldn't be started protected ({why}).	{app} を起動しませんでした: 保護して起動できませんでした（{why}）。
 error {code}	エラー {code}
 debug flag: {r}	デバッグ フラグ: {r}
@@ -754,6 +783,20 @@ Removes PrismGuard from this folder, and its Start menu and desktop shortcuts:\n
 What PrismGuard put into Windows goes too (you'll be asked to confirm):\n{list}	PrismGuard が Windows に追加した次のものも削除されます（確認を求められます）:\n{list}
 UAC wasn't confirmed, or the removal failed.\n\nCancel to try again later. If you uninstall anyway, always-protected programs still start through the starter in Program Files\\PrismGuard and the Flare service stays; to remove them later, open the portable PrismGuard and click "Remove all of it" in Settings.	UAC が確認されなかったか、削除に失敗しました。\n\nキャンセルして後で再試行できます。このままアンインストールすると、常時保護のプログラムは引き続き Program Files\\PrismGuard のランチャー経由で起動し、照明弾サービスも残ります。後で削除するには、ポータブル版の PrismGuard を開き、「設定」で「すべて削除」をクリックしてください。
 Settings and records stay in this folder for a new install; delete it if you don't need them:\n{records}	設定と記録は再インストールに備えて次のフォルダーに残ります。不要な場合は削除してください:\n{records}
+Lenovo laptop	Lenovo のノート PC
+Dell desktop	Dell のデスクトップ
+HP laptop	HP のノート PC
+Huawei laptop	Huawei のノート PC
+Self-built PC, ASUS board	ASUS マザーボードの自作 PC
+Computer name	PC 名
+Make	メーカー
+Model	モデル
+Main board	マザーボード
+BIOS version	BIOS バージョン
+Network card address	ネットワークアドレス
+Graphics card	グラフィックス
+Disk	ディスク
+Registered to	Windows の登録ユーザー
 the proxy on this computer	この PC のプロキシ
  {n} times	（{n} 回）
 files	ファイル
