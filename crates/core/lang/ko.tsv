@@ -498,7 +498,7 @@ No records in the last 7 days	최근 7일간 기록 없음
 Listed by time; drag on the time line to choose a stretch	시간순으로 표시하며, 타임라인을 드래그해 기간을 선택할 수 있습니다
 {more} other sites	기타 사이트 {more}개
 {more} other places	기타 위치 {more}곳
-Every record of {name} in the last 7 days, latest first.	최근 7일간 {name}의 모든 기록(최신순).
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	최근 7일간 {name}의 기록(최신순). 지난 날의 반복된 기록은 시간별로 합쳐져 있습니다.
 Stopped {0}	차단 {0}건
 None yet	아직 없음
 always protected	항상 보호
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	기록 폴더를 열 수 없습니다: {e}
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	파이프 \\\\.\\pipe\\PrismGuard는 PrismGuard 서비스가 만든 것이 아니므로(생성자: {o}) 무시했습니다.
 The Flare service missed {0} events; file and network records may be incomplete.	조명탄 서비스가 이벤트 {0}개를 놓쳤습니다. 파일 및 네트워크 기록이 불완전할 수 있습니다.
 That isn't PrismGuard's service ({o}); ignored.	연결된 서비스는 PrismGuard 서비스가 아닙니다({o}). 무시했습니다.
-{read} system events read · {lost} missed · {places} folders watched · recording paused	시스템 이벤트 {read}개 읽음 · {lost}개 놓침 · 폴더 {places}개 감시 · 기록 일시 중지됨
-{read} system events read · {lost} missed · {places} folders watched	시스템 이벤트 {read}개 읽음 · {lost}개 놓침 · 폴더 {places}개 감시
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	시스템 이벤트 {read}개 확인, 나와 관련된 것만 저장 · {lost}개 놓침 · 폴더 {places}개 감시 · 기록 일시 중지됨
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	시스템 이벤트 {read}개 확인, 나와 관련된 것만 저장 · {lost}개 놓침 · 폴더 {places}개 감시
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	최근 7일간 저장된 기록은 {kept}개이며, 지난 날의 기록은 시간별로 합쳐져 있습니다.
 {guarded} always-protected programs	항상 보호 프로그램 {guarded}개
 {shared} shared folders opened to containers	컨테이너에 허용한 공용 폴더 {shared}개
 Now: {list}	현재: {list}

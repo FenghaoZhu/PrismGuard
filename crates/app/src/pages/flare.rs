@@ -81,7 +81,7 @@ impl Home {
         if !a.files.is_empty() {
             let places = a.files.keys().map(|(_, p)| p.as_str()).collect::<std::collections::BTreeSet<_>>().len();
             // files by name where they are known; older records only say how many times
-            let named: std::collections::BTreeSet<(&str, &String)> = a.files.iter().flat_map(|((_, p), s)| s.files.iter().map(move |f| (p.as_str(), f))).collect();
+            let named: std::collections::BTreeSet<&pg_core::Text> = a.files.values().flat_map(|s| &s.files).collect();
             let older: u32 = a.files.values().filter(|s| s.files.is_empty()).map(|s| s.count).sum();
             let more = a.files.values().any(|s| s.more);
             let n = named.len();

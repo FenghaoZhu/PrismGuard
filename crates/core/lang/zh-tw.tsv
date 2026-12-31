@@ -498,7 +498,7 @@ No records in the last 7 days	最近 7 天沒有記錄
 Listed by time; drag on the time line to choose a stretch	依時間列出；可在時間軸上拖曳選一段時間
 {more} other sites	其他 {more} 個網站
 {more} other places	其他 {more} 處
-Every record of {name} in the last 7 days, latest first.	{name} 最近 7 天的每一筆記錄，最新的在最上面。
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	{name} 最近 7 天的記錄，最新的在最上面。以前幾天裡重複的按小時合併。
 Stopped {0}	被攔下 {0}
 None yet	還沒有
 always protected	始終受保護
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	無法開啟記錄資料夾：{e}
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	管道 \\\\.\\pipe\\PrismGuard 不是 PrismGuard 服務建立的（建立者：{o}），已忽略。
 The Flare service missed {0} events; file and network records may be incomplete.	照明彈服務漏記了 {0} 個事件，檔案和網路記錄可能不完整。
 That isn't PrismGuard's service ({o}); ignored.	連到的不是 PrismGuard 的服務（{o}），已忽略。
-{read} system events read · {lost} missed · {places} folders watched · recording paused	已讀取 {read} 個系統事件 · 漏記 {lost} 個 · 監視 {places} 個資料夾 · 已暫停記錄
-{read} system events read · {lost} missed · {places} folders watched	已讀取 {read} 個系統事件 · 漏記 {lost} 個 · 監視 {places} 個資料夾
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	看過 {read} 個系統事件，只儲存和你有關的 · 漏看 {lost} 個 · 監視 {places} 個資料夾 · 已暫停記錄
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	看過 {read} 個系統事件，只儲存和你有關的 · 漏看 {lost} 個 · 監視 {places} 個資料夾
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	最近 7 天共儲存 {kept} 筆記錄，以前幾天的已按小時合併。
 {guarded} always-protected programs	{guarded} 個始終受保護的程式
 {shared} shared folders opened to containers	{shared} 個對容器開放的共用資料夾
 Now: {list}	目前：{list}

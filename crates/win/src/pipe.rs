@@ -1,7 +1,9 @@
 //! Talking to PrismGuardService over \\.\pipe\PrismGuard: each message is a length (u32, little endian) and JSON.
 //! The client lets the service identify it but not act as it, and only believes a pipe made by SYSTEM or the
 //! administrators (another program could otherwise take the name first and answer in the service's place).
+use serde::Deserialize;
 use serde_json::Value;
+use std::borrow::Cow;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Security::Authorization::*;
 use windows_sys::Win32::Security::*;
@@ -136,10 +138,15 @@ impl Conn {
     }
 
     pub fn ask(&mut self, req: &Value) -> Option<Value> {
+        serde_json::from_slice(&self.ask_bytes(req)?).ok()
+    }
+
+    /// The reply as it came
+    fn ask_bytes(&mut self, req: &Value) -> Option<Vec<u8>> {
         if !write_msg(self.0, &serde_json::to_vec(req).ok()?) {
             return None;
         }
-        serde_json::from_slice(&read_msg(self.0, 64 << 20)?).ok()
+        read_msg(self.0, 64 << 20)
     }
 }
 
@@ -148,31 +155,62 @@ pub fn ask(req: &Value) -> Result<Value, Refused> {
     Conn::open()?.ask(req).ok_or(Refused::Other(0))
 }
 
-/// The records in a "read" reply
-pub fn events_of(reply: &Value) -> Vec<pg_core::Event> {
-    let one = |v: &Value| -> Option<pg_core::Event> {
-        Some(pg_core::Event {
-            at: v["at"].as_u64()?,
-            app: v["app"].as_str()?.to_string(),
-            exe: v["exe"].as_str()?.to_string(),
-            kind: pg_core::Kind::from_code(v["kind"].as_u64()? as u8)?,
-            target: v["target"].as_str()?.to_string(),
-            outcome: pg_core::Outcome::from_code(v["outcome"].as_u64()? as u8)?,
-            first: v["first"].as_bool()?,
-            count: v["count"].as_u64().unwrap_or(1).clamp(1, u32::MAX as u64) as u32,
-        })
-    };
-    reply["events"].as_array().map(|a| a.iter().filter_map(one).collect()).unwrap_or_default()
+/// One record in a "read" reply; its texts stay in the reply until they are taken over
+#[derive(Deserialize)]
+struct Row<'a> {
+    at: u64,
+    #[serde(borrow)]
+    app: Cow<'a, str>,
+    #[serde(borrow)]
+    exe: Cow<'a, str>,
+    kind: u8,
+    #[serde(borrow)]
+    target: Cow<'a, str>,
+    outcome: u8,
+    first: bool,
+    #[serde(default)]
+    count: u32,
 }
 
-/// Records of one shelf and day from `from` on: (records, where the next read starts)
-pub fn read(c: &mut Conn, shelf: pg_core::Shelf, day: i64, from: u64) -> Option<(Vec<pg_core::Event>, u64)> {
+#[derive(Deserialize)]
+struct Reply<'a> {
+    ok: bool,
+    next: Option<u64>,
+    #[serde(borrow, default)]
+    events: Vec<Row<'a>>,
+}
+
+/// The records in a "read" reply, and where the next read starts
+fn events_of(reply: &[u8]) -> Option<(Vec<pg_core::Event>, Option<u64>)> {
+    let r: Reply = serde_json::from_slice(reply).ok().filter(|r: &Reply| r.ok)?;
+    let one = |r: Row| Some(pg_core::Event { at: r.at, app: r.app.into(), exe: r.exe.into(), kind: pg_core::Kind::from_code(r.kind)?, target: r.target.into(), outcome: pg_core::Outcome::from_code(r.outcome)?, first: r.first, count: r.count.max(1) });
+    Some((r.events.into_iter().filter_map(one).collect(), r.next))
+}
+
+/// How much of a day's file is asked for at once
+const PIECE: u64 = 512 << 10;
+
+/// Records of one shelf and day from `from` on, a piece at a time: (records, where the next read starts, whether there
+/// may be more now). A service older than 0.0.23 sends all of them.
+pub fn read_piece(c: &mut Conn, shelf: pg_core::Shelf, day: i64, from: u64) -> Option<(Vec<pg_core::Event>, u64, bool)> {
     let name = if shelf == pg_core::Shelf::Dns { "dns" } else { "log" };
-    let r = c.ask(&serde_json::json!({"op": "read", "shelf": name, "day": day, "from": from}))?;
-    if r["ok"] != true {
-        return None;
+    let (v, next) = events_of(&c.ask_bytes(&serde_json::json!({"op": "read", "shelf": name, "day": day, "from": from, "max": PIECE}))?)?;
+    let next = next.unwrap_or(from).max(from);
+    // a piece ends before the first record that doesn't fit: less than all of it can still be the last one
+    Some((v, next, next > from && next - from + (200 << 10) > PIECE))
+}
+
+/// All records of one shelf and day from `from` on: (records, where the next read starts)
+pub fn read(c: &mut Conn, shelf: pg_core::Shelf, day: i64, mut from: u64) -> Option<(Vec<pg_core::Event>, u64)> {
+    let mut all = vec![];
+    loop {
+        let (v, next, more) = read_piece(c, shelf, day, from)?;
+        all.extend(v);
+        from = next;
+        if !more {
+            return Some((all, from));
+        }
     }
-    Some((events_of(&r), r["next"].as_u64().unwrap_or(from)))
 }
 
 #[cfg(test)]
@@ -184,8 +222,9 @@ mod tests {
         let r = serde_json::json!({"ok": true, "next": 99, "events": [
             {"at": 1766000000u64, "app": "示例网盘", "exe": r"C:\Program Files\Demo\demo.exe", "kind": 1, "target": "文档", "outcome": 1, "first": true, "count": 300},
             {"at": 1, "app": "x", "exe": "", "kind": 200, "target": "", "outcome": 1, "first": false, "count": 1}]});
-        let v = events_of(&r);
-        assert_eq!(v.len(), 1, "an unknown kind is skipped");
+        let (v, next) = events_of(&serde_json::to_vec(&r).unwrap()).unwrap();
+        assert_eq!((v.len(), next), (1, Some(99)), "an unknown kind is skipped");
+        assert!(events_of(br#"{"ok": false, "error": "which day?"}"#).is_none() && events_of(b"x").is_none());
         assert_eq!((v[0].kind, v[0].count, v[0].first, v[0].target.as_str()), (pg_core::Kind::Open, 300, true, "文档"));
     }
 }

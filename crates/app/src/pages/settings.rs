@@ -2,6 +2,7 @@
 
 use crate::home::Home;
 use crate::nav::{Page, Sub};
+use crate::ui::charts::num;
 use crate::ui::kit::tone;
 use crate::ui::look::{FLARE, GOOD, c, icon};
 use gpui::*;
@@ -270,11 +271,13 @@ impl Home {
         if running {
             let (read, lost, places) = (self.data.svc_events, self.data.svc_lost, self.data.svc_places.len());
             let counts = if paused {
-                self.tr(&format!("已读取 {read} 个系统事件 · 漏记 {lost} 个 · 监视 {places} 个文件夹 · 已暂停记录"), &format!("{read} system events read · {lost} missed · {places} folders watched · recording paused"))
+                self.tr(&format!("看过 {read} 个系统事件，只保存和你有关的 · 漏看 {lost} 个 · 监视 {places} 个文件夹 · 已暂停记录"), &format!("{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused"))
             } else {
-                self.tr(&format!("已读取 {read} 个系统事件 · 漏记 {lost} 个 · 监视 {places} 个文件夹"), &format!("{read} system events read · {lost} missed · {places} folders watched"))
+                self.tr(&format!("看过 {read} 个系统事件，只保存和你有关的 · 漏看 {lost} 个 · 监视 {places} 个文件夹"), &format!("{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched"))
             };
             card = card.child(div().text_color(t.dim).text_size(px(12.)).child(counts));
+            let kept = num((self.data.events.len() + self.data.aside.len()) as u32);
+            card = card.child(self.dimtext(self.tr(&format!("最近 7 天共保存 {kept} 条记录，以前几天的已按小时合并。"), &format!("{kept} records kept from the last 7 days; those of earlier days are put together by the hour."))));
             if let Some(parts) = self.data.svc_status["parts"].as_object() {
                 // parts of the service that don't work here
                 for (k, v) in parts {

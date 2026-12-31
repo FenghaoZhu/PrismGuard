@@ -392,7 +392,7 @@ fn denials(text: &str, app: &str, exe: &str, places: &[Place], allowed: &[String
         };
         *seen.entry(key).or_default() += 1;
     }
-    (seen.into_iter().take(200).map(|((kind, target), n)| Event { at, app: app.into(), exe: exe.into(), kind, target, outcome: Outcome::Blocked, first: false, count: n }).collect(), own)
+    (seen.into_iter().take(200).map(|((kind, target), n)| Event { at, app: app.into(), exe: exe.into(), kind, target: target.into(), outcome: Outcome::Blocked, first: false, count: n }).collect(), own)
 }
 
 fn plain(exe: &str, tail: &str) {
@@ -684,7 +684,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
             m.env.extend(names(name, |k| std::env::var(k).ok()));
         }
     };
-    let masked_event = || Event { at: pg_store::now(), app: app.clone(), exe: exe.clone(), kind: Kind::Mask, target: String::new(), outcome: Outcome::Seen, first: false, count: 1 };
+    let masked_event = || Event { at: pg_store::now(), app: app.as_str().into(), exe: exe.as_str().into(), kind: Kind::Mask, target: Default::default(), outcome: Outcome::Seen, first: false, count: 1 };
     if !rule.contained {
         // the mask without a container
         let mut m = mask.expect("masked");
@@ -786,7 +786,7 @@ fn start(exe: &str, tail: &str, from_ifeo: bool) -> i32 {
     if verbose() {
         eprintln!("container made and program started in {} ms{}", t0.elapsed().as_millis(), if from_ifeo { " (handed over by Windows)" } else { "" });
     }
-    let _ = store.append(&Event { at: started, app: app.clone(), exe: exe.clone(), kind: Kind::Protected, target: String::new(), outcome: Outcome::Seen, first: false, count: 1 });
+    let _ = store.append(&Event { at: started, app: app.as_str().into(), exe: exe.as_str().into(), kind: Kind::Protected, target: Default::default(), outcome: Outcome::Seen, first: false, count: 1 });
     if mask.is_some() {
         let _ = store.append(&masked_event());
     }

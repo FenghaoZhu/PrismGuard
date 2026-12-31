@@ -296,7 +296,7 @@ impl Sink {
             self.burst_files.lock().unwrap_or_else(|p| p.into_inner()).retain(|_, (last, _)| now.saturating_sub(*last) <= GAP);
         }
         for (k, at, n) in due {
-            self.write(&k.owner, Event { at, app: k.app, exe: k.exe, kind: k.kind, target: k.target, outcome: k.outcome, first: false, count: n });
+            self.write(&k.owner, Event { at, app: k.app.into(), exe: k.exe.into(), kind: k.kind, target: k.target.into(), outcome: k.outcome, first: false, count: n });
         }
     }
 
@@ -304,6 +304,7 @@ impl Sink {
         let today = pg_store::today();
         for s in self.stores.lock().unwrap_or_else(|p| p.into_inner()).values() {
             let _ = s.prune(today);
+            let _ = s.pack(pg_store::now());
         }
     }
 }

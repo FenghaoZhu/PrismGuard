@@ -11,6 +11,7 @@ mod programs;
 mod record;
 mod refusal;
 mod settings;
+mod text;
 mod trusted;
 mod words;
 
@@ -19,5 +20,6 @@ pub use programs::*;
 pub use record::*;
 pub use refusal::*;
 pub use settings::*;
+pub use text::*;
 pub use trusted::*;
 pub use words::*;

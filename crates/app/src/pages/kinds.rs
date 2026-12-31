@@ -47,7 +47,7 @@ impl Home {
             let k = crate::data::key_of(&e.app, &e.exe);
             match per.iter_mut().find(|p| p.0 == k) {
                 Some(p) => p.3 += e.count.max(1),
-                None => per.push((k, pg_core::shown_name(&e.app, &e.exe, lang), e.exe.clone(), e.count.max(1))),
+                None => per.push((k, pg_core::shown_name(&e.app, &e.exe, lang), e.exe.to_string(), e.count.max(1))),
             }
         }
         let progs = per.len();

@@ -57,7 +57,7 @@ impl Home {
         let mut any = false;
         for k in [Kind::Open, Kind::Read, Kind::Write, Kind::Delete] {
             let Some(s) = a.files.get(&(k, place.to_string())) else { continue };
-            let files: Vec<&String> = s.files.iter().filter(|f| self.hit(&[f.as_str()])).collect();
+            let files: Vec<&str> = s.files.iter().filter_map(|f| pg_core::split_target(f).1).filter(|f| self.hit(&[f])).collect();
             let w = self.kind_word(k);
             body = body.child(self.section(tr(&format!("{w}的文件（{} 个）", s.files.len()), &format!("Files {w} ({})", s.files.len())), div()));
             if s.files.is_empty() {
@@ -65,7 +65,7 @@ impl Home {
                 continue;
             }
             any |= !files.is_empty();
-            body = body.child(self.table().children(files.iter().enumerate().map(|(i, f)| div().id(ElementId::Name(format!("file-{}-{i}", k as u8).into())).flex().items_center().gap(px(10.)).px(px(16.)).py(px(8.)).border_b_1().border_color(t.rule).child(icon("file", 15., t.dim)).child(div().flex_1().min_w(px(0.)).truncate().child((*f).clone())))));
+            body = body.child(self.table().children(files.iter().enumerate().map(|(i, f)| div().id(ElementId::Name(format!("file-{}-{i}", k as u8).into())).flex().items_center().gap(px(10.)).px(px(16.)).py(px(8.)).border_b_1().border_color(t.rule).child(icon("file", 15., t.dim)).child(div().flex_1().min_w(px(0.)).truncate().child(f.to_string())))));
             if s.more {
                 body = body.child(self.dimtext(tr("还有更多文件，没有一一记下名字。", "More files, not all kept by name.")));
             }
@@ -83,8 +83,8 @@ impl Home {
         let Some(a) = self.data.app(key) else {
             return body.child(self.dimtext(tr("没有这个程序的记录。", "No records of this program.")));
         };
-        let rows = |v: &std::collections::BTreeMap<String, u32>, id: &'static str| {
-            let mut top: Vec<(&String, &u32)> = v.iter().filter(|(n, _)| self.hit(&[n.as_str()])).collect();
+        let rows = |v: &std::collections::BTreeMap<pg_core::Text, u32>, id: &'static str| {
+            let mut top: Vec<(&pg_core::Text, &u32)> = v.iter().filter(|(n, _)| self.hit(&[n.as_str()])).collect();
             top.sort_by(|x, y| y.1.cmp(x.1));
             self.table().children(top.into_iter().take(1000).enumerate().map(move |(i, (n, c))| {
                 div().id(ElementId::NamedInteger(id.into(), i as u64)).flex().items_center().gap(px(10.)).px(px(16.)).py(px(8.)).border_b_1().border_color(t.rule).child(icon("globe", 15., t.dim)).child(div().flex_1().min_w(px(0.)).truncate().child(pg_core::shown_target(n, self.data.settings.lang))).child(div().text_size(px(12.)).text_color(t.faint).child(format!("×{c}")))
@@ -332,7 +332,7 @@ impl Home {
         }
         // what it did, in a line each
         let mut did = self.card().child(div().font_weight(FontWeight::SEMIBOLD).child(tr("它做过什么（最近 7 天）", "What it did (last 7 days)")));
-        let from: Vec<&str> = a.clip_from.iter().map(String::as_str).take(6).collect();
+        let from: Vec<&str> = a.clip_from.iter().map(pg_core::Text::as_str).take(6).collect();
         did = did.child(if a.clip > 0 { tr(&format!("剪贴板：读取 {} 次，内容来自 {}", a.clip, from.join("、")), &format!("Clipboard: read {} times, content from {}", a.clip, from.join(", "))) } else { tr("剪贴板：没有读取", "Clipboard: not read") });
         did = did.child(match (a.domains.len(), a.connects.len()) {
             (0, 0) => tr("网络：没有查网址（或没有在记录）", "Network: no server names looked up (or not recorded)"),
@@ -361,7 +361,7 @@ impl Home {
         if !a.domains.is_empty() || !a.connects.is_empty() || !places.is_empty() {
             let mut menu = self.table();
             if !a.domains.is_empty() || !a.connects.is_empty() {
-                let mut top: Vec<(&String, &u32)> = a.domains.iter().chain(a.connects.iter()).collect();
+                let mut top: Vec<(&pg_core::Text, &u32)> = a.domains.iter().chain(a.connects.iter()).collect();
                 top.sort_by(|x, y| y.1.cmp(x.1));
                 let names: Vec<String> = top.iter().take(3).map(|(n, _)| pg_core::shown_target(n, self.data.settings.lang)).collect();
                 menu = menu.child(self.menu_row("m-sites", "globe", c(FLARE), tr("网址和服务器", "Server names and servers"), tr(&format!("最多的：{}", names.join("、")), &format!("Most: {}", names.join(", "))), Some(self.count((a.domains.len() + a.connects.len()).to_string())), Page::Sub(Sub::Sites(a.key.clone())), cx));

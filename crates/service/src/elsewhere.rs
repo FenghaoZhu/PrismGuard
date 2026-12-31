@@ -49,7 +49,8 @@ pub fn theirs(full: &str, trees: &[&str], names: &[&str], system: &[String], use
     if system.iter().any(|d| full.starts_with(d.as_str())) || trees.iter().any(|t| !t.is_empty() && full.starts_with(t)) {
         return false;
     }
-    if MACHINE.iter().any(|m| full.contains(m)) || full.rsplit('\\').next() == Some("desktop.ini") {
+    // a command tried as a path
+    if pg_core::not_a_file(full) || MACHINE.iter().any(|m| full.contains(m)) || full.rsplit('\\').next() == Some("desktop.ini") {
         return false;
     }
     if let Some(rest) = full.strip_prefix(users) {

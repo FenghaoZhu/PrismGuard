@@ -155,6 +155,7 @@ pub fn run(rec: Arc<Rec>) {
         if pg_store::now() - last_hour >= 3600 {
             last_hour = pg_store::now();
             let _ = rec.store.prune(pg_store::today());
+            let _ = rec.store.pack(pg_store::now());
             autostart(&rec, &mut auto, true);
             devices(&rec, &mut dev);
         }

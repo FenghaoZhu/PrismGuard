@@ -6,7 +6,7 @@ use std::collections::HashMap;
 /// Made up for showing the window: no real program or person is meant
 pub(crate) fn sample() -> Vec<Event> {
     let base = pg_store::now() - 3600 * 20;
-    let e = |at: u64, app: &str, kind, target: &str, outcome, first| Event { at: base + at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe"), kind, target: target.into(), outcome, first, count: 1 };
+    let e = |at: u64, app: &str, kind, target: &str, outcome, first| Event { at: base + at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe").into(), kind, target: target.into(), outcome, first, count: 1 };
     let mut v = vec![];
     for i in 0..23 {
         v.push(e([48_000, 61_000, 69_000][i as usize % 3] + i * 4, "示例网盘", Kind::Open, "照片", Outcome::Blocked, false));
@@ -86,7 +86,7 @@ fn sample_week(now: u64) -> Vec<Event> {
         seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
         (seed >> 33) % n.max(1)
     };
-    let e = |at: u64, app: &str, kind, target: &str, count: u32| Event { at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe"), kind, target: target.into(), outcome: Outcome::Seen, first: false, count };
+    let e = |at: u64, app: &str, kind, target: &str, count: u32| Event { at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe").into(), kind, target: target.into(), outcome: Outcome::Seen, first: false, count };
     let weights = [10u64, 4, 3, 2, 2];
     let mut v = vec![];
     for ago in 1..(7 * 24) {

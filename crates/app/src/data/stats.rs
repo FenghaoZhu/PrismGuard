@@ -213,7 +213,7 @@ pub fn stats(events: &[Event], now: u64, today: i64, lang: Lang) -> Stats {
         }
         s.heat[ci][d as usize][h.min(23)] += n;
         let p = *prog_of.entry((e.app.as_str(), e.exe.as_str())).or_insert_with(|| {
-            progs.push(Prog { key: key_of(&e.app, &e.exe), name: shown_name(&e.app, &e.exe, lang), exe: e.exe.clone(), listed: !folded(&e.app, &e.exe) });
+            progs.push(Prog { key: key_of(&e.app, &e.exe), name: shown_name(&e.app, &e.exe, lang), exe: e.exe.to_string(), listed: !folded(&e.app, &e.exe) });
             progs.len() - 1
         });
         let is_today = day == today;
@@ -386,7 +386,7 @@ mod tests {
         // half a minute into a minute, so that the record 30 s ago is in the newest minute
         let now = 1_800_000_030;
         let today = pg_store::local_day(now);
-        let e = |ago: u64, app: &str, kind, target: &str| Event { at: now - ago, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe"), kind, target: target.into(), outcome: Outcome::Seen, first: false, count: 1 };
+        let e = |ago: u64, app: &str, kind, target: &str| Event { at: now - ago, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe").into(), kind, target: target.into(), outcome: Outcome::Seen, first: false, count: 1 };
         let ev = vec![
             e(30, "甲", Kind::Lookup, "a.news.example"),
             e(90, "甲", Kind::Lookup, "b.news.example"),

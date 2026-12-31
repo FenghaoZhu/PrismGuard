@@ -10,7 +10,7 @@ use crate::data::sums::{AppSum, Stops};
 use pg_core::*;
 use pg_store::Store;
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 pub fn key_of(app: &str, exe: &str) -> String {
     if exe.is_empty() { app.to_lowercase() } else { exe.to_lowercase() }
@@ -24,6 +24,21 @@ pub fn is_key(app: &str, exe: &str, key: &str) -> bool {
         return true;
     }
     !s.is_ascii() && s.chars().flat_map(char::to_lowercase).eq(key.chars())
+}
+
+/// Every text of the records in memory, once: they are mostly the same programs, files and servers
+static TEXTS: Mutex<Option<Pool>> = Mutex::new(None);
+
+/// Records as they are taken into memory: commands tried as paths left out, those of a day that is over put together by
+/// the hour (as the files are later: Store::pack), and equal texts shared
+pub fn taken(v: Vec<Event>, over: bool) -> Vec<Event> {
+    let mut v = if over {
+        packed(v)
+    } else {
+        v.into_iter().filter(|e| !(e.kind.is_file() && split_target(&e.target).1.is_some_and(not_a_file))).collect()
+    };
+    TEXTS.lock().unwrap_or_else(|p| p.into_inner()).get_or_insert_default().share(&mut v);
+    v
 }
 
 pub struct Data {
@@ -188,6 +203,7 @@ impl Data {
                 let at = self.offsets.get(&(shelf, day)).copied().unwrap_or(0);
                 if meta.len() > at {
                     let (v, next) = store.read_from(shelf, day, at);
+                    let v = taken(v, day < self.today);
                     got |= !v.is_empty();
                     news |= v.iter().any(|e| e.kind != Kind::Lookup);
                     self.lookups_waiting |= v.iter().any(|e| e.kind == Kind::Lookup);
@@ -197,7 +213,11 @@ impl Data {
             }
         }
         if got {
-            Arc::make_mut(&mut self.events).sort_by_key(|e| e.at);
+            let ev = Arc::make_mut(&mut self.events);
+            ev.sort_by_key(|e| e.at);
+            if all {
+                ev.shrink_to_fit();
+            }
         }
         news
     }
@@ -234,8 +254,13 @@ impl Data {
             changed |= news.iter().any(|e| !matches!(e.kind, Kind::Lookup | Kind::Connect) || e.outcome == Outcome::Blocked);
             self.lookups_waiting |= news.iter().any(|e| matches!(e.kind, Kind::Lookup | Kind::Connect));
             let ev = Arc::make_mut(&mut self.events);
+            // the first time all of the week comes at once
+            let week = news.len() > ev.len();
             ev.extend(news);
             ev.sort_by_key(|e| e.at);
+            if week {
+                ev.shrink_to_fit();
+            }
         }
         changed
     }
@@ -273,7 +298,7 @@ impl Data {
             // made-up records keep coming in, so that the pictures move as they do with real ones
             let now = pg_store::now();
             let r = now.wrapping_mul(2_654_435_761) >> 7;
-            let e = |app: &str, kind, target: &str| Event { at: now, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe"), kind, target: target.into(), outcome: Outcome::Seen, first: false, count: 1 };
+            let e = |app: &str, kind, target: &str| Event { at: now, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe").into(), kind, target: target.into(), outcome: Outcome::Seen, first: false, count: 1 };
             for i in 0..(r % 4) {
                 let (app, sites) = crate::demo::SAMPLE_SITES[((r >> 3) + i) as usize % 3];
                 Arc::make_mut(&mut self.events).push(e(app, Kind::Lookup, sites[((r >> 5) + i) as usize % sites.len()]));
@@ -304,8 +329,14 @@ impl Data {
         if today != self.today {
             self.today = today;
             let first = today - DAYS + 1;
-            Arc::make_mut(&mut self.events).retain(|e| pg_store::local_day(e.at) >= first);
+            let (mut before, now): (Vec<Event>, Vec<Event>) = self.events.iter().filter(|e| pg_store::local_day(e.at) >= first).cloned().partition(|e| pg_store::local_day(e.at) < today);
+            before = taken(before, true);
+            before.extend(now);
+            self.events = Arc::new(before);
             self.aside.retain(|e| pg_store::local_day(e.at) >= first);
+            if let Some(p) = TEXTS.lock().unwrap_or_else(|p| p.into_inner()).as_mut() {
+                p.sweep();
+            }
             changed = true;
         }
         let news = self.read_new(false);
@@ -413,7 +444,7 @@ impl Data {
                 let mut v: Vec<String> = apps.iter().find(|r| r.exe.eq_ignore_ascii_case(&e.exe)).map(|r| r.grants.clone()).unwrap_or_default();
                 v.extend(pg_win::own_settings(&e.exe));
                 v.extend(pg_win::own_elsewhere(&e.exe).into_iter().map(|x| x.0));
-                v.extend(std::path::Path::new(&e.exe).parent().map(|d| d.to_string_lossy().into_owned()));
+                v.extend(std::path::Path::new(e.exe.as_str()).parent().map(|d| d.to_string_lossy().into_owned()));
                 v.extend(learned.of(&e.exe));
                 v.extend(pg_win::acl::libraries(&v));
                 v
@@ -431,7 +462,7 @@ impl Data {
                 }
                 pg_core::Refusal::Shared(d) => {
                     if !shared_need.iter().any(|x| x.0.eq_ignore_ascii_case(&e.exe) && x.1.eq_ignore_ascii_case(&d)) {
-                        shared_need.push((e.exe.clone(), d));
+                        shared_need.push((e.exe.to_string(), d));
                     }
                     false
                 }
@@ -448,15 +479,15 @@ impl Data {
         let docs_dir = pg_win::documents();
         let docs_path = norm(&docs_dir.to_string_lossy());
         let Some(docs) = self.settings.places.iter().find(|p| p.path == docs_path).map(|p| p.name.clone()) else { return };
-        let mut chat_folder: HashMap<String, Option<String>> = HashMap::new();
+        let mut chat_folder: HashMap<String, Option<Text>> = HashMap::new();
         for e in Arc::make_mut(&mut self.events).iter_mut().filter(|e| e.outcome == Outcome::Seen && file_kind(e.kind) && e.target == docs) {
             let names = pg_core::chat_folders(&e.exe);
             if names.is_empty() {
                 continue;
             }
-            let f = chat_folder.entry(e.exe.to_lowercase()).or_insert_with(|| names.iter().find(|n| docs_dir.join(n).is_dir()).or(names.first()).map(|n| n.to_string()));
+            let f = chat_folder.entry(e.exe.to_lowercase()).or_insert_with(|| names.iter().find(|n| docs_dir.join(n).is_dir()).or(names.first()).map(|n| file_target(&docs, &format!("{n}\\")).into()));
             if let Some(f) = f {
-                e.target = file_target(&docs, &format!("{f}\\"));
+                e.target = f.clone();
             }
         }
     }

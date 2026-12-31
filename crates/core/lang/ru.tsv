@@ -498,7 +498,7 @@ No records in the last 7 days	За последние 7 дней записей 
 Listed by time; drag on the time line to choose a stretch	Сортировка по времени; проведите по шкале времени, чтобы выбрать период
 {more} other sites	Другие сайты: {more}
 {more} other places	Другие папки: {more}
-Every record of {name} in the last 7 days, latest first.	Все записи программы {name} за последние 7 дней, новые сверху.
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	Записи программы {name} за последние 7 дней, новые сверху. Повторы за прошлые дни объединены по часам.
 Stopped {0}	Заблокировано {0}
 None yet	Пока нет
 always protected	всегда под защитой
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	Не удается открыть папку
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	Канал \\\\.\\pipe\\PrismGuard создан не службой PrismGuard (создатель: {o}); он пропущен.
 The Flare service missed {0} events; file and network records may be incomplete.	Служба Вспышки пропустила события ({0}); записи файлов и сети могут быть неполными.
 That isn't PrismGuard's service ({o}); ignored.	Это не служба PrismGuard ({o}); она пропущена.
-{read} system events read · {lost} missed · {places} folders watched · recording paused	Прочитано системных событий: {read} · пропущено: {lost} · отслеживается папок: {places} · запись приостановлена
-{read} system events read · {lost} missed · {places} folders watched	Прочитано системных событий: {read} · пропущено: {lost} · отслеживается папок: {places}
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	Просмотрено системных событий: {read}, сохраняется только то, что касается вас · пропущено: {lost} · отслеживается папок: {places} · запись приостановлена
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	Просмотрено системных событий: {read}, сохраняется только то, что касается вас · пропущено: {lost} · отслеживается папок: {places}
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	Сохранено записей за последние 7 дней: {kept}; записи за прошлые дни объединены по часам.
 {guarded} always-protected programs	программы «Всегда под защитой»: {guarded}
 {shared} shared folders opened to containers	общие папки, открытые для контейнеров: {shared}
 Now: {list}	Сейчас: {list}

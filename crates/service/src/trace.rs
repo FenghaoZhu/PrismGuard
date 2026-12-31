@@ -261,7 +261,8 @@ fn file(sink: &Sink, id: u16, pid: u32, data: &[u8], at: u64) {
             // the file itself
             let inside = String::from_utf16_lossy(&path[n + 1..]);
             let inside = inside.split(':').next().unwrap_or("");
-            if inside.is_empty() {
+            // nothing, or a command tried as a path
+            if inside.is_empty() || pg_core::not_a_file(inside) {
                 continue;
             }
             sink.hit(&w.owner, &a.exe, a.name(), kind, &pg_core::file_target(&w.name, inside), at);

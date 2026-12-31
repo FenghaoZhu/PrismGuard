@@ -157,6 +157,7 @@ fn main() {
     rec.set("pid", &std::process::id().to_string());
     rec.set("started", &pg_store::now().to_string());
     let _ = rec.store.prune(pg_store::today());
+    let _ = rec.store.pack(pg_store::now());
 
     clip::start(rec.clone());
     let d = rec.clone();

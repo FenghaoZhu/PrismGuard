@@ -15,7 +15,7 @@ impl Home {
     fn place_activity(&self, name: &str) -> (usize, usize, u32) {
         let (mut apps, mut files, mut refused) = (0, 0, 0);
         for a in &self.data.apps {
-            let named: std::collections::BTreeSet<&String> = a.files.iter().filter(|((_, p), _)| p == name).flat_map(|(_, s)| s.files.iter()).collect();
+            let named: std::collections::BTreeSet<&pg_core::Text> = a.files.iter().filter(|((_, p), _)| p == name).flat_map(|(_, s)| s.files.iter()).collect();
             if a.files.keys().any(|(_, p)| p == name) {
                 apps += 1;
                 files += named.len();

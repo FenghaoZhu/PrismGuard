@@ -163,11 +163,19 @@ fn follow(days: i64) {
                     if !first && day != today && offsets.contains_key(&(shelf, day)) {
                         continue;
                     }
-                    let from = offsets.get(&(shelf, day)).copied().unwrap_or(0);
-                    if let Some((v, next)) = pg_win::pipe::read(&mut c, shelf, day, from) {
-                        got.extend(v);
+                    // a piece at a time, so that a busy week never is in memory twice
+                    let mut from = offsets.get(&(shelf, day)).copied().unwrap_or(0);
+                    let mut whole = vec![];
+                    while let Some((v, next, more)) = pg_win::pipe::read_piece(&mut c, shelf, day, from) {
+                        whole.extend(crate::data::taken(v, day < today));
+                        from = next;
                         offsets.insert((shelf, day), next);
+                        if !more {
+                            break;
+                        }
                     }
+                    // what repeats across two pieces
+                    got.extend(if day < today { crate::data::taken(whole, true) } else { whole });
                 }
             }
             let mut quiet = st.clone();

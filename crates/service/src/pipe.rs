@@ -118,7 +118,32 @@ fn may_block(token: HANDLE, path: &str) -> Result<(), &'static str> {
 }
 
 fn event_json(e: &Event) -> Value {
-    json!({"at": e.at, "app": e.app, "exe": e.exe, "kind": e.kind.code(), "target": e.target, "outcome": e.outcome.code(), "first": e.first, "count": e.count})
+    json!({"at": e.at, "app": e.app.as_str(), "exe": e.exe.as_str(), "kind": e.kind.code(), "target": e.target.as_str(), "outcome": e.outcome.code(), "first": e.first, "count": e.count})
+}
+
+/// The reply to "read", written out record by record: a busy day as one tree of values would take many times its size
+fn records(sink: &Sink, me: &str, req: &Value) -> Vec<u8> {
+    let shelf = match req["shelf"].as_str() {
+        Some("dns") => Shelf::Dns,
+        _ => Shelf::Log,
+    };
+    let (Some(day), from) = (req["day"].as_i64(), req["from"].as_u64().unwrap_or(0)) else { return serde_json::to_vec(&no("which day?")).unwrap_or_default() };
+    let (v, next) = if sink.registered(me) {
+        let Some(st) = sink.store(me) else { return serde_json::to_vec(&no("records not readable")).unwrap_or_default() };
+        // a window older than 0.0.23 doesn't ask for pieces and gets all; a piece holds at least one record
+        st.read_part(shelf, day, from, req["max"].as_u64().map_or(u64::MAX, |m| m.max(256 << 10)))
+    } else {
+        (vec![], from)
+    };
+    let mut b = format!("{{\"ok\":true,\"next\":{next},\"events\":[").into_bytes();
+    for (i, e) in v.iter().enumerate() {
+        if i > 0 {
+            b.push(b',');
+        }
+        let _ = serde_json::to_writer(&mut b, &event_json(e));
+    }
+    b.extend(b"]}");
+    b
 }
 
 fn no(why: &str) -> Value {
@@ -245,19 +270,6 @@ fn answer(sink: &Sink, c: &Client, req: &Value) -> Value {
             trace::PAUSED.store(op == "pause", Ordering::Relaxed);
             json!({"ok": true, "paused": op == "pause"})
         }
-        "read" => {
-            let shelf = match req["shelf"].as_str() {
-                Some("dns") => Shelf::Dns,
-                _ => Shelf::Log,
-            };
-            let (Some(day), from) = (req["day"].as_i64(), req["from"].as_u64().unwrap_or(0)) else { return no("which day?") };
-            if !sink.registered(me) {
-                return json!({"ok": true, "events": [], "next": from});
-            }
-            let Some(st) = sink.store(me) else { return no("records not readable") };
-            let (v, next) = st.read_from(shelf, day, from);
-            json!({"ok": true, "events": v.iter().map(event_json).collect::<Vec<_>>(), "next": next})
-        }
         "wait" => {
             let seen = req["seen"].as_u64().unwrap_or(0);
             let ms = req["ms"].as_u64().unwrap_or(10_000).min(30_000);
@@ -274,11 +286,11 @@ fn handle(h: HANDLE, sink: Arc<Sink>) {
     let mut client: Option<Client> = None;
     while let Some(req) = read_msg(h, MAX_REQUEST) {
         let c = client.get_or_insert_with(|| identify(h));
-        let reply = match serde_json::from_slice::<Value>(&req) {
-            Ok(v) => answer(&sink, c, &v),
-            Err(_) => no("not JSON"),
+        let mut body = match serde_json::from_slice::<Value>(&req) {
+            Ok(v) if v["op"] == "read" => records(&sink, &c.sid, &v),
+            Ok(v) => serde_json::to_vec(&answer(&sink, c, &v)).unwrap_or_default(),
+            Err(_) => serde_json::to_vec(&no("not JSON")).unwrap_or_default(),
         };
-        let mut body = serde_json::to_vec(&reply).unwrap_or_default();
         if body.len() > MAX_REPLY {
             body = serde_json::to_vec(&no("too much at once")).unwrap_or_default();
         }

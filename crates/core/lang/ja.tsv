@@ -498,7 +498,7 @@ No records in the last 7 days	過去 7 日間の記録なし
 Listed by time; drag on the time line to choose a stretch	時間順に表示。タイムラインをドラッグして期間を選択できます
 {more} other sites	その他 {more} サイト
 {more} other places	その他 {more} か所
-Every record of {name} in the last 7 days, latest first.	過去 7 日間の {name} のすべての記録（新しい順）。
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	過去 7 日間の {name} の記録（新しい順）。前日までの繰り返しは 1 時間ごとにまとめています。
 Stopped {0}	ブロック（{0}）
 None yet	まだありません
 always protected	常時保護
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	記録フォルダーを開けません: {e}
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	パイプ \\\\.\\pipe\\PrismGuard は PrismGuard サービスが作成したものではないため（作成者: {o}）、無視しました。
 The Flare service missed {0} events; file and network records may be incomplete.	照明弾サービスは {0} 件のイベントを取りこぼしました。ファイルとネットワークの記録が不完全な可能性があります。
 That isn't PrismGuard's service ({o}); ignored.	接続先は PrismGuard のサービスではありません（{o}）。無視しました。
-{read} system events read · {lost} missed · {places} folders watched · recording paused	システム イベント {read} 件を読み取り · {lost} 件取りこぼし · {places} 個のフォルダーを監視 · 記録は一時停止中
-{read} system events read · {lost} missed · {places} folders watched	システム イベント {read} 件を読み取り · {lost} 件取りこぼし · {places} 個のフォルダーを監視
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	システム イベント {read} 件を確認し、あなたに関わるものだけを保存 · {lost} 件取りこぼし · {places} 個のフォルダーを監視 · 記録は一時停止中
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	システム イベント {read} 件を確認し、あなたに関わるものだけを保存 · {lost} 件取りこぼし · {places} 個のフォルダーを監視
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	過去 7 日間の記録は {kept} 件です。前日までの記録は 1 時間ごとにまとめています。
 {guarded} always-protected programs	常時保護のプログラム {guarded} 個
 {shared} shared folders opened to containers	コンテナーに許可した共有フォルダー {shared} 個
 Now: {list}	現在: {list}

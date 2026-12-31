@@ -130,7 +130,7 @@ impl Home {
         let end = |label: String, n: u32, ic: &'static str, color: Hsla, page: Option<Page>| End { label, n, exe: None, ic: Some(ic), color, page };
         // the sites: by name where it looked them up, else by server
         let sites = if a.domains.is_empty() { &a.connects } else { &a.domains };
-        let mut top: Vec<(&String, &u32)> = sites.iter().collect();
+        let mut top: Vec<(&pg_core::Text, &u32)> = sites.iter().collect();
         top.sort_by(|x, y| y.1.cmp(x.1).then(x.0.cmp(y.0)));
         let net = Cat::Net.color();
         for (s, n) in top.iter().take(3) {
@@ -212,7 +212,7 @@ impl Home {
         let ev = self.app_events(key);
         let name = self.data.app(key).map(|a| a.name.clone()).unwrap_or_else(|| key.to_string());
         let mut body = div().flex().flex_col().gap(px(12.));
-        body = body.child(self.dimtext(tr(&format!("{name} 最近 7 天的每一条记录，最新的在上面。"), &format!("Every record of {name} in the last 7 days, latest first."))));
+        body = body.child(self.dimtext(tr(&format!("{name} 最近 7 天的记录，最新的在上面。以前几天里重复的按小时合并。"), &format!("Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour."))));
         let shown_kind = |e: &&Event| rec_kind(e).is_some() && self.rec_pick.is_none_or(|k| rec_kind(e) == Some(k));
         let bins = Bins::of(ev.iter().filter(shown_kind).map(|e| (e.at, e.count)));
         // the kinds it has, to show one alone

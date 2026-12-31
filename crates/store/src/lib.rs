@@ -237,11 +237,16 @@ impl Store {
 
     /// The records after byte `from` of a file, and where the next read should start: for following a file as it grows
     pub fn read_from(&self, shelf: Shelf, day: i64, from: u64) -> (Vec<Event>, u64) {
+        self.read_part(shelf, day, from, u64::MAX)
+    }
+
+    /// The same, only as many whole records as fit into `max` bytes of the file (a busy day comes in pieces)
+    pub fn read_part(&self, shelf: Shelf, day: i64, from: u64, max: u64) -> (Vec<Event>, u64) {
         let name = shelf.file(day);
         let Ok(mut f) = fs::File::open(self.dir.join(&name)) else { return (vec![], from) };
         let mut b = vec![];
         use std::io::{Read, Seek, SeekFrom};
-        if f.seek(SeekFrom::Start(from)).is_err() || f.read_to_end(&mut b).is_err() {
+        if f.seek(SeekFrom::Start(from)).is_err() || f.take(max).read_to_end(&mut b).is_err() {
             return (vec![], from);
         }
         let Ok(g) = Gcm::new(&self.key) else { return (vec![], from) };
@@ -280,6 +285,64 @@ impl Store {
         }
         gone.sort();
         Ok(gone)
+    }
+
+    /// Puts together the records of days that are over (pg_core::packed), once for each day's file; how many records
+    /// fewer there are. Not in the first minutes of a day: what is still being counted belongs to the day before.
+    pub fn pack(&self, now: u64) -> io::Result<usize> {
+        let today = local_day(now);
+        if local_hm(now) < (0, 10) {
+            return Ok(0);
+        }
+        let was: Vec<String> = self.load_blob("packed").map(|b| String::from_utf8_lossy(&b).lines().map(String::from).collect()).unwrap_or_default();
+        let mut done = vec![];
+        let mut fewer = 0;
+        for f in fs::read_dir(&self.dir)? {
+            let name = f?.file_name().to_string_lossy().into_owned();
+            let Some((shelf, day)) = Shelf::parse(&name).filter(|x| x.1 < today) else { continue };
+            if !was.contains(&name) {
+                fewer += self.pack_day(shelf, day)?;
+            }
+            done.push(name);
+        }
+        done.sort();
+        if done != was {
+            self.save_blob("packed", done.join("\n").as_bytes())?;
+        }
+        Ok(fewer)
+    }
+
+    fn pack_day(&self, shelf: Shelf, day: i64) -> io::Result<usize> {
+        let name = shelf.file(day);
+        let path = self.dir.join(&name);
+        let _g = self.lock.lock().unwrap_or_else(|p| p.into_inner());
+        let (v, end) = self.read_from(shelf, day, 0);
+        // a file with a damaged end stays as it is
+        if fs::metadata(&path)?.len() != end {
+            return Ok(0);
+        }
+        let before = v.len();
+        let v = pg_core::packed(v);
+        if v.len() == before {
+            return Ok(0);
+        }
+        let g = Gcm::new(&self.key)?;
+        let mut b = Vec::with_capacity(end as usize);
+        for e in &v {
+            let sealed = g.seal(&pg_core::encode(e), name.as_bytes());
+            b.extend(MAGIC);
+            b.extend((sealed.len() as u32).to_le_bytes());
+            b.extend(sealed);
+        }
+        let tmp = self.dir.join(format!("{name}.{}.tmp", std::process::id()));
+        fs::write(&tmp, &b)?;
+        // another PrismGuard program wrote to it meanwhile: another time
+        if fs::metadata(&path)?.len() != end {
+            let _ = fs::remove_file(&tmp);
+            return Err(err(&name, "still being written"));
+        }
+        rename(&tmp, &path, true)?;
+        Ok(before - v.len())
     }
 
     /// What the mask makes its made-up values from, made the first time
@@ -411,6 +474,48 @@ mod tests {
         s.append(&ev(t + 2, Kind::Lookup, "later.example")).unwrap();
         let (v, _) = s.read_from(Shelf::Dns, day, at);
         assert_eq!(v.iter().map(|e| e.target.as_str()).collect::<Vec<_>>(), ["later.example"]);
+        s.wipe().unwrap();
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn days_that_are_over_get_smaller() {
+        let d = temp("pack");
+        let s = Store::open_at(&d).unwrap();
+        // noon today and yesterday, whatever the time zone
+        let noon = |back: u64| {
+            let t = now() - back * 86_400;
+            let (h, m) = local_hm(t);
+            t - h as u64 * 3600 - m as u64 * 60 + 12 * 3600
+        };
+        let (y, t) = (noon(1), noon(0));
+        for i in 0..50 {
+            s.append(&ev(y + i * 60, Kind::Connect, "server.example")).unwrap();
+            s.append(&ev(t + i * 60, Kind::Connect, "server.example")).unwrap();
+        }
+        s.append(&ev(y + 5, Kind::Lookup, "other.example")).unwrap();
+        let (yday, tday) = (local_day(y), local_day(t));
+        // in pieces, the same records
+        let (mut all, mut at) = (vec![], 0);
+        loop {
+            let (v, next) = s.read_part(Shelf::Dns, yday, at, 1000);
+            if next == at {
+                break;
+            }
+            assert!(v.len() < 10);
+            (at, _) = (next, all.extend(v));
+        }
+        assert_eq!(all, s.read(Shelf::Dns, yday));
+        let size = fs::metadata(d.join(Shelf::Dns.file(yday))).unwrap().len();
+        assert_eq!(s.pack(t).unwrap(), 49);
+        let v = s.read(Shelf::Dns, yday);
+        assert_eq!((v.len(), v.iter().map(|e| e.count).sum::<u32>()), (2, 51));
+        assert!(fs::metadata(d.join(Shelf::Dns.file(yday))).unwrap().len() < size / 10);
+        assert_eq!(s.read(Shelf::Dns, tday).len(), 50, "today stays as it is");
+        assert_eq!(s.pack(t).unwrap(), 0, "once");
+        s.append(&ev(y + 7, Kind::Lookup, "late.example")).unwrap();
+        assert_eq!(s.read(Shelf::Dns, yday).len(), 3, "still a file to add to");
+        assert!(!fs::read_dir(&d).unwrap().any(|f| f.unwrap().file_name().to_string_lossy().ends_with(".tmp")));
         s.wipe().unwrap();
         let _ = fs::remove_dir_all(&d);
     }

@@ -2,6 +2,8 @@
 //! are written down (by day, on shelves).
 
 
+use crate::Text;
+
 /// What a program did
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Kind {
@@ -89,12 +91,12 @@ pub struct Event {
     /// Seconds since 1970
     pub at: u64,
     /// The name people know the program by
-    pub app: String,
+    pub app: Text,
     /// Full path of the program, which tells programs with the same name apart; empty when not known
-    pub exe: String,
+    pub exe: Text,
     pub kind: Kind,
     /// A place or thing as people call it: "文档", "剪贴板", a server name, the program that owned the clipboard
-    pub target: String,
+    pub target: Text,
     pub outcome: Outcome,
     /// The first time this program did this kind of thing since PrismGuard started recording
     pub first: bool,
@@ -105,10 +107,10 @@ pub struct Event {
 /// Many equal events in a row, told as one line
 #[derive(Clone, Debug, PartialEq)]
 pub struct Line {
-    pub app: String,
-    pub exe: String,
+    pub app: Text,
+    pub exe: Text,
     pub kind: Kind,
-    pub target: String,
+    pub target: Text,
     pub outcome: Outcome,
     pub count: u32,
     pub first: u64,
@@ -142,6 +144,42 @@ pub fn split_target(t: &str) -> (&str, Option<&str>) {
         Some((p, f)) => (p, Some(f)),
         None => (t, None),
     }
+}
+
+/// Whether a file record's path can't be a file: a program tried a whole command as if it were a path (AI assistants do,
+/// before they run it). Such a text has what no file name has: a quote, a line break or "|" (written the way Cygwin
+/// writes them), a space at the end of a folder's name, a name longer than Windows allows, or no end of folders.
+pub fn not_a_file(path: &str) -> bool {
+    path.chars().any(|c| c < ' ' && c != '\t' || matches!(c, '"' | '|' | '<' | '>' | '\u{f00a}' | '\u{f00d}' | '\u{f022}' | '\u{f03c}' | '\u{f03e}' | '\u{f07c}'))
+        || path.split('\\').enumerate().any(|(i, p)| i > 60 || p.ends_with(' ') || p.len() > 255 && p.encode_utf16().count() > 255)
+}
+
+/// The records of a day that is over: what isn't a file left out, and what a program did again and again within an hour
+/// (the same file, the same server) as one record with the number of times. What was stopped, devices, the clipboard and
+/// the like stay one by one.
+pub fn packed(events: Vec<Event>) -> Vec<Event> {
+    let mut at: std::collections::HashMap<(Text, Text, Kind, Text, u64), usize> = Default::default();
+    let mut out: Vec<Event> = Vec::with_capacity(events.len() / 2);
+    for e in events {
+        if e.kind.is_file() && split_target(&e.target).1.is_some_and(not_a_file) {
+            continue;
+        }
+        if e.outcome == Outcome::Seen && (e.kind.is_file() || matches!(e.kind, Kind::Lookup | Kind::Connect)) {
+            let key = (e.app.clone(), e.exe.clone(), e.kind, e.target.clone(), e.at / 3600);
+            if let Some(&i) = at.get(&key) {
+                let o: &mut Event = &mut out[i];
+                o.count = o.count.max(1).saturating_add(e.count.max(1));
+                o.first |= e.first;
+                o.at = o.at.min(e.at);
+                continue;
+            }
+            at.insert(key, out.len());
+        }
+        out.push(e);
+    }
+    out.sort_by_key(|e| e.at);
+    out.shrink_to_fit();
+    out
 }
 
 /// The last part of a path inside a place: the file's own name
@@ -181,7 +219,7 @@ pub fn group<'a>(events: impl IntoIterator<Item = &'a Event>, gap: u64) -> Vec<L
             }
             _ => {
                 latest.insert(key, out.len());
-                out.push(Line { app: e.app.clone(), exe: e.exe.clone(), kind: e.kind, target: target.to_string(), outcome: e.outcome, count: e.count.max(1), first: e.at, last: e.at, new: e.first, files: file.map(|f| vec![f.to_string()]).unwrap_or_default(), more: false });
+                out.push(Line { app: e.app.clone(), exe: e.exe.clone(), kind: e.kind, target: if file.is_none() { e.target.clone() } else { target.into() }, outcome: e.outcome, count: e.count.max(1), first: e.at, last: e.at, new: e.first, files: file.map(|f| vec![f.to_string()]).unwrap_or_default(), more: false });
                 sets.push(file.map(|f| std::collections::HashSet::from([f.to_string()])).unwrap_or_default());
             }
         }
@@ -229,9 +267,9 @@ pub fn decode(b: &[u8]) -> Option<Event> {
     let at = u64::from_le_bytes(b[1..9].try_into().ok()?);
     let (kind, outcome, first) = (Kind::from_code(b[9])?, Outcome::from_code(b[10])?, b[11] & 1 == 1);
     let (count, mut o) = if ver == 2 { (u32::from_le_bytes(b.get(12..16)?.try_into().ok()?).max(1), 16) } else { (1, 12) };
-    let mut text = || -> Option<String> {
+    let mut text = || -> Option<Text> {
         let n = u16::from_le_bytes(b.get(o..o + 2)?.try_into().ok()?) as usize;
-        let t = String::from_utf8(b.get(o + 2..o + 2 + n)?.to_vec()).ok()?;
+        let t = std::str::from_utf8(b.get(o + 2..o + 2 + n)?).ok()?.into();
         o += 2 + n;
         Some(t)
     };
@@ -342,7 +380,7 @@ mod tests {
 
     // Made-up programs and folders: none of this comes from a real computer.
     fn e(at: u64, app: &str, kind: Kind, target: &str, outcome: Outcome) -> Event {
-        Event { at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe"), kind, target: target.into(), outcome, first: false, count: 1 }
+        Event { at, app: app.into(), exe: format!(r"C:\Program Files\{app}\{app}.exe").into(), kind, target: target.into(), outcome, first: false, count: 1 }
     }
 
     #[test]
@@ -387,6 +425,47 @@ mod tests {
         for k in ALL_KINDS {
             assert_eq!(Kind::from_code(k.code()), Some(k));
         }
+    }
+
+    #[test]
+    fn commands_are_no_files() {
+        for f in [r"D:\示例\项目\cat \c\Users\example\a.txt", "D:\\示例\\grep \u{f022}x\u{f022} b.txt", "D:\\示例\\for f in a b\u{f00a}do", r"D:\示例\a | sort"] {
+            assert!(not_a_file(f), "{f}");
+        }
+        assert!(not_a_file(&format!(r"D:\{}", "长".repeat(300))) && not_a_file(&r"a\".repeat(80)));
+        for f in [r"D:\示例\项目\报告 (最终).docx", "log-10\u{f03a}20.txt", r"node_modules\@a\b-c\index.js", "", r"文件夹\", &format!(r"D:\{}.txt", "长".repeat(200))] {
+            assert!(!not_a_file(f), "{f}");
+        }
+    }
+
+    #[test]
+    fn a_day_that_is_over() {
+        let h = 1_766_016_000 / 3600 * 3600;
+        let f = |at, file: &str| e(at, "示例助手", Kind::Open, &file_target("文档", file), Outcome::Seen);
+        let mut again = f(h + 600, "甲.txt");
+        again.count = 4;
+        let v = vec![
+            f(h + 5, "甲.txt"),
+            again,
+            f(h + 60, "乙.txt"),
+            f(h + 3700, "甲.txt"),
+            f(h + 9, "echo \u{f022}你好\u{f022}"),
+            e(h + 7, "示例聊天", Kind::Connect, "a.example", Outcome::Seen),
+            e(h + 8, "示例聊天", Kind::Connect, "a.example", Outcome::Seen),
+            e(h + 8, "示例聊天", Kind::Connect, "a.example", Outcome::Blocked),
+            e(h + 9, "示例聊天", Kind::Connect, "a.example", Outcome::Blocked),
+            e(h + 10, "示例聊天", Kind::Clipboard, "示例记事本", Outcome::Seen),
+            e(h + 11, "示例聊天", Kind::Clipboard, "示例记事本", Outcome::Seen),
+        ];
+        let total: u32 = v.iter().map(|e| e.count).sum();
+        let p = packed(v);
+        assert_eq!(p.len(), 8);
+        assert_eq!((p[0].at, p[0].count, split_target(&p[0].target).1), (h + 5, 5, Some("甲.txt")));
+        assert_eq!(p.iter().filter(|e| e.outcome == Outcome::Blocked).count(), 2, "what was stopped stays one by one");
+        assert_eq!(p.iter().filter(|e| e.kind == Kind::Clipboard).count(), 2);
+        assert_eq!(p.iter().map(|e| e.count).sum::<u32>(), total - 1, "nothing is lost but the command");
+        assert!(p.windows(2).all(|w| w[0].at <= w[1].at));
+        assert_eq!(packed(p.clone()), p, "packing again changes nothing");
     }
 
     #[test]

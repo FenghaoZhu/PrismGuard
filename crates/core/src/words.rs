@@ -158,7 +158,7 @@ mod tests {
         assert_eq!(sentence(&old[0], Lang::Zh), "示例阅读器 打开了「下载」里的文件 2 次");
         assert_eq!(split_target("下载"), ("下载", None));
         assert_eq!(file_name(r"甲\示例一.pdf"), "示例一.pdf");
-        let l = |kind, target: &str, outcome, count| Line { app: "示例聊天".into(), exe: String::new(), kind, target: target.into(), outcome, count, first: 0, last: 0, new: false, files: vec![], more: false };
+        let l = |kind, target: &str, outcome, count| Line { app: "示例聊天".into(), exe: Default::default(), kind, target: target.into(), outcome, count, first: 0, last: 0, new: false, files: vec![], more: false };
         assert_eq!(sentence(&l(Kind::Read, "文档", Outcome::Seen, 3), Lang::Zh), "示例聊天 读取了「文档」里的文件 3 次");
         assert_eq!(sentence(&l(Kind::Open, "照片", Outcome::Blocked, 7), Lang::Zh), "已拦截：示例聊天 想要打开「照片」里的文件 7 次");
         assert_eq!(sentence(&l(Kind::Clipboard, "记事本", Outcome::Seen, 1), Lang::Zh), "示例聊天 读取了剪贴板（内容来自 记事本）");

@@ -50,7 +50,7 @@ pub fn run(rec: Arc<Rec>) {
                     // a blocked connection is told as "wanted to go online", whatever the server
                     let (place, file) = split_target(&e.target);
                     let target = if e.kind == Kind::Connect { String::new() } else { place.to_string() };
-                    let line = Line { app: e.app.clone(), exe: e.exe.clone(), kind: e.kind, target, outcome: e.outcome, count: 1, first: e.at, last: e.at, new: true, files: file.map(|f| vec![f.to_string()]).unwrap_or_default(), more: false };
+                    let line = Line { app: e.app.clone(), exe: e.exe.clone(), kind: e.kind, target: target.into(), outcome: e.outcome, count: 1, first: e.at, last: e.at, new: true, files: file.map(|f| vec![f.to_string()]).unwrap_or_default(), more: false };
                     note::tell(&rec, if e.exe.is_empty() { &e.app } else { &e.exe }, pg_core::sentence(&line, s.lang));
                 }
             }

@@ -498,7 +498,7 @@ No records in the last 7 days	Sin registros en los últimos 7 días
 Listed by time; drag on the time line to choose a stretch	Ordenados por hora; arrastra sobre la línea de tiempo para elegir un periodo
 {more} other sites	otros {more} sitios
 {more} other places	otras {more} carpetas
-Every record of {name} in the last 7 days, latest first.	Todos los registros de {name} de los últimos 7 días, los más recientes primero.
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	Registros de {name} de los últimos 7 días, los más recientes primero. Las repeticiones de días anteriores se agrupan por hora.
 Stopped {0}	Bloqueados {0}
 None yet	Nada todavía
 always protected	siempre protegido
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	No se puede abrir la carpeta de registros: {e
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	La canalización \\\\.\\pipe\\PrismGuard no la creó el servicio de PrismGuard (creador: {o}); se omite.
 The Flare service missed {0} events; file and network records may be incomplete.	El servicio de Bengala perdió {0} eventos; los registros de archivos y red pueden estar incompletos.
 That isn't PrismGuard's service ({o}); ignored.	Ese no es el servicio de PrismGuard ({o}); se omite.
-{read} system events read · {lost} missed · {places} folders watched · recording paused	{read} eventos del sistema leídos · {lost} perdidos · {places} carpetas vigiladas · registro en pausa
-{read} system events read · {lost} missed · {places} folders watched	{read} eventos del sistema leídos · {lost} perdidos · {places} carpetas vigiladas
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	{read} eventos del sistema revisados, solo se guarda lo que te afecta · {lost} perdidos · {places} carpetas vigiladas · registro en pausa
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	{read} eventos del sistema revisados, solo se guarda lo que te afecta · {lost} perdidos · {places} carpetas vigiladas
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	{kept} registros guardados de los últimos 7 días; los de días anteriores se agrupan por hora.
 {guarded} always-protected programs	{guarded} programas siempre protegidos
 {shared} shared folders opened to containers	{shared} carpetas comunes abiertas a los contenedores
 Now: {list}	Ahora: {list}

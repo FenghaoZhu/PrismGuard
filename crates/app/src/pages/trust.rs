@@ -32,7 +32,7 @@ impl Home {
                         Some(t) => t.name.to_string(),
                         None => pg_core::shown_name(&e.app, &e.exe, self.lang()),
                     };
-                    rows.push(Row { name, builtin: b, exe: e.exe.clone(), n: e.count.max(1) });
+                    rows.push(Row { name, builtin: b, exe: e.exe.to_string(), n: e.count.max(1) });
                 }
             }
         }

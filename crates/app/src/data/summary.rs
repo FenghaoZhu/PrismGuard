@@ -12,7 +12,7 @@ fn blocked_week(events: &[Event], today: i64) -> Vec<Event> {
     events
         .iter()
         .filter(|e| e.outcome == Outcome::Blocked && e.kind != Kind::Lookup && (0..DAYS).contains(&(today - pg_store::local_day(e.at))))
-        .map(|e| if e.kind == Kind::Connect { Event { target: String::new(), ..e.clone() } } else { e.clone() })
+        .map(|e| if e.kind == Kind::Connect { Event { target: Text::default(), ..e.clone() } } else { e.clone() })
         .collect()
 }
 
@@ -25,7 +25,7 @@ pub(crate) fn stops_of(week: &[Event], today: i64, lang: Lang) -> Stops {
     for e in week {
         let n = e.count.max(1);
         let k = key_of(&e.app, &e.exe);
-        per_prog.entry(k.clone()).or_insert_with(|| (shown_name(&e.app, &e.exe, lang), e.exe.clone(), 0)).2 += n;
+        per_prog.entry(k.clone()).or_insert_with(|| (shown_name(&e.app, &e.exe, lang), e.exe.to_string(), 0)).2 += n;
         let w = Stop::of(e.kind, &e.target);
         *per_what.entry(w.clone()).or_default() += n;
         *pair.entry((k, w)).or_default() += n;
@@ -66,7 +66,7 @@ pub(crate) fn summarize(events: &[Event], settings: &Settings, today: i64, now: 
         .map(|(e, _)| e)
         // a chat program using its own chat records is summed up on its own page, not listed
         .filter(|e| !(matches!(e.kind, Kind::Open | Kind::Read | Kind::Write | Kind::Delete) && pg_core::own_data(&e.exe, &e.target)))
-        .map(|e| if e.kind == Kind::Connect { Event { target: String::new(), ..e.clone() } } else { e.clone() })
+        .map(|e| if e.kind == Kind::Connect { Event { target: Text::default(), ..e.clone() } } else { e.clone() })
         .collect();
     let lines_today = group(&todays, 60);
     let mut m: HashMap<String, AppSum> = HashMap::new();
@@ -74,7 +74,7 @@ pub(crate) fn summarize(events: &[Event], settings: &Settings, today: i64, now: 
     let mut place_progs: HashMap<String, HashMap<String, [u32; 3]>> = HashMap::new();
     for (e, &day) in events.iter().zip(&days) {
         let k = key_of(&e.app, &e.exe);
-        let a = m.entry(k.clone()).or_insert_with(|| AppSum { key: k, name: shown_name(&e.app, &e.exe, settings.lang), exe: e.exe.clone(), system: folded(&e.app, &e.exe), ..Default::default() });
+        let a = m.entry(k.clone()).or_insert_with(|| AppSum { key: k, name: shown_name(&e.app, &e.exe, settings.lang), exe: e.exe.to_string(), system: folded(&e.app, &e.exe), ..Default::default() });
         a.last = a.last.max(e.at);
         a.new |= e.first && day == today;
         let n = e.count.max(1);
@@ -109,7 +109,7 @@ pub(crate) fn summarize(events: &[Event], settings: &Settings, today: i64, now: 
                 *a.domains.entry(e.target.clone()).or_default() += n;
             }
             (Kind::Camera | Kind::Microphone | Kind::Location, _) => *a.devices.entry(e.kind).or_default() += n,
-            (Kind::Autostart, _) => a.autostart.push(e.target.clone()),
+            (Kind::Autostart, _) => a.autostart.push(e.target.to_string()),
             (Kind::Protected | Kind::Mask, _) => a.protected += n,
             (Kind::Open | Kind::Read | Kind::Write | Kind::Delete, _) if pg_core::own_data(&e.exe, &e.target) => a.own += n,
             (Kind::Open | Kind::Read | Kind::Write | Kind::Delete, _) => {
@@ -117,8 +117,8 @@ pub(crate) fn summarize(events: &[Event], settings: &Settings, today: i64, now: 
                 let s = a.files.entry((e.kind, place.to_string())).or_default();
                 s.count += n;
                 match file {
-                    Some(f) if s.files.len() < MAX_FILES => {
-                        s.files.insert(f.to_string());
+                    Some(_) if s.files.len() < MAX_FILES => {
+                        s.files.insert(e.target.clone());
                     }
                     Some(_) => s.more = true,
                     None => s.more |= !s.files.is_empty(),
@@ -178,7 +178,7 @@ pub(crate) fn summarize(events: &[Event], settings: &Settings, today: i64, now: 
             continue;
         }
         let k = key_of(&e.app, &e.exe);
-        let u = uses.entry((device, k.clone())).or_insert_with(|| pg_win::DeviceUse { device, id: k, exe: e.exe.clone(), name: shown_name(&e.app, &e.exe, settings.lang), start: 0, stop: 0 });
+        let u = uses.entry((device, k.clone())).or_insert_with(|| pg_win::DeviceUse { device, id: k, exe: e.exe.to_string(), name: shown_name(&e.app, &e.exe, settings.lang), start: 0, stop: 0 });
         if e.at > u.start {
             // when it stopped isn't known: the same moment stands for both
             (u.start, u.stop) = (e.at, e.at);

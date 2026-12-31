@@ -498,7 +498,7 @@ No records in the last 7 days	Aucun enregistrement ces 7 derniers jours
 Listed by time; drag on the time line to choose a stretch	Classés par date ; faites glisser sur la chronologie pour choisir une période
 {more} other sites	{more} autres sites
 {more} other places	{more} autres dossiers
-Every record of {name} in the last 7 days, latest first.	Tous les enregistrements de {name} ces 7 derniers jours, les plus récents en premier.
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	Enregistrements de {name} ces 7 derniers jours, les plus récents en premier. Les répétitions des jours précédents sont regroupées par heure.
 Stopped {0}	Bloqués {0}
 None yet	Aucun pour l'instant
 always protected	toujours protégé
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	Impossible d'ouvrir le dossier des enregistre
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	Le canal \\\\.\\pipe\\PrismGuard n'a pas été créé par le service PrismGuard (créateur : {o}) ; ignoré.
 The Flare service missed {0} events; file and network records may be incomplete.	Le service Fusée éclairante a manqué {0} événements ; les enregistrements de fichiers et de réseau peuvent être incomplets.
 That isn't PrismGuard's service ({o}); ignored.	Ce n'est pas le service de PrismGuard ({o}) ; ignoré.
-{read} system events read · {lost} missed · {places} folders watched · recording paused	{read} événements système lus · {lost} manqués · {places} dossiers surveillés · enregistrement suspendu
-{read} system events read · {lost} missed · {places} folders watched	{read} événements système lus · {lost} manqués · {places} dossiers surveillés
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	{read} événements système examinés, seul ce qui vous concerne est conservé · {lost} manqués · {places} dossiers surveillés · enregistrement suspendu
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	{read} événements système examinés, seul ce qui vous concerne est conservé · {lost} manqués · {places} dossiers surveillés
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	{kept} enregistrements conservés pour les 7 derniers jours ; ceux des jours précédents sont regroupés par heure.
 {guarded} always-protected programs	{guarded} programmes toujours protégés
 {shared} shared folders opened to containers	{shared} dossiers communs ouverts aux conteneurs
 Now: {list}	Actuellement : {list}

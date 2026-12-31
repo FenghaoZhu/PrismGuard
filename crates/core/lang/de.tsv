@@ -498,7 +498,7 @@ No records in the last 7 days	Keine Aufzeichnungen in den letzten 7 Tagen
 Listed by time; drag on the time line to choose a stretch	Nach Zeit sortiert; auf der Zeitleiste ziehen, um einen Zeitraum zu wählen
 {more} other sites	{more} weitere Websites
 {more} other places	{more} weitere Ordner
-Every record of {name} in the last 7 days, latest first.	Alle Aufzeichnungen von {name} der letzten 7 Tage, neueste zuerst.
+Records of {name} in the last 7 days, latest first. Repeats on earlier days are put together by the hour.	Aufzeichnungen von {name} der letzten 7 Tage, neueste zuerst. Wiederholungen früherer Tage sind stundenweise zusammengefasst.
 Stopped {0}	Gestoppt {0}
 None yet	Noch keine
 always protected	immer geschützt
@@ -612,8 +612,9 @@ Can't open the records folder: {e}	Der Aufzeichnungsordner kann nicht geöffnet 
 The pipe \\\\.\\pipe\\PrismGuard wasn't created by the PrismGuard service (creator: {o}); ignored.	Die Pipe \\\\.\\pipe\\PrismGuard wurde nicht vom PrismGuard-Dienst erstellt (Ersteller: {o}); ignoriert.
 The Flare service missed {0} events; file and network records may be incomplete.	Der Leuchtrakete-Dienst hat {0} Ereignisse verpasst; Datei- und Netzwerkaufzeichnungen sind möglicherweise unvollständig.
 That isn't PrismGuard's service ({o}); ignored.	Das ist nicht der Dienst von PrismGuard ({o}); ignoriert.
-{read} system events read · {lost} missed · {places} folders watched · recording paused	{read} Systemereignisse gelesen · {lost} verpasst · {places} Ordner überwacht · Aufzeichnung pausiert
-{read} system events read · {lost} missed · {places} folders watched	{read} Systemereignisse gelesen · {lost} verpasst · {places} Ordner überwacht
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched · recording paused	{read} Systemereignisse angesehen, nur was Sie betrifft, wird gespeichert · {lost} verpasst · {places} Ordner überwacht · Aufzeichnung pausiert
+{read} system events looked at, only what concerns you is kept · {lost} missed · {places} folders watched	{read} Systemereignisse angesehen, nur was Sie betrifft, wird gespeichert · {lost} verpasst · {places} Ordner überwacht
+{kept} records kept from the last 7 days; those of earlier days are put together by the hour.	{kept} Aufzeichnungen der letzten 7 Tage gespeichert; die früherer Tage sind stundenweise zusammengefasst.
 {guarded} always-protected programs	{guarded} immer geschützte Programme
 {shared} shared folders opened to containers	{shared} für Container geöffnete gemeinsame Ordner
 Now: {list}	Jetzt: {list}

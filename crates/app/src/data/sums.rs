@@ -11,8 +11,8 @@ pub struct AppSum {
     pub name: String,
     pub exe: String,
     pub clip: u32,
-    pub clip_from: BTreeSet<String>,
-    pub domains: BTreeMap<String, u32>,
+    pub clip_from: BTreeSet<Text>,
+    pub domains: BTreeMap<Text, u32>,
     pub lookups: u32,
     /// What it was stopped from, by (kind, place or thing): a protected folder by its name, other files by path
     pub blocked: BTreeMap<(Kind, String), u32>,
@@ -24,7 +24,7 @@ pub struct AppSum {
     /// Files opened, changed or deleted in each protected folder (from the service), by (kind, place)
     pub files: BTreeMap<(Kind, String), FileSum>,
     /// Servers connected to (from the service)
-    pub connects: BTreeMap<String, u32>,
+    pub connects: BTreeMap<Text, u32>,
     /// Times it started watching the whole keyboard (from the service)
     pub keyboard: u32,
     /// Times it used its own chat records (pg_core::own_data); not among `files`
@@ -41,8 +41,9 @@ pub struct AppSum {
 pub struct FileSum {
     /// Records: one per file and burst (older records: one per burst of the place)
     pub count: u32,
-    /// Which files, by their path inside the place; empty for records made before file names were kept
-    pub files: BTreeSet<String>,
+    /// Which files, as the records name them (pg_core::split_target: the place, then the path inside it), so that the names
+    /// aren't kept twice; empty for records made before file names were kept
+    pub files: BTreeSet<Text>,
     /// More files than are named (past the first ones of a burst only counted)
     pub more: bool,
 }

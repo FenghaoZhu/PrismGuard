@@ -267,7 +267,7 @@ mod tests {
         assert_eq!(shown_name("Demo Chat", "", Lang::Zh), "Demo Chat");
         assert!(folded("#12", ""));
         assert!(!folded("Demo Chat", r"C:\Program Files\Demo\demo.exe"));
-        let l = Line { app: "#12".into(), exe: String::new(), kind: Kind::Clipboard, target: "它自己".into(), outcome: Outcome::Seen, count: 1, first: 0, last: 0, new: false, files: vec![], more: false };
+        let l = Line { app: "#12".into(), exe: Default::default(), kind: Kind::Clipboard, target: "它自己".into(), outcome: Outcome::Seen, count: 1, first: 0, last: 0, new: false, files: vec![], more: false };
         assert!(sentence(&l, Lang::Zh).starts_with("认不出的程序（进程 12）"));
     }
 
